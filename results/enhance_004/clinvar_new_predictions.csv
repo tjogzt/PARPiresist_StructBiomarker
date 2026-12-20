@@ -1,0 +1,70 @@
+"Gene","AA_Change","Position","ref1","alt1","Label","ClinVar_ID","ClinicalSignificance","ReviewStatus","Review_score","LastEvaluated","BLOSUM62","Grantham","Combined_score","Domain","Domain_importance","In_functional_domain","Is_PPI_interface","pred_prob","pred_class_0.5","high_confidence"
+"BRCA1","p.Leu52Phe",52,"L","F",0,45977,"Benign","reviewed by expert panel",4,"Jul 15, 2026",0,22,0.11,"RING",2,1,1,0.723239243030548,"likely_pathogenic",0
+"BRCA1","p.Asp1692Asn",1692,"D","N",1,46188,"Pathogenic","reviewed by expert panel",4,"Sep 21, 2026",1,23,-0.885,"BRCT1",1,1,0,0.640447556972504,"likely_pathogenic",0
+"BRCA2","p.Asp189Gly",189,"D","G",1,46542,"Likely pathogenic","reviewed by expert panel",4,"Jul 15, 2026",-1,94,1.47,"Other",0,0,0,0.377624034881592,"likely_benign",0
+"BRCA2","p.Gly2793Glu",2793,"G","E",1,46713,"Likely pathogenic","reviewed by expert panel",4,"Jul 15, 2026",-2,98,2.49,"DBD",3,1,1,0.875896573066711,"likely_pathogenic",1
+"BRCA2","p.Gly2793Val",2793,"G","V",1,46714,"Likely pathogenic","reviewed by expert panel",4,"Jul 15, 2026",-3,109,3.545,"DBD",3,1,1,0.957245588302612,"likely_pathogenic",1
+"BRCA2","p.Gln2829Arg",2829,"Q","R",1,46717,"Pathogenic","reviewed by expert panel",4,"Sep 21, 2026",1,43,-0.785,"DBD",3,1,1,0.541665494441986,"likely_pathogenic",0
+"BRCA2","p.Lys322Gln",322,"K","Q",0,46814,"Benign","reviewed by expert panel",4,"Nov 19, 2026",1,53,-0.735,"Other",0,0,0,0.069994792342186,"likely_benign",1
+"BRCA2","p.Asn588Ser",588,"N","S",0,65854,"Likely benign","reviewed by expert panel",4,"Nov 19, 2026",1,46,-0.77,"Other",0,0,0,0.069994792342186,"likely_benign",1
+"BRCA2","p.Gly173Cys",173,"G","C",1,66473,"Likely pathogenic","reviewed by expert panel",4,"Nov 29, 2026",-3,159,3.795,"Other",0,0,0,0.447049528360367,"likely_benign",0
+"BRCA2","p.Asp191Val",191,"D","V",0,66589,"Benign","reviewed by expert panel",4,"Nov 29, 2026",-3,152,3.76,"Other",0,0,0,0.356388509273529,"likely_benign",0
+"BRCA2","p.Thr2607Pro",2607,"T","P",1,67090,"Likely pathogenic","reviewed by expert panel",4,"Jul 15, 2026",-1,38,1.19,"Other",0,0,1,0.468747317790985,"likely_benign",0
+"BRCA2","p.Asp3073Gly",3073,"D","G",1,67447,"Likely pathogenic","reviewed by expert panel",4,"Nov 29, 2026",-1,94,1.47,"Other",0,0,0,0.377624034881592,"likely_benign",0
+"BRCA1","p.Arg1753Thr",1753,"R","T",1,70155,"Likely pathogenic","reviewed by expert panel",4,"Jul 23, 2026",-1,71,1.355,"Other",0,0,0,0.216664493083954,"likely_benign",0
+"BRCA1","p.Ser1841Asn",1841,"S","N",1,70280,"Likely pathogenic","reviewed by expert panel",4,"Sep 21, 2026",1,46,-0.77,"BRCT2",1,1,0,0.541454017162323,"likely_pathogenic",0
+"BRCA1","p.Cys24Tyr",24,"C","Y",1,70345,"Likely pathogenic","reviewed by expert panel",4,"Jul 23, 2026",-2,194,2.97,"RING",2,1,1,0.971755921840668,"likely_pathogenic",1
+"BRCA2","p.Glu2878Lys",2878,"E","K",1,97207,"Likely pathogenic","reviewed by expert panel",4,"Nov 29, 2026",1,56,-0.72,"DBD",3,1,0,0.289296120405197,"likely_benign",0
+"BRCA2","p.Ser3018Gly",3018,"S","G",1,102780,"Pathogenic","reviewed by expert panel",4,"Jul 15, 2026",0,56,0.28,"DBD",3,1,0,0.175727099180222,"likely_benign",1
+"BRCA1","p.Ala1843Glu",1843,"A","E",1,180812,"Likely pathogenic","reviewed by expert panel",4,"Aug 27, 2026",-1,107,1.535,"BRCT2",1,1,0,0.866367101669312,"likely_pathogenic",1
+"BRCA1","p.Leu147Phe",147,"L","F",0,222678,"Likely benign","reviewed by expert panel",4,"Sep 21, 2026",0,22,0.11,"Other",0,0,0,0.100077979266644,"likely_benign",1
+"BRCA2","p.Glu2599Lys",2599,"E","K",1,234956,"Likely pathogenic","reviewed by expert panel",4,"Aug 27, 2026",1,56,-0.72,"Other",0,0,1,0.566577315330505,"likely_pathogenic",0
+"BRCA2","p.Asp3073Tyr",3073,"D","Y",1,235030,"Likely pathogenic","reviewed by expert panel",4,"Nov 19, 2026",-3,160,3.8,"Other",0,0,0,0.393271028995514,"likely_benign",0
+"BRCA1","p.Cys27Ser",27,"C","S",1,410036,"Likely pathogenic","reviewed by expert panel",4,"Oct 29, 2026",-1,112,1.56,"RING",2,1,1,0.896234035491943,"likely_pathogenic",1
+"BRCA1","p.Tyr1853Asn",1853,"Y","N",1,427518,"Likely pathogenic","reviewed by expert panel",4,"Jul 15, 2026",-2,143,2.715,"BRCT2",1,1,0,0.817482233047485,"likely_pathogenic",1
+"BRCA1","p.Asp96His",96,"D","H",1,468071,"Likely pathogenic","reviewed by expert panel",4,"Oct 29, 2026",-1,81,1.405,"Other",0,0,0,0.167742058634758,"likely_benign",1
+"BRCA2","p.Gly578Arg",578,"G","R",0,476659,"Likely benign","reviewed by expert panel",4,"Jul 23, 2026",-2,125,2.625,"Other",0,0,0,0.316133916378021,"likely_benign",0
+"BRCA2","p.Gly2596Val",2596,"G","V",1,476857,"Pathogenic","reviewed by expert panel",4,"Jul 23, 2026",-3,109,3.545,"Other",0,0,1,0.937466323375702,"likely_pathogenic",1
+"BRCA1","p.Asp1739Asn",1739,"D","N",0,479256,"Likely benign","reviewed by expert panel",4,"Aug 27, 2026",1,23,-0.885,"Other",0,0,0,0.124544642865658,"likely_benign",1
+"BRCA2","p.Ser2616Phe",2616,"S","F",1,618146,"Pathogenic","reviewed by expert panel",4,"Jul 06, 2026",-2,155,2.775,"Other",0,0,1,0.792395830154419,"likely_pathogenic",0
+"BRCA1","p.Cys24Ser",24,"C","S",1,646064,"Likely pathogenic","reviewed by expert panel",4,"Jul 15, 2026",-1,112,1.56,"RING",2,1,1,0.896234035491943,"likely_pathogenic",1
+"BRCA2","p.Trp2619Arg",2619,"W","R",1,811694,"Likely pathogenic","reviewed by expert panel",4,"Jul 15, 2026",-3,101,3.505,"Other",0,0,1,0.927515804767609,"likely_pathogenic",1
+"BRCA1","p.Gln19Pro",19,"Q","P",1,854909,"Likely pathogenic","reviewed by expert panel",4,"Aug 27, 2026",-1,76,1.38,"Other",0,0,0,0.119029231369495,"likely_benign",1
+"BRCA2","p.His2623Leu",2623,"H","L",1,912318,"Likely pathogenic","reviewed by expert panel",4,"Jul 15, 2026",-3,99,3.495,"Other",0,0,1,0.921120941638947,"likely_pathogenic",1
+"BRCA2","p.Leu2631Pro",2631,"L","P",1,995562,"Pathogenic","reviewed by expert panel",4,"Sep 21, 2026",-3,98,3.49,"Other",0,0,1,0.8743736743927,"likely_pathogenic",1
+"BRCA2","p.Gly2748Val",2748,"G","V",1,1161031,"Likely pathogenic","reviewed by expert panel",4,"Jul 15, 2026",-3,109,3.545,"DBD",3,1,1,0.957245588302612,"likely_pathogenic",1
+"BRCA2","p.Asp2983Val",2983,"D","V",0,1678529,"Likely benign","reviewed by expert panel",4,"Jul 23, 2026",-3,152,3.76,"DBD",3,1,0,0.703375577926636,"likely_pathogenic",0
+"BRCA1","p.Cys39Tyr",39,"C","Y",1,45948,"Pathogenic/Likely pathogenic","criteria provided, multiple submitters, no conflicts",3,"Jul 14, 2026",-2,194,2.97,"RING",2,1,1,0.971755921840668,"likely_pathogenic",1
+"BRCA1","p.Lys912Arg",912,"K","R",0,46043,"Likely benign","criteria provided, multiple submitters, no conflicts",3,"May 26, 2026",2,26,-1.87,"Other",0,0,0,0.279684513807297,"likely_benign",0
+"BRCA1","p.Arg1495Met",1495,"R","M",1,46154,"Pathogenic","criteria provided, multiple submitters, no conflicts",3,"Jun 23, 2026",-1,91,1.455,"Other",0,0,0,0.628924906253815,"likely_pathogenic",0
+"BRCA1","p.Ala1623Gly",1623,"A","G",1,46170,"Pathogenic/Likely pathogenic","criteria provided, multiple submitters, no conflicts",3,"Jul 01, 2026",0,60,0.3,"Other",0,0,0,0.0754698812961578,"likely_benign",1
+"BRCA2","p.Arg3385Cys",3385,"R","C",0,46277,"Benign/Likely benign","criteria provided, multiple submitters, no conflicts",3,"Sep 01, 2026",-3,180,3.9,"Other",0,0,0,0.100614458322525,"likely_benign",1
+"BRCA2","p.Thr774Ala",774,"T","A",0,46337,"Benign/Likely benign","criteria provided, multiple submitters, no conflicts",3,"Jun 21, 2026",0,58,0.29,"Other",0,0,0,0.0617125667631626,"likely_benign",1
+"BRCA2","p.Arg2659Lys",2659,"R","K",1,46687,"Pathogenic","criteria provided, multiple submitters, no conflicts",3,"Sep 11, 2026",2,26,-1.87,"Other",0,0,1,0.782293260097504,"likely_pathogenic",0
+"BRCA2","p.Met2676Thr",2676,"M","T",0,46692,"Benign/Likely benign","criteria provided, multiple submitters, no conflicts",3,"May 20, 2026",-1,81,1.405,"DBD",3,1,1,0.788459479808807,"likely_pathogenic",0
+"BRCA2","p.Leu2688Pro",2688,"L","P",1,46693,"Pathogenic/Likely pathogenic","criteria provided, multiple submitters, no conflicts",3,"Aug 12, 2026",-3,98,3.49,"DBD",3,1,1,0.910815179347992,"likely_pathogenic",1
+"BRCA2","p.Arg2784Trp",2784,"R","W",1,46711,"Pathogenic/Likely pathogenic","criteria provided, multiple submitters, no conflicts",3,"Sep 02, 2026",-3,101,3.505,"DBD",3,1,1,0.954312920570374,"likely_pathogenic",1
+"BRCA2","p.Glu3002Lys",3002,"E","K",1,46757,"Pathogenic/Likely pathogenic","criteria provided, multiple submitters, no conflicts",3,"Aug 06, 2026",1,56,-0.72,"DBD",3,1,0,0.289296120405197,"likely_benign",0
+"BRCA2","p.Leu3101Arg",3101,"L","R",1,46786,"Pathogenic/Likely pathogenic","criteria provided, multiple submitters, no conflicts",3,"Sep 02, 2026",-2,102,2.51,"Other",0,0,0,0.347779303789139,"likely_benign",0
+"BRCA2","p.Asp935Asn",935,"D","N",0,66017,"Benign/Likely benign","criteria provided, multiple submitters, no conflicts",3,"Nov 01, 2026",1,23,-0.885,"Other",0,0,0,0.124544642865658,"likely_benign",1
+"BRCA2","p.Cys1573Tyr",1573,"C","Y",0,66370,"Likely benign","criteria provided, multiple submitters, no conflicts",3,"May 28, 2026",-2,194,2.97,"Other",0,0,0,0.102190472185612,"likely_benign",1
+"BRCA2","p.Ile2315Leu",2315,"I","L",0,66891,"Likely benign","criteria provided, multiple submitters, no conflicts",3,"May 19, 2026",2,5,-1.975,"Other",0,0,0,0.118502393364906,"likely_benign",1
+"BRCA2","p.Gly2609Asp",2609,"G","D",1,67091,"Pathogenic/Likely pathogenic","criteria provided, multiple submitters, no conflicts",3,"Jul 01, 2026",-1,94,1.47,"Other",0,0,1,0.606012165546417,"likely_pathogenic",0
+"BRCA2","p.Gln2655Arg",2655,"Q","R",1,67118,"Pathogenic/Likely pathogenic","criteria provided, multiple submitters, no conflicts",3,"Nov 01, 2026",1,43,-0.785,"Other",0,0,1,0.549800395965576,"likely_pathogenic",0
+"BRCA2","p.Ser2670Leu",2670,"S","L",1,67139,"Pathogenic/Likely pathogenic","criteria provided, multiple submitters, no conflicts",3,"Oct 12, 2026",-2,145,2.725,"DBD",3,1,1,0.849498748779297,"likely_pathogenic",1
+"BRCA2","p.Gly2793Arg",2793,"G","R",1,67237,"Pathogenic/Likely pathogenic","criteria provided, multiple submitters, no conflicts",3,"Jul 08, 2026",-2,125,2.625,"DBD",3,1,1,0.857760727405548,"likely_pathogenic",1
+"BRCA2","p.Asp3095Glu",3095,"D","E",1,67473,"Pathogenic","criteria provided, multiple submitters, no conflicts",3,"Oct 08, 2026",2,45,-1.775,"Other",0,0,0,0.130363658070564,"likely_benign",1
+"BRCA1","p.Ile379Met",379,"I","M",0,68810,"Benign/Likely benign","criteria provided, multiple submitters, no conflicts",3,"Jun 01, 2026",1,10,-0.95,"Other",0,0,0,0.210477828979492,"likely_benign",0
+"BRCA1","p.Cys61Arg",61,"C","R",1,69027,"Pathogenic/Likely pathogenic","criteria provided, multiple submitters, no conflicts",3,"Jun 11, 2026",-3,180,3.9,"RING",2,1,1,0.922676146030426,"likely_pathogenic",1
+"BRCA1","p.Cys61Tyr",61,"C","Y",1,69031,"Pathogenic","criteria provided, multiple submitters, no conflicts",3,"May 19, 2026",-2,194,2.97,"RING",2,1,1,0.971755921840668,"likely_pathogenic",1
+"BRCA1","p.Met1Val",1,"M","V",1,69099,"Pathogenic/Likely pathogenic","criteria provided, multiple submitters, no conflicts",3,"Aug 01, 2026",1,21,-0.895,"Other",0,0,0,0.204592287540436,"likely_benign",0
+"BRCA1","p.Gln1200His",1200,"Q","H",0,69597,"Benign/Likely benign","criteria provided, multiple submitters, no conflicts",3,"Aug 01, 2026",0,24,0.12,"Other",0,0,0,0.132532894611359,"likely_benign",1
+"BRCA1","p.Thr1561Ile",1561,"T","I",0,69926,"Benign/Likely benign","criteria provided, multiple submitters, no conflicts",3,"Nov 01, 2026",-1,89,1.445,"Other",0,0,0,0.116999670863152,"likely_benign",1
+"BRCA1","p.Ser1655Phe",1655,"S","F",1,70000,"Pathogenic/Likely pathogenic","criteria provided, multiple submitters, no conflicts",3,"Jun 12, 2026",-2,155,2.775,"BRCT1",1,1,0,0.819251835346222,"likely_pathogenic",1
+"BRCA1","p.Asp1739Gly",1739,"D","G",1,70132,"Pathogenic/Likely pathogenic","criteria provided, multiple submitters, no conflicts",3,"Oct 08, 2026",-1,94,1.47,"Other",0,0,0,0.377624034881592,"likely_benign",0
+"BRCA1","p.Met18Lys",18,"M","K",1,70226,"Pathogenic/Likely pathogenic","criteria provided, multiple submitters, no conflicts",3,"May 28, 2026",-1,95,1.475,"Other",0,0,0,0.407470285892487,"likely_benign",0
+"BRCA2","p.Gly173Arg",173,"G","R",1,180554,"Pathogenic/Likely pathogenic","criteria provided, multiple submitters, no conflicts",3,"May 18, 2026",-2,125,2.625,"Other",0,0,0,0.316133916378021,"likely_benign",0
+"BRCA2","p.Tyr1751Ser",1751,"Y","S",0,476848,"Likely benign","criteria provided, multiple submitters, no conflicts",3,"Jun 02, 2026",-2,144,2.72,"Other",0,0,0,0.135844334959984,"likely_benign",1
+"BRCA1","p.Thr1684Ala",1684,"T","A",0,478569,"Likely benign","criteria provided, multiple submitters, no conflicts",3,"Jun 08, 2026",0,58,0.29,"BRCT1",1,1,0,0.710674047470093,"likely_pathogenic",0
+"BRCA1","p.Arg71Trp",71,"R","W",1,854609,"Likely pathogenic","criteria provided, multiple submitters, no conflicts",3,"Nov 04, 2026",-3,101,3.505,"Other",0,0,0,0.385174453258514,"likely_benign",0
+"BRCA2","p.Phe2794Leu",2794,"F","L",0,4740711,"Likely benign","criteria provided, multiple submitters, no conflicts",3,"Jun 23, 2026",0,22,0.11,"DBD",3,1,1,0.491654843091965,"likely_benign",0

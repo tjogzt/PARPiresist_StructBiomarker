@@ -1,6 +1,6 @@
 # Coverage limited stability and domain context in BRCA missense variant classification
 
-**Target journal:** npj Precision Oncology
+**Target journal:** Human Genomics (Research article)
 
 ## Authors
 

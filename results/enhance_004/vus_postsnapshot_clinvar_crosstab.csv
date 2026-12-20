@@ -1,0 +1,4 @@
+primary_class,0,1,All
+likely_benign,1,0,1
+likely_pathogenic,0,1,1
+All,1,1,2

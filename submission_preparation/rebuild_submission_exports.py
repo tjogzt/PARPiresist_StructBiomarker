@@ -84,6 +84,7 @@ SUPP_CAPTIONS = {
     "S9": "ClinVar ID mapping and deduplication audit for BRCA630 and PanGene797.",
     "S10": "Unified VUS 2 x 2 sensitivity counts and agreement against the primary BRCA-only six-feature model.",
     "S11": "Per-variant FoldX 5.1 BuildModel results for the ordered-region candidates (167 ok, 2 failed), with annotations.",
+    "S12": "Per-variant VUS predictions for all 5,238 unique BRCA1/2 VUS: primary BRCA-only six-feature probabilities/classes plus three sensitivity-model probabilities/classes and annotation fields (CSV-only).",
     "S13": "Feature-group ablation on BRCA630 (30 seeds).",
     "S14": "Per-fold metrics for 30 seeds x 6 models (BRCA630, pan-gene797, AlphaMissense-matched621; six/seven features).",
     "S15": "Seed-level summary (mean, SD, 2.5-97.5th percentiles) for the same 6 models and 8 metrics.",
@@ -91,6 +92,21 @@ SUPP_CAPTIONS = {
     "S17": "FoldX incremental model: per-seed mean AUC/sensitivity/specificity for six features vs six+FoldX on the 167 subset (30 seeds).",
     "S18": "FoldX incremental model summary: mean paired AUC difference, SD, range and positive seeds.",
     "S19": "Per-variant AlphaMissense scores/classes for the 621 unique matched variants.",
+    "S20": "External validation in BRCA1 saturation genome editing (Findlay 2018): primary non-overlap and sensitivity analyses.",
+    "S21": "Per-variant BRCA1 SGE features, functional classes and six-feature model predictions (n=1,837) - supplied as CSV.",
+    "S22": "Time-independent ClinVar validation: newly classified BRCA1/2 missense variants after 2026-05-15 (n=69), not in the 630 training set.",
+    "S23": "Calibration of the six-feature model: 10 equal-frequency bins from seed-mean OOF probabilities (n=630).",
+    "S24": "Threshold utility at fixed cut-offs 0.50, 0.80 (pathogenic) and 0.20 (benign).",
+    "S25": "Subgroup performance: BRCA1 vs BRCA2, per-domain, and FoldX-computable vs not-computable subsets.",
+    "S26": "Comparator panel (REVEL, BayesDel, ClinPred; EVE unavailable): coverage, matched-subset AUC and paired AUC differences vs the six-feature model.",
+    "S27": "FoldX computability (missingness) by label, domain and annotated-region proxy.",
+    "S28": "VUS orthogonal check: overlap of primary predicted classes with BRCA1 SGE functional classes.",
+    "S29": "VUS orthogonal check: overlap of primary predicted classes with post-snapshot ClinVar reclassifications.",
+    "S30": "SGE primary-set comparator context: AlphaMissense, REVEL, BayesDel and ClinPred coverage/AUC with 95% CI and paired AUC differences vs the six-feature model (EVE unavailable).",
+    "S31": "FoldX DeltaDeltaG discrimination of SGE functional classes (FUNC vs LOF) in SGE variants with available FoldX results (n=154; training-overlap noted).",
+    "S32": "Per-variant FoldX SGE analysis set (n=154) with SGE classes, FoldX ddG/SD and six-feature prediction (CSV-only).",
+    "S33": "SGE primary-set domain-stratified six-feature model performance (RING/BRCT/Other): n, AUC, false-positive rate and specificity.",
+    "S34": "Per-variant primary SGE comparator scores (AlphaMissense official, REVEL, BayesDel, ClinPred; n=1,508; CSV-only).",
 }
 
 
@@ -128,10 +144,10 @@ def export_supplementary_tables():
 
     doc.add_heading("Supplementary Tables", level=0)
     doc.add_paragraph("Generated from the canonical tables_final/*.csv files after the dedup_v1 freeze, 2026-12-20. "
-                      "Supplementary Tables S1-S19 are continuous (no gap). "
-                      "Supplementary Table S12 (5,238 per-variant VUS predictions) is supplied as a separate CSV. "
+                      "Supplementary Tables S1-S34 are continuous (no gap). "
+                      "Supplementary Tables S12 (5,238 per-variant VUS predictions), S21 (1,837 SGE per-variant predictions), S32 (154 FoldX-SGE variant rows) and S34 (1,508 SGE comparator rows) are supplied as separate CSV files. "
                       "GDSC2 is reported as Supplementary Figure S2 and Supplementary Note 1 (SUPPLEMENTARY_NOTES_v01.md).")
-    supp_order = [f"S{i}" for i in range(1, 20) if i != 12]
+    supp_order = [f"S{i}" for i in range(1, 35) if i not in (12, 21, 32, 34)]
     for j, k in enumerate(supp_order):
         f = next(TF.glob(f"Supplementary_Table_{k}_*.csv"))
         df = pd.read_csv(f, low_memory=False)

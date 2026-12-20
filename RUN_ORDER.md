@@ -67,3 +67,37 @@ Notes
 - Pipeline entry points are numbered above; do not use older scripts whose names include the superseded 644/986 or seven-feature-primary analyses.
 - code/fig4_ml_model_dedup630.R is retained only as a superseded historical attempt; the final Figure 4 uses dedup_v1_figure4_plot_v1.R with actual seed-49 out-of-fold predictions.
 - The 30 seeds are c(49, 1:29). The bootstrap seed is 20261220; seed 49 is also used for the OOF ROC display, full-data feature importance and VUS model fits. See SEEDS_AND_HYPERPARAMETERS.md.
+
+## v1.1.0 additions (PARP-ENHANCE-004/005 and submission packaging)
+
+10. External validation and calibration (ENHANCE-004)
+
+    python3 code/enhance_004_sge_features.py
+    Rscript code/enhance_004_predict_external.R
+    python3 code/enhance_004_external_metrics.py
+    python3 code/enhance_004_current_clinvar_features.py
+    python3 code/enhance_004_clinvar_metrics.py
+    Rscript code/enhance_004_oof_predictions.R
+    python3 code/enhance_004_calibration_thresholds.py
+    python3 code/enhance_004_subgroups.py
+    python3 code/enhance_004_comparators_fetch.py
+    python3 code/enhance_004_comparators_metrics.py
+    python3 code/enhance_004_missingness_circularity.py
+    python3 code/enhance_004_vus_orthogonal.py
+    python3 code/enhance_004_figures.py
+    python3 code/enhance_004_submission_tables.py
+
+11. SGE comparator context, FoldX-on-SGE and domain stratification (ENHANCE-005)
+
+    python3 code/enhance_005_sge_comparators_fetch.py
+    python3 code/enhance_005_sge_comparators_metrics.py
+    python3 code/enhance_005_sge_foldx_domains.py
+    python3 code/enhance_005_submission_tables.py
+
+12. v1.1.0 submission exports
+
+    python3 submission_preparation/rebuild_submission_exports.py
+    cd submission_preparation && pdflatex -interaction=nonstopmode -halt-on-error cover_letter.tex
+    cd .. && python3 code/build_additional_file_1.py
+
+   Outputs: Human Genomics manuscript (MANUSCRIPT_FULL_LENGTH.md/.tex/.docx/.pdf), cover_letter.pdf, Additional_file_1.pdf, Additional_file_2..5 CSVs.

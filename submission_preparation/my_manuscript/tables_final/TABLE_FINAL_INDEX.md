@@ -7,7 +7,7 @@ Main tables:
 | Table 1 | `Table1_stability_combined.csv` | FoldX 5.1 BuildModel ΔΔG (kcal/mol) for the 11 structurally mappable variants in the 172 cohort; columns Gene, Domain, HGVS, Position, FoldX ddG (kcal/mol), ClinVar Classification, PDB. Matches `results/foldx_buildmodel_172_results.csv`. |
 | Table 2 | `Table2_ML_performance.csv` | Repeated position-grouped 5-fold CV (30 seeds; mean ± SD of seed-level means) for the BRCA1/2 630-variant six-feature primary model, seven-feature sensitivity model, and the 99-variant ATM-only, 167-variant pooled non-BRCA and 797-variant all-10-gene six/seven-feature models. AUC_2.5–97.5% is the 2.5th–97.5th percentile of seed-level mean AUC. |
 
-Supplementary tables (S1–S19; continuous, no gap):
+Supplementary tables (S1–S34; continuous, no gap):
 
 | Label | File | Content |
 |---|---|---|
@@ -30,6 +30,21 @@ Supplementary tables (S1–S19; continuous, no gap):
 | S17 | `Supplementary_Table_S17_FoldX_incremental_seed_means.csv` | FoldX incremental model: per-seed mean AUC, sensitivity and specificity for six features vs six+FoldX on the 167 subset (30 seeds). |
 | S18 | `Supplementary_Table_S18_FoldX_incremental_summary.csv` | FoldX incremental comparison summary: mean paired AUC difference, SD, range and number of positive seeds. |
 | S19 | `Supplementary_Table_S19_AlphaMissense_matched621.csv` | Per-variant AlphaMissense scores/classes for the 621 unique matched variants. |
+| S20 | `Supplementary_Table_S20_SGE_external_validation.csv` | BRCA1 SGE external validation: primary non-overlap and sensitivity analyses (n, class counts, AUC/CI, PR-AUC, sensitivity, specificity, Brier). |
+| S21 | `Supplementary_Table_S21_SGE_variant_predictions.csv` | Per-variant SGE features, functional classes and six-feature model predictions (n=1,837; CSV-only large table). |
+| S22 | `Supplementary_Table_S22_new_ClinVar_predictions.csv` | Newly classified ClinVar BRCA1/2 variants after 2026-05-15 absent from 630 (n=69): annotations and model predictions. |
+| S23 | `Supplementary_Table_S23_calibration_bins.csv` | Calibration reliability bins (10 equal-frequency bins) from seed-mean OOF probabilities. |
+| S24 | `Supplementary_Table_S24_threshold_utility.csv` | Fixed-threshold utility table (p>0.50, p>0.80, p<0.20). |
+| S25 | `Supplementary_Table_S25_subgroups.csv` | Subgroup performance: gene, domain and FoldX computability subsets. |
+| S26 | `Supplementary_Table_S26_comparator_panel.csv` | REVEL, BayesDel, ClinPred and EVE coverage, matched-subset AUC and paired AUC differences. |
+| S27 | `Supplementary_Table_S27_FoldX_missingness.csv` | FoldX computability by label, domain and annotated-region proxy. |
+| S28 | `Supplementary_Table_S28_VUS_SGE_overlap.csv` | Orthogonal check of VUS primary classes against BRCA1 SGE functional classes. |
+| S29 | `Supplementary_Table_S29_VUS_new_ClinVar_overlap.csv` | Orthogonal check of VUS against post-snapshot ClinVar reclassifications. |
+| S30 | `Supplementary_Table_S30_SGE_comparator_panel.csv` | SGE primary-set comparator context: AlphaMissense, REVEL, BayesDel, ClinPred coverage/AUC with CI and paired AUC differences vs six-feature model; EVE unavailable. |
+| S31 | `Supplementary_Table_S31_FoldX_SGE_validation_metrics.csv` | FoldX ΔΔG discrimination of SGE FUNC vs LOF (n=154; all training-overlap). |
+| S32 | `Supplementary_Table_S32_FoldX_SGE_variant_predictions.csv` | Per-variant FoldX SGE analysis set (n=154; CSV-only). |
+| S33 | `Supplementary_Table_S33_SGE_domain_performance.csv` | SGE domain-stratified six-feature model performance (RING/BRCT/Other): n, AUC, FPR, specificity. |
+| S34 | `Supplementary_Table_S34_SGE_variant_comparator_scores.csv` | Per-variant primary SGE comparator scores (AlphaMissense official, REVEL, BayesDel, ClinPred; n=1,508; CSV-only). |
 
 ## Notes
 - `archive_legacy_tables/` and `backup_old_tables/` are historical and MUST NOT be submitted/used.
@@ -37,3 +52,7 @@ Supplementary tables (S1–S19; continuous, no gap):
 - `TABLE_INDEX.md` is superseded by this file (kept only as history).
 - All CSV tables were regenerated/validated after the dedup_v1 freeze. `Tables_Main_PDF.pdf`/`Tables_Main_Word.docx` and `Tables_Supplementary_Word.docx` are rebuilt by `submission_preparation/rebuild_submission_exports.py`; Supplementary Table S12 is supplied as a CSV because of its size.
 - Figure 5 is no longer a main figure: GDSC2 is Supplementary Figure S2 and is reported in `SUPPLEMENTARY_NOTES_v01.md` (Supplementary Note 1).
+
+- S20–S29 and Figures S3–S4 were added 2026-12-20 under PARP-ENHANCE-004; S21 is CSV-only alongside S12.
+
+- S30–S34 added 2026-12-20 under PARP-ENHANCE-005 (SGE comparator context, FoldX-on-SGE, SGE domain stratification); S32 and S34 are CSV-only large tables.

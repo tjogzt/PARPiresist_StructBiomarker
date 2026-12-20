@@ -1,0 +1,2 @@
+n,n_pathogenic,n_benign,auc,auc_lo,auc_hi,pr_auc,sensitivity,specificity,brier,TP,FN,TN,FP,predicted_gt05,highconf_n,highconf_of_pathogenic,highconf_of_benign
+69,48,21,0.8288690476190476,0.7192597867633311,0.9259789150907571,0.9177721683193429,0.6041666666666666,0.8095238095238095,0.20537958828154304,29,19,17,4,33,37,25,12

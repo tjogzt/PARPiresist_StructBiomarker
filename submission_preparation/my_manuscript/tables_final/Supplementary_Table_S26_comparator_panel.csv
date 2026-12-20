@@ -1,0 +1,5 @@
+comparator,n_total,n_scored,coverage_pct,n_matched,AUC_comparator,AUC_comparator_lo,AUC_comparator_hi,AUC_six_feature,delta_AUC_six_minus_comparator,delta_CI_low,delta_CI_high,note
+REVEL,630,621,98.6,621,0.9186101724861414,0.8933915310488684,0.9426740290060662,0.8767419775171713,-0.0419361414985995,-0.0730182201436496,-0.0120543726460034,MyVariant.info dbNSFP; matched-allele scores; higher = more deleterious
+BayesDel,630,624,99.0,624,0.9737461029371548,0.9626773119826216,0.9835679633538776,0.8767419775171713,-0.1000913292173265,-0.1310258801278607,-0.0716612185223859,MyVariant.info dbNSFP; matched-allele scores; higher = more deleterious
+ClinPred,630,624,99.0,624,0.9851884264070448,0.9773244907605134,0.9921853593598988,0.8767419775171713,-0.1113113173470578,-0.1415371101571971,-0.0832770146677978,MyVariant.info dbNSFP; matched-allele scores; higher = more deleterious
+EVE,630,0,0.0,0,,,,,,,,not available from MyVariant.info/dbNSFP; bulk EVE not obtained
