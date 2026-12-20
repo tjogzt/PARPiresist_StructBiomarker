@@ -63,10 +63,12 @@
 
 \begin{document}
 
-\section{Integrating evolutionary conservation, structural domain
-context, and machine learning for BRCA missense variant
-classification}\label{integrating-evolutionary-conservation-structural-domain-context-and-machine-learning-for-brca-missense-variant-classification}
+\section{Coverage limited stability and domain context in BRCA missense
+variant
+classification}\label{coverage-limited-stability-and-domain-context-in-brca-missense-variant-classification}
 
+\textbf{Qingqing Mo}¹,², \textbf{Pingbo Chen}¹,², \textbf{Cheng Xu}¹,²,
+\textbf{Ya Wang}¹,², \textbf{Ting Hu}¹,², \textbf{Qian Sun}¹,²,
 \textbf{Tao Zhu}¹,²*
 
 ¹ Department of Obstetrics and Gynecology, National Clinical Research
@@ -74,14 +76,20 @@ Center for Obstetrics and Gynecology, Tongji Hospital, Tongji Medical
 College, Huazhong University of Science and Technology, Wuhan, China
 
 ² Key Laboratory of Cancer Invasion and Metastasis (Ministry of
-Education; Hubei Key Laboratory of Tumor Invasion and Metastasis),
+Education), Hubei Key Laboratory of Tumor Invasion and Metastasis,
 Tongji Hospital, Tongji Medical College, Huazhong University of Science
 and Technology, Wuhan, China
 
 *Corresponding author: Tao Zhu, Department of Obstetrics and Gynecology,
-Tongji Hospital, Tongji Medical College, Huazhong University of Science
-and Technology, Wuhan, China. Email: zhutao@tjh.tjmu.edu.cn. ORCID:
+National Clinical Research Center for Obstetrics and Gynecology, Tongji
+Hospital, Tongji Medical College, Huazhong University of Science and
+Technology, Wuhan, China. Email: zhutao@tjh.tjmu.edu.cn. ORCID:
 0009-0001-0779-2245
+
+Author ORCIDs: Qingqing Mo 0009-0000-2946-2362; Pingbo Chen
+0009-0009-2520-1697; Cheng Xu 0009-0009-8304-5290; Ya Wang
+0000-0002-8295-0784; Ting Hu 0000-0002-9693-4697; Qian Sun
+0000-0002-9313-8986; Tao Zhu 0009-0001-0779-2245.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -101,8 +109,8 @@ position-grouped cross-validation. Adding ClinVar review confidence
 increased AUC to 0.879, but was retained only as a sensitivity analysis
 because review status differs between classified variants and VUS.
 AlphaMissense performed better on 621 matched variants, with an AUC of
-0.956. Predictions for 5,238 unique VUS are provided for research
-prioritisation and require external validation.
+0.956. Predictions for 5,238 VUS are provided for prioritisation and
+require external validation.
 
 \textbf{Keywords}: BRCA1, BRCA2, protein stability, ΔΔG, variant
 classification, cross-validation, PARP inhibitor, precision oncology
@@ -116,19 +124,19 @@ genes represent one of the most significant hereditary cancer
 predisposition syndromes, conferring lifetime risks of up to 72\% for
 breast cancer and 44\% for ovarian cancer in mutation carriers{[}1-5{]},
 with gene-panel sequencing increasingly informing risk
-assessment{[}28{]}. These genes encode critical components of the
-homologous recombination DNA repair pathway{[}6,7,8,9{]}, and their
+assessment{[}6{]}. These genes encode critical components of the
+homologous recombination DNA repair pathway{[}7-10{]}, and their
 functional loss creates genomic instability that drives tumorigenesis
 while simultaneously establishing therapeutic vulnerability to
 DNA-damaging agents and PARP inhibitors. The development of PARP
 inhibitors, including olaparib, rucaparib, and niraparib, has
 revolutionized treatment for patients with BRCA-mutant cancers,
-demonstrating superior progression-free survival{[}10,11,12{]} and
-response rates compared to conventional chemotherapy in multiple phase
-III clinical trials. However, the clinical utility of PARP inhibitors
+demonstrating superior progression-free survival{[}11-13{]} and response
+rates compared to conventional chemotherapy in multiple phase III
+clinical trials. However, the clinical utility of PARP inhibitors
 depends critically on accurate identification of patients with
 homologous recombination deficiency, most commonly through detection of
-pathogenic BRCA variants{[}13,14{]}.
+pathogenic BRCA variants{[}14-15{]}.
 
 A substantial and growing challenge in clinical genetics is the
 accumulation of variants of uncertain significance in BRCA genes,
@@ -136,12 +144,12 @@ particularly missense variants that result in single amino acid
 substitutions rather than protein truncation. Current estimates suggest
 that thousands of BRCA missense variants have been observed in clinical
 testing, yet only a fraction have received definitive pathogenicity
-classifications from expert panels such as ClinGen{[}15,16,17{]} and the
+classifications from expert panels such as ClinGen{[}16-18{]} and the
 Evidence-based Network for the Interpretation of Germline Mutant
 Alleles. This classification gap creates profound uncertainty for
 patients, who may lack clear guidance regarding cancer risk, screening
 recommendations, and treatment options. Variant reclassification rates
-of approximately 10\% per year{[}18,19{]} reflect the dynamic nature of
+of approximately 10\% per year{[}19-20{]} reflect the dynamic nature of
 this field, but many individuals continue to face prolonged diagnostic
 uncertainty that impacts clinical decision-making and psychological
 wellbeing.
@@ -154,23 +162,22 @@ definition alter the amino acid sequence but do not necessarily truncate
 the protein. The principle underlying structural analysis is that amino
 acid substitutions may destabilize the native protein fold, leading to
 decreased thermodynamic stability, accelerated degradation, impaired
-binding to interaction partners, or loss of catalytic activity{[}20{]}.
+binding to interaction partners, or loss of catalytic activity{[}21{]}.
 Computational tools such as FoldX, Rosetta, and DynaMut enable
-prediction of stability changes{[}21,22,23,24{]} (expressed as ΔΔG, the
-change in folding free energy) based on three-dimensional protein
-structures. Several studies have reported promising discrimination
-between pathogenic and benign variants using ΔΔG
-thresholds{[}25,26,27{]}, though these findings have primarily been
-validated on relatively small datasets with limited clinical
-annotations.
+prediction of stability changes{[}22-25{]} (expressed as ΔΔG, the change
+in folding free energy) based on three-dimensional protein structures.
+Several studies have reported promising discrimination between
+pathogenic and benign variants using ΔΔG thresholds{[}26-28{]}, though
+these findings have primarily been validated on relatively small
+datasets with limited clinical annotations.
 
 The BRCA1 and BRCA2 proteins present both opportunities and challenges
 for structural analysis. BRCA1 comprises multiple functional domains
-including an N-terminal RING finger domain{[}37,38{]} that mediates
+including an N-terminal RING finger domain{[}29-30{]} that mediates
 heterodimerization with BARD1 and E3 ubiquitin ligase activity, and
 tandem BRCT domains at the C-terminus that recognize phosphorylated
-protein partners involved in DNA damage response{[}31,32,33{]}. BRCA2
-contains eight BRC repeats that bind RAD51 recombinase{[}29,30{]}, a
+protein partners involved in DNA damage response{[}31-33{]}. BRCA2
+contains eight BRC repeats that bind RAD51 recombinase{[}34-35{]}, a
 central OB-fold domain that interacts with single-stranded DNA and the
 DSS1 partner protein, and a DNA-binding domain formed by helical and
 OB-fold subdomains. These well-characterized functional domains provide
@@ -178,7 +185,7 @@ structural scaffolds for interpreting mutation consequences, yet the
 large size of these proteins (BRCA1: 1863 amino acids; BRCA2: 3418 amino
 acids) and the presence of extensive intrinsically disordered regions
 complicate comprehensive structural coverage. Recent advances in protein
-structure prediction, particularly AlphaFold2{[}34,35{]}, have enabled
+structure prediction, particularly AlphaFold2{[}36-37{]}, have enabled
 near-experimental quality models for full-length proteins, opening new
 possibilities for systematic structural analysis.
 
@@ -201,7 +208,7 @@ predictions correlate with therapeutic response to PARP inhibitors. In
 principle, pathogenic variants that disrupt BRCA function should create
 homologous recombination deficiency and PARP inhibitor sensitivity.
 Large pharmacogenomic databases such as the Genomics of Drug Sensitivity
-in Cancer provide opportunity to test this relationship{[}36{]} across
+in Cancer provide opportunity to test this relationship{[}38{]} across
 hundreds of cancer cell lines with matched genomic and drug response
 data. However, the diversity of BRCA mutation types, cancer types
 represented, and complexity of genomic backgrounds complicate
@@ -557,7 +564,7 @@ of missense variants occur in intrinsically disordered regions where
 folding stability is undefined. These findings are consistent with prior
 work that applied protein folding-energy calculations to BRCA variant
 classification and reported only partial discriminative
-accuracy{[}42{]}, and with the growing recognition that protein
+accuracy{[}39{]}, and with the growing recognition that protein
 stability represents only one of many mechanisms by which missense
 mutations cause disease, and that thermodynamic measurements of global
 fold stability may not capture effects on protein-protein interactions,
@@ -618,7 +625,7 @@ information (PM1) and computational evidence, but the present framework
 has not been calibrated as formal ACMG evidence and its weights remain
 research-grade proposals. The interface feature reflects annotated
 binding regions, including the BRCA2-DSS1 region (amino acids
-2481-2832){[}47{]}, rather than residue-level structural interfaces for
+2481-2832){[}40{]}, rather than residue-level structural interfaces for
 every variant, and should be interpreted accordingly.
 
 Several important limitations should be considered when interpreting
@@ -658,7 +665,7 @@ which are uniformly pathogenic by ACMG guidelines) number only 8 cell
 lines, of which just 4 have interpretable IC50 values---far too few for
 any adequately powered sensitivity comparison. This gap reflects the
 well-documented capacity of cancer cell lines to acquire compensatory
-mechanisms{[}48,49{]}---such as BRCA reversion mutations{[}50,51{]},
+mechanisms{[}41-42{]}---such as BRCA reversion mutations{[}43-44{]},
 alternative homologous recombination pathway activation, or 53BP1
 loss---that restore DNA repair capacity independent of the original BRCA
 mutation, and it underscores a broader limitation of cell-line
@@ -680,13 +687,13 @@ PolyPhen-2-like (Grantham \textgreater{} 150, or Grantham \textgreater{}
 of 0.889 and 0.895, but sensitivity of only 0.266 and 0.369 (accuracy
 0.651 and 0.694). These approximations likely underestimate established
 tools, which use additional alignment, structural and machine-learning
-information (for example, PROVEAN{[}46{]}), but they show that any
+information (for example, PROVEAN{[}45{]}), but they show that any
 single feature or threshold leaves an unfavorable
 sensitivity-specificity trade-off. The primary six-feature XGBoost model
 improves on these single-feature approaches while remaining transparent.
 
 \textbf{Comparison with AlphaMissense.} AlphaMissense (Cheng et al.,
-2023, Science){[}61{]} is a variant-effect predictor built on the
+2023, Science){[}46{]} is a variant-effect predictor built on the
 AlphaFold protein structure architecture and fine-tuned with weak labels
 from human and primate population allele frequencies; ClinVar
 annotations were used primarily for calibration and evaluation, not as
@@ -706,7 +713,7 @@ methods were developed with different label sources and calibration
 procedures, but it defines the current performance cost of restricting
 the model to six interpretable features.
 
-\textbf{ACMG/AMP evidence integration{[}15,16{]}.} Our framework aligns
+\textbf{ACMG/AMP evidence integration{[}16-17{]}.} Our framework aligns
 with the ACMG/AMP variant interpretation guidelines, whose PP3 and PM1
 criteria can in principle accommodate computational and domain-level
 evidence. We propose, as a research hypothesis requiring formal
@@ -730,7 +737,7 @@ ProtBERT) with the features identified here may further improve
 classification by capturing higher-order sequence-structure
 relationships. Second, external validation using independent
 clinically-annotated variant sets, such as those from the BRCA Exchange
-or prospective clinical testing cohorts{[}17,52{]}, is essential to
+or prospective clinical testing cohorts{[}18,47{]}, is essential to
 establish generalizability. Third, extension of this framework to VUS
 reclassification prediction---identifying which currently uncertain
 variants are most likely to be reclassified as pathogenic upon
@@ -740,7 +747,7 @@ feature weightings based on structural context may capture the
 differential sensitivity to mutation that we observed across functional
 domains. Fifth, prospective evaluation of model predictions against
 functional assay results, such as saturation genome editing data for
-BRCA1{[}53,54{]}, would provide orthogonal validation independent of
+BRCA1{[}48-49{]}, would provide orthogonal validation independent of
 clinical annotations.
 
 In conclusion, a transparent six-feature model integrating substitution
@@ -769,7 +776,7 @@ and protein-language-model features.
 compilation}\label{data-sources-and-variant-compilation}
 
 BRCA missense variants were compiled from two complementary
-sources{[}55,56{]} to maximize both coverage and annotation quality. The
+sources{[}50-51{]} to maximize both coverage and annotation quality. The
 Cancer Genome Atlas pan-cancer dataset, accessed through the MC3
 mutation calling pipeline (version 1.0), provided variants observed
 across diverse tumor types with annotation of clinical significance
@@ -781,7 +788,7 @@ coverage of the BRCA variant spectrum.
 
 Clinical pathogenicity annotations were obtained from ClinVar (snapshot
 downloaded 24 May 2026; latest record LastEvaluated 15 May
-2026){[}57,58{]}, the NIH-sponsored database of variant interpretations
+2026){[}52-53{]}, the NIH-sponsored database of variant interpretations
 with submitter-provided clinical significance classifications and review
 status; ClinVar record deduplication and the ClinVar ID mapping are
 summarized in Supplementary Table S9. We extracted classifications of
@@ -826,12 +833,12 @@ be computed for only 11 of the 172 variants (6.4\%) in the initial
 cohort, and for 167 of the 630 variants (26.5\%) in the expanded cohort;
 169 candidates were evaluated and 2 failed. Variants in the BRCA2
 DNA-binding domain (20 of 172) could not be mapped because the available
-DBD crystal structures (PDB 1MJE and 1MIU){[}39{]} contain the mouse
+DBD crystal structures (PDB 1MJE and 1MIU){[}54{]} contain the mouse
 BRCA2 DBD, whose residue numbering is not alignable to the human
 sequence.
 
 Stability changes upon mutation were quantified using the FoldX 5.1
-suite (BuildModel after standard RepairPDB){[}21{]}. For each missense
+suite (BuildModel after standard RepairPDB){[}22{]}. For each missense
 variant, the ΔΔG (kcal/mol) was computed as the difference in folding
 free energy between the mutant and the wild-type protein, with positive
 values indicating destabilization; five independent BuildModel runs were
@@ -998,7 +1005,7 @@ single submitter; 0: no assertion criteria).
 \subsubsection{XGBoost classification and
 cross-validation}\label{xgboost-classification-and-cross-validation}
 
-Model training and evaluation were performed using XGBoost{[}59,60{]}
+Model training and evaluation were performed using XGBoost{[}55-56{]}
 (Extreme Gradient Boosting) implemented in R (version 4.5.0) with the
 xgboost package (version 1.7.6.1). The primary model used six features:
 BLOSUM62 score, Grantham distance, combined BLOSUM62-Grantham score,
@@ -1068,10 +1075,14 @@ Tongji Medical College, Huazhong University of Science and Technology.
 
 \subsection{Author Contributions}\label{author-contributions}
 
-T.Z. conceived and designed the study, curated and analyzed the data,
-developed the prediction models, performed the statistical analyses,
-generated all figures and tables, wrote the manuscript, and approved the
-final version.
+Qingqing Mo (first author): Conceptualization, Investigation, Writing --
+original draft. Pingbo Chen: Resources, Validation, Writing -- review \&
+editing. Cheng Xu: Formal analysis, Funding acquisition, Writing --
+review \& editing. Ya Wang: Resources, Funding acquisition, Writing --
+review \& editing. Ting Hu: Resources, Data curation, Writing -- review
+\& editing. Qian Sun: Software, Formal analysis, Funding acquisition.
+Tao Zhu (corresponding author): Conceptualization, Methodology,
+Supervision. All authors reviewed and approved the final version.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -1083,8 +1094,9 @@ The authors declare no competing interests related to this work.
 
 \subsection{Funding}\label{funding}
 
-This research received no specific grant from any funding agency in the
-public, commercial, or not-for-profit sectors.
+This work was supported by the National Natural Science Foundation of
+China (Grant Nos. 82403759 to C.X., 82403616 to Y.W., and 82403469 to
+Q.S.).
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -1218,6 +1230,10 @@ plotted.
   Genetic Variants in Women With Family History. \emph{JAMA Netw. Open}
   \textbf{5}, e2229200 (2022).
 \item
+  Easton, D. F. et al.~Gene-panel sequencing and the prediction of
+  breast-cancer risk. \emph{N. Engl. J. Med.} \textbf{372}, 2243-2252
+  (2015).
+\item
   Narod, S. A. \& Foulkes, W. D. BRCA1 and BRCA2: 1994 and beyond.
   \emph{Nat. Rev.~Cancer} \textbf{4}, 665-676 (2004).
 \item
@@ -1307,17 +1323,13 @@ plotted.
   pathogenicity prediction methods on missense variants. \emph{Hum.
   Mutat.} \textbf{32}, 358-368 (2011).
 \item
-  Easton, D. F. et al.~Gene-panel sequencing and the prediction of
-  breast-cancer risk. \emph{N. Engl. J. Med.} \textbf{372}, 2243-2252
-  (2015).
+  Wu, L. C. et al.~Identification of a RING protein that can interact in
+  vivo with the BRCA1 gene product. \emph{Nat. Genet.} \textbf{14},
+  430-440 (1996).
 \item
-  Shivji, M. K. et al.~The BRC repeats in BRCA2 are critical for RAD51
-  binding and resistance to methyl methanesulfonate treatment.
-  \emph{Mol. Cell. Biol.} \textbf{26}, 3365-3381 (2006).
-\item
-  Pellegrini, L. et al.~Insights into DNA recombination from the
-  structure of a RAD51-BRCA2 complex. \emph{Nature} \textbf{420},
-  287-293 (2002).
+  Brzovic, P. S., Rajagopal, P., Hoyt, D. W., King, M. C. \& Klevit, R.
+  E. Structure of a BRCA1-BARD1 heterodimeric RING-RING complex.
+  \emph{Nat. Struct. Biol.} \textbf{8}, 833-837 (2001).
 \item
   Liu, J. \& Nussinov, R. Molecular dynamics reveal the essential role
   of linker motions in the function of BRCA2 BRCT domains.
@@ -1331,6 +1343,14 @@ plotted.
   transcriptional repression functions in a BRCA1 N-terminal fragment.
   \emph{Biochemistry} \textbf{44}, 12779-12786 (2005).
 \item
+  Shivji, M. K. et al.~The BRC repeats in BRCA2 are critical for RAD51
+  binding and resistance to methyl methanesulfonate treatment.
+  \emph{Mol. Cell. Biol.} \textbf{26}, 3365-3381 (2006).
+\item
+  Pellegrini, L. et al.~Insights into DNA recombination from the
+  structure of a RAD51-BRCA2 complex. \emph{Nature} \textbf{420},
+  287-293 (2002).
+\item
   Jumper, J. et al.~Highly accurate protein structure prediction with
   AlphaFold. \emph{Nature} \textbf{596}, 583-589 (2021).
 \item
@@ -1342,44 +1362,9 @@ plotted.
   for exploring multidimensional cancer genomics data. \emph{Cancer
   Discov.} \textbf{2}, 401-404 (2012).
 \item
-  Wu, L. C. et al.~Identification of a RING protein that can interact in
-  vivo with the BRCA1 gene product. \emph{Nat. Genet.} \textbf{14},
-  430-440 (1996).
-\item
-  Brzovic, P. S., Rajagopal, P., Hoyt, D. W., King, M. C. \& Klevit, R.
-  E. Structure of a BRCA1-BARD1 heterodimeric RING-RING complex.
-  \emph{Nat. Struct. Biol.} \textbf{8}, 833-837 (2001).
-\item
-  Yang, H. et al.~BRCA2 function in DNA binding and recombination from a
-  BRCA2-DSS1-ssDNA structure. \emph{Science} \textbf{297}, 1837-1848
-  (2002).
-\item
-  Yang, W. et al.~Genomics of Drug Sensitivity in Cancer (GDSC): a
-  resource for therapeutic biomarker discovery in cancer cells.
-  \emph{Nucleic Acids Res.} \textbf{41}, D955-D961 (2013).
-\item
-  Garnett, M. J. et al.~Systematic identification of genomic markers of
-  drug sensitivity in cancer cells. \emph{Nature} \textbf{483}, 570-575
-  (2012).
-\item
   Bajaj, R. et al.~Accurate prediction of BRCA1 and BRCA2 pathogenic
   variants by studying protein folding energy. \emph{Life Sci. Alliance}
   \textbf{3}, e201900570 (2020).
-\item
-  Ng, P. C. \& Henikoff, S. Predicting the effects of amino acid
-  substitutions on protein function. \emph{Annu. Rev.~Genomics Hum.
-  Genet.} \textbf{7}, 61-80 (2006).
-\item
-  Adzhubei, I. A. et al.~A method and server for predicting damaging
-  missense mutations. \emph{Nat. Methods} \textbf{7}, 248-249 (2010).
-\item
-  Sim, N. et al.~SIFT web server: predicting effects of amino acid
-  substitutions on proteins. \emph{Nucleic Acids Res.} \textbf{40},
-  W452-W457 (2012).
-\item
-  Choi, Y., Sims, G. E., Murphy, S., Miller, J. R. \& Chan, A. P.
-  Predicting the functional effect of amino acid substitutions and
-  indels. \emph{PLoS One} \textbf{7}, e46638 (2012).
 \item
   Williams, R. S. et al.~Detection of protein folding defects caused by
   BRCA1-BRCT truncation and missense mutations. \emph{J. Biol. Chem.}
@@ -1401,6 +1386,14 @@ plotted.
   van der Hout, A. H. et al.~A stringent criterion for the clinical
   significance of BRCA1 and BRCA2 variants. \emph{J. Med. Genet.}
   \textbf{55}, 597-606 (2018).
+\item
+  Choi, Y., Sims, G. E., Murphy, S., Miller, J. R. \& Chan, A. P.
+  Predicting the functional effect of amino acid substitutions and
+  indels. \emph{PLoS One} \textbf{7}, e46638 (2012).
+\item
+  Cheng, J. et al.~Accurate proteome-wide missense variant effect
+  prediction with AlphaMissense. \emph{Science} \textbf{381}, eadg7492
+  (2023).
 \item
   Li, M. M., Datto, M., Duncavage, E. J. et al.~Standards and Guidelines
   for the Interpretation and Reporting of Sequence Variants in Cancer: A
@@ -1429,6 +1422,10 @@ plotted.
   interpretations and supporting evidence. \emph{Nucleic Acids Res.}
   \textbf{46}, D1062-D1067 (2018).
 \item
+  Yang, H. et al.~BRCA2 function in DNA binding and recombination from a
+  BRCA2-DSS1-ssDNA structure. \emph{Science} \textbf{297}, 1837-1848
+  (2002).
+\item
   Kellogg, E. H., Leaver-Fay, A. \& Baker, D. Role of conformational
   sampling in computing mutation-induced changes in protein structure
   and stability. \emph{Proteins} \textbf{79}, 830-838 (2011).
@@ -1436,10 +1433,6 @@ plotted.
   Van Durme, J. et al.~Solving the torsion angle selection problem by
   graph theory: folding the coiled-coil region of the BRCA2 protein.
   \emph{Pac. Symp. Biocomput.} 2004, 151-162 (2004).
-\item
-  Cheng, J. et al.~Accurate proteome-wide missense variant effect
-  prediction with AlphaMissense. \emph{Science} \textbf{381}, eadg7492
-  (2023).
 \end{enumerate}
 
 \end{document}

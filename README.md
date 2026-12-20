@@ -1,15 +1,20 @@
-# PARPiresist_StructBiomarker — dedup_v1 frozen release
+# PARPiresist_StructBiomarker — dedup_v1 corrected frozen release
 
-- **Release:** dedup_v1_20261220
+- **Release:** dedup_v1_20261220b (corrected)
 - **Date:** 2026-12-20
 - **GitHub:** https://github.com/tjogzt/PARPiresist_StructBiomarker
-- **Zenodo DOI:** https://doi.org/10.5281/zenodo.25445494
+- **Zenodo (concept DOI, resolves to the latest version):** https://doi.org/10.5281/zenodo.25445494
 - **License:** MIT (see LICENSE)
 
-This repository is the frozen code-and-processed-data release accompanying the manuscript
-"Integrating evolutionary conservation, structural domain context, and machine learning for BRCA missense variant classification" (Tao Zhu).
+This repository is the corrected frozen code-and-processed-data release accompanying the manuscript
+"Coverage limited stability and domain context in BRCA missense variant classification"
+by Qingqing Mo, Pingbo Chen, Cheng Xu, Ya Wang, Ting Hu, Qian Sun, and Tao Zhu (corresponding author).
 
-It is the analysis snapshot for the submission. Earlier pre-dedup artifacts based on 644 BRCA1/2 and 986 pan-gene variants, and a seven-feature primary model, are superseded and are not the current analysis basis.
+This corrected release supersedes the earlier dedup_v1_20261220 archive for submission purposes; the earlier archive is retained on Zenodo under the same concept DOI. It is the analysis snapshot for the submission. Earlier pre-dedup artifacts based on 644 BRCA1/2 and 986 pan-gene variants, and a seven-feature primary model, are superseded and are not the current analysis basis.
+
+## Funding
+
+This work was supported by the National Natural Science Foundation of China (Grant Nos. 82403759 to C.X., 82403616 to Y.W., and 82403469 to Q.S.).
 
 ## Frozen analysis design
 
@@ -39,7 +44,7 @@ Other frozen findings: AlphaMissense matched-621 AUC 0.956 versus 0.874 ± 0.006
 - data/processed/ — processed input and frozen analysis data. dedup_v1/ contains the frozen 630/797 tables, ClinVar ID mapping, FoldX subset and frozen manifest.
 - results/dedup_v1_rerun/ — all dedup_v1 result files, including per-fold CV metrics, VUS predictions, ablation, FoldX CI/incremental and figure source data.
 - results/ — selected upstream FoldX/GDSC result files needed for reproducibility.
-- submission_preparation/my_manuscript/ — final canonical manuscript source and exports, final Table 1–2 and Supplementary Tables S1–S19, final Figures 1–4 and Supplementary Figures S1–S2, and Supplementary Notes.
+- submission_preparation/my_manuscript/ — final canonical manuscript source and exports, final Table 1–2 and Supplementary Tables S1–S19, final Figures 1–4 and Supplementary Figures S1–S2, and Supplementary Notes; author metadata, CRediT contributions and conflict-of-interest statement.
 - submission_preparation/cover_letter.pdf / .tex — final cover letter.
 - RUN_ORDER.md, SOFTWARE_ENVIRONMENT.md, DATA_DICTIONARY.md, DATA_PROVENANCE.md, SEEDS_AND_HYPERPARAMETERS.md — reproduction details.
 
@@ -50,8 +55,8 @@ Other frozen findings: AlphaMissense matched-621 AUC 0.956 versus 0.874 ± 0.006
 
 ## Citation
 
-If you use this release: Zhu, T. (2026). PARPiresist_StructBiomarker dedup_v1: code and processed data for six-feature BRCA missense variant classification [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25445494
+If you use this release: Mo, Q., Chen, P., Xu, C., Wang, Y., Hu, T., Sun, Q., & Zhu, T. (2026). PARPiresist_StructBiomarker dedup_v1 (corrected): code and processed data for six-feature BRCA missense variant classification [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25445494
 
 ## Contact
 
-Tao Zhu, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology; ORCID 0009-0001-0779-2245.
+Tao Zhu, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology; ORCID 0009-0001-0779-2245; email zhutao@tjh.tjmu.edu.cn.
