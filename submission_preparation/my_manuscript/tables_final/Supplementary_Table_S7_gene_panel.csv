@@ -1,0 +1,11 @@
+Gene.Symbol,Gene.Name,Chromosome,Function,Included.in.Analysis,n_unique,n_pathogenic,n_benign
+BRCA1,BRCA1 DNA repair associated,17q21.31,Homologous recombination DNA repair,Primary,333,153,180
+BRCA2,BRCA2 DNA repair associated,13q13.1,Homologous recombination DNA repair,Primary,297,88,209
+PALB2,Partner and localizer of BRCA2,16q12.2,BRCA2 localization and stabilization,Secondary,19,6,13
+RAD51,RAD51 recombinase,15q15.1,Homologous recombination,Secondary,4,2,2
+RAD51C,RAD51 paralog C,17q22,Homologous recombination repair,Secondary,10,7,3
+RAD51D,RAD51 paralog D,11q13,Homologous recombination repair,Secondary,4,0,4
+ATM,ATM serine/threonine kinase,11q22.3,DNA damage response kinase,Secondary,99,67,32
+CHEK2,Checkpoint kinase 2,22q12.1,Cell cycle checkpoint,Secondary,7,5,2
+BARD1,BRCA1 associated RING domain 1,2q34,BRCA1 ubiquitin ligase activity,Secondary,13,1,12
+BRIP1,BRCA1 interacting protein 1,17q23.2,DNA repair,Secondary,11,5,6

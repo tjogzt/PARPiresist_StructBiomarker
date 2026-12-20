@@ -1,0 +1,59 @@
+% =============================================================================
+% Cover Letter - npj Precision Oncology submission
+% Manuscript: Integrating evolutionary conservation, structural domain context,
+%              and machine learning for BRCA missense variant classification
+% Author: Tao Zhu
+% =============================================================================
+\documentclass[11pt]{letter}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{hyperref}
+
+\signature{Tao Zhu, M.D.\\
+Department of Obstetrics and Gynecology\\
+Tongji Hospital, Tongji Medical College\\
+Huazhong University of Science and Technology\\
+Wuhan, Hubei Province, China\\
+Email: \texttt{zhutao@tjh.tjmu.edu.cn}\\
+ORCID: 0009-0001-0779-2245}
+
+\address{%
+Tao Zhu\\
+Department of Obstetrics and Gynecology\\
+Tongji Hospital, Tongji Medical College, HUST\\
+1095 Jiefang Avenue, Wuhan 430030, Hubei, China}
+
+\date{\today}
+
+\begin{document}
+
+\begin{letter}{The Editor\\
+npj Precision Oncology\\
+Nature Portfolio\\
+London, UK}
+
+\opening{Dear Editor,}
+
+I am pleased to submit our manuscript entitled ``Integrating evolutionary conservation, structural domain context, and machine learning for BRCA missense variant classification'' for your consideration as a research article in \textit{npj Precision Oncology}.
+
+This study addresses a critical challenge in precision oncology: the large number of BRCA1/2 missense variants of uncertain significance (VUS) that limit genetic risk assessment and PARP inhibitor guidance. We evaluated whether structure-based stability (FoldX $\Delta\Delta G$) could discriminate pathogenic from benign BRCA missense variants, and then developed a transparent, interpretable machine-learning framework that integrates evolutionary conservation with structural domain context.
+
+Key findings:
+\begin{enumerate}
+\item \textbf{Structure-based stability is accurate but coverage-limited.} FoldX 5.1 BuildModel $\Delta\Delta G$ was computable for only 11 of 172 variants (6.4\%) in the initial cohort and 167 of 630 unique variants (26.5\%) in the expanded cohort, because most BRCA missense variants lie in intrinsically disordered regions. On the matched ordered-region subset (n = 167), FoldX $\Delta\Delta G$ achieved an AUC of 0.830 (Cohen's $d = 1.091$), higher than BLOSUM62 (AUC 0.659) and Grantham distance (AUC 0.694); however, its limited coverage prevents it from serving as a genome-wide feature.
+\item \textbf{A transparent six-feature primary model.} Using repeated position-grouped 5-fold cross-validation (30 seeds, fixed hyperparameters, 100 boosting rounds, no early stopping), our XGBoost model achieved an AUC of 0.870 $\pm$ 0.006, sensitivity 0.678 and specificity 0.900 on 630 unique high-confidence ClinVar missense variants, with pathogenic as the positive class. ClinVar review confidence was excluded from the primary model to avoid annotation-process leakage; adding it as a sensitivity analysis increased AUC to 0.879, mainly through sensitivity. On 621 matched variants, AlphaMissense remained more accurate (AUC 0.956, sensitivity 0.862, specificity 0.974).
+\item \textbf{Pan-gene evaluation.} The deduplicated 10-gene cohort contained 797 unique variants. Internal repeated cross-validation gave an AUC of 0.819 for the six-feature model and 0.834 when review confidence was added, below the BRCA1/2-only result; these are not leave-one-gene-out transfer results.
+\item \textbf{VUS prediction resource.} After deduplicating 10,708 ClinVar records to 5,238 unique BRCA1/2 protein variants, the primary BRCA-only six-feature model identified 607 variants as likely pathogenic (probability $>0.5$) and 3,259 with high-confidence predictions (probability $>0.80$ or $<0.20$). A 2 $\times$ 2 model-choice sensitivity analysis is reported in Supplementary Tables S4 and S10, and per-variant primary probabilities are explicitly labelled in Supplementary Table S12.
+\item \textbf{A pharmacogenomic gap.} GDSC2 contains no BRCA missense variants among cell lines with olaparib response data, so cell-line pharmacogenomics cannot validate missense classifiers; this exploratory analysis is reported in Supplementary Note 1 and Supplementary Fig. S2 (Supplementary Table S5).
+\end{enumerate}
+
+We believe the work fits \textit{npj Precision Oncology} because it combines variant interpretation, computational structural biology, and machine learning in a clinically relevant, transparent framework. All data are from public resources (ClinVar, TCGA, COSMIC, AlphaFold DB, GDSC). The analysis code and processed data are publicly available in the GitHub repository (\url{https://github.com/tjogzt/PARPiresist_StructBiomarker}) and the frozen version is archived at Zenodo (\url{https://doi.org/10.5281/zenodo.25445494}). The manuscript has not been published elsewhere and is not under consideration by another journal. The author declares no competing interests. Large language models were used only as computational assistance for code writing and text editing, as described in the Methods.
+
+Thank you for your consideration.
+
+\closing{Sincerely,}
+
+\end{letter}
+
+\end{document}

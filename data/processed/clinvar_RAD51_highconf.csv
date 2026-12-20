@@ -1,0 +1,9 @@
+Gene,AA_Change,_ref_aa,_pos,_alt_aa,Label,ClinicalSignificance,Review_score,ReviewStatus,Chromosome,Position,AlleleID,Name_full
+RAD51,p.Ala293Thr,Ala,293,Thr,Pathogenic,Pathogenic/Likely pathogenic,3,"criteria provided, multiple submitters, no conflicts",15,41022153,359044,NM_002875.5(RAD51):c.877G>A (p.Ala293Thr)
+RAD51,p.Ala293Thr,Ala,293,Thr,Pathogenic,Pathogenic/Likely pathogenic,3,"criteria provided, multiple submitters, no conflicts",15,40729955,359044,NM_002875.5(RAD51):c.877G>A (p.Ala293Thr)
+RAD51,p.Glu258Lys,Glu,258,Lys,Pathogenic,Likely pathogenic,3,"criteria provided, multiple submitters, no conflicts",15,41021830,513451,NM_002875.5(RAD51):c.772G>A (p.Glu258Lys)
+RAD51,p.Glu258Lys,Glu,258,Lys,Pathogenic,Likely pathogenic,3,"criteria provided, multiple submitters, no conflicts",15,40729632,513451,NM_002875.5(RAD51):c.772G>A (p.Glu258Lys)
+RAD51,p.Ala55Val,Ala,55,Val,Benign,Benign/Likely benign,3,"criteria provided, multiple submitters, no conflicts",15,40993338,739589,NM_002875.5(RAD51):c.164C>T (p.Ala55Val)
+RAD51,p.Ala55Val,Ala,55,Val,Benign,Benign/Likely benign,3,"criteria provided, multiple submitters, no conflicts",15,40701140,739589,NM_002875.5(RAD51):c.164C>T (p.Ala55Val)
+RAD51,p.Thr139Met,Thr,139,Met,Benign,Likely benign,3,"criteria provided, multiple submitters, no conflicts",15,41001295,2119261,NM_002875.5(RAD51):c.416C>T (p.Thr139Met)
+RAD51,p.Thr139Met,Thr,139,Met,Benign,Likely benign,3,"criteria provided, multiple submitters, no conflicts",15,40709097,2119261,NM_002875.5(RAD51):c.416C>T (p.Thr139Met)

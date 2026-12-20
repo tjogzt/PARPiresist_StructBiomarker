@@ -1,0 +1,20 @@
+{
+  "created": "2026-12-20T16:48:03",
+  "rule": "unique protein variant = Gene + AA_Change; keep highest Review_score; tie-break smallest numeric ClinVar ID then original row index",
+  "input_sha256": {
+    "features_scored.csv": "42b84667f3e5de0be3519a623d9dbfb23ecac8c4045a123236da93d2fe43b3ee",
+    "features_pangene_v2.csv": "75d0fc9719f384efec95ddf3980e568879130ee0de8bea0ccf24512eb2931acf"
+  },
+  "output_sha256": {
+    "features_brca_dedup_v1.csv": "3538109e3ac8611f7c9869b43253ce51c3a1edb0a2fd22f714880384f9176d82",
+    "features_pangene_dedup_v1.csv": "6470b1b08f98a04fecbd5ea003bd97cea27389f347c68410f4a4c0963ad97455",
+    "clinvar_id_map_brca_v1.csv": "d632e103a1867cc7cd3856e6451b50da35499cc929ba32134c29928a3e478e38",
+    "clinvar_id_map_pangene_v1.csv": "63d3a4f986b6498d94b657be4921b78504106a678dd0c4644750bc0c4aa2f17f"
+  },
+  "counts": {
+    "brca_input": 644,
+    "brca_unique": 630,
+    "pangene_input": 986,
+    "pangene_unique": 797
+  }
+}

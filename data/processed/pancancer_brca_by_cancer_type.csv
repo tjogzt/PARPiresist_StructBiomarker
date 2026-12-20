@@ -1,0 +1,3 @@
+"cancer_type","gene","n_mutations","n_samples"
+"TCGA","BRCA2",457,303
+"TCGA","BRCA1",196,176

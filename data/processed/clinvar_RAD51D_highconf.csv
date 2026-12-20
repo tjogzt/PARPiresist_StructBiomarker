@@ -1,0 +1,9 @@
+Gene,AA_Change,_ref_aa,_pos,_alt_aa,Label,ClinicalSignificance,Review_score,ReviewStatus,Chromosome,Position,AlleleID,Name_full
+RAD51D,p.Arg232Gln,Arg,232,Gln,Benign,Benign/Likely benign,3,"criteria provided, multiple submitters, no conflicts",17,33430316,142575,NM_002878.4(RAD51D):c.695G>A (p.Arg232Gln)
+RAD51D,p.Arg232Gln,Arg,232,Gln,Benign,Benign/Likely benign,3,"criteria provided, multiple submitters, no conflicts",17,35103297,142575,NM_002878.4(RAD51D):c.695G>A (p.Arg232Gln)
+RAD51D,p.Glu233Gly,Glu,233,Gly,Benign,Benign/Likely benign,3,"criteria provided, multiple submitters, no conflicts",17,33430313,142576,NM_002878.4(RAD51D):c.698A>G (p.Glu233Gly)
+RAD51D,p.Glu233Gly,Glu,233,Gly,Benign,Benign/Likely benign,3,"criteria provided, multiple submitters, no conflicts",17,35103294,142576,NM_002878.4(RAD51D):c.698A>G (p.Glu233Gly)
+RAD51D,p.Thr328Ile,Thr,328,Ile,Benign,Benign/Likely benign,3,"criteria provided, multiple submitters, no conflicts",17,33427976,151057,NM_002878.4(RAD51D):c.983C>T (p.Thr328Ile)
+RAD51D,p.Thr328Ile,Thr,328,Ile,Benign,Benign/Likely benign,3,"criteria provided, multiple submitters, no conflicts",17,35100957,151057,NM_002878.4(RAD51D):c.983C>T (p.Thr328Ile)
+RAD51D,p.Arg165Gln,Arg,165,Gln,Benign,Benign,3,"criteria provided, multiple submitters, no conflicts",17,33433487,151873,NM_002878.4(RAD51D):c.494G>A (p.Arg165Gln)
+RAD51D,p.Arg165Gln,Arg,165,Gln,Benign,Benign,3,"criteria provided, multiple submitters, no conflicts",17,35106468,151873,NM_002878.4(RAD51D):c.494G>A (p.Arg165Gln)

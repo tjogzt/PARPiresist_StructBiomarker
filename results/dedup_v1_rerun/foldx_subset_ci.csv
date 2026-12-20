@@ -1,0 +1,2 @@
+"cohort","n","pathogenic","benign","auc_obs","delong_lo","delong_hi","bootstrap_lo","bootstrap_hi"
+"foldx_subset_167",167,144,23,0.829710144927536,0.766329998242766,0.893090291612306,0.761473429951691,0.890398550724638

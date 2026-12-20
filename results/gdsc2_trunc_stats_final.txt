@@ -1,0 +1,20 @@
+Strict GDSC2 caliber (recomputed from data/processed/gdsc2_brca_ic50.csv, 2026-09)
+intersection_n=542
+trunc_n=8
+missense_n=0
+wt_n=534
+trunc_with_usable_IC50_n=4
+trunc_usable_IC50_uM: 20.277, 23.237, 25.021, 31.680
+trunc_usable_IC50_median_uM=24.129
+Note: no inferential group comparison is reported; only 4 truncating lines have
+interpretable IC50. The earlier 51/916, p=0.4713 caliber was from a looser
+mutation definition and is superseded. p=0.6299 belongs to a separate early
+BRCA1-vs-BRCA2 clinical-response endpoint and is not a GDSC2 result.
+
+WT_finite_IC50_n=234
+WT_usable_IC50_n=143
+WT_usable_IC50_median_uM=16.146
+WT_usable_IC50_IQR_uM=8.053-21.298
+WT_above_100_uM_n=91
+WT_above_1000_uM_n=62
+usable_IC50_definition: finite and <=100 uM (unified across text, S5, Figure 5)

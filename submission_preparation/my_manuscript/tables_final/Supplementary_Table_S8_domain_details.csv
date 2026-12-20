@@ -1,0 +1,15 @@
+Domain,Gene,Start_End,Function,Variants_in_630
+RING,BRCA1,24-65,BARD1 interaction / E3 ubiquitin ligase activity (importance 2),38
+BRCT1,BRCA1,1646-1736,"Phospho-peptide recognition, tandem BRCT repeat 1 (importance 1)",53
+BRCT2,BRCA1,1760-1855,"Phospho-peptide recognition, tandem BRCT repeat 2 (importance 1)",39
+Coiled-coil,BRCA1,1395-1424,PALB2 interaction (importance 1),5
+BRC1,BRCA2,1002-1036,RAD51 recruitment (importance 1),1
+BRC2,BRCA2,1212-1246,RAD51 recruitment (importance 1),1
+BRC3,BRCA2,1424-1458,RAD51 recruitment (importance 1),1
+BRC4,BRCA2,1521-1555,RAD51 recruitment (importance 1),3
+BRC5,BRCA2,1666-1700,RAD51 recruitment (importance 1),2
+BRC6,BRCA2,1830-1864,RAD51 recruitment (importance 1),1
+BRC7,BRCA2,1971-2005,RAD51 recruitment (importance 1),0
+BRC8,BRCA2,2050-2084,RAD51 recruitment (importance 1),2
+DBD,BRCA2,2670-3069,DNA-binding domain = OB1 (2670-2800) + OB2 (2801-2930) + OB3 (2931-3069) (importance 3),60
+Other,BRCA1/2,-,Not in any annotated domain (importance 0),424

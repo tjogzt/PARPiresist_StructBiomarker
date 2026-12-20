@@ -1,0 +1,9 @@
+Feature,AUC,Cohens_d
+FoldX ddG,0.83,1.091
+FoldX |ddG|,0.83,1.078
+BLOSUM62,0.659,0.577
+Grantham,0.694,0.72
+Combined,0.678,0.619
+DomainImp,0.623,0.516
+InDom,0.551,0.235
+PPI,0.542,0.201

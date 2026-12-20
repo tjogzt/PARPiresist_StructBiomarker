@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this release, cite it as below."
+type: dataset
+title: "PARPiresist_StructBiomarker dedup_v1: code and processed data for six-feature BRCA missense variant classification"
+authors:
+  - family-names: Zhu
+    given-names: Tao
+    orcid: "https://orcid.org/0009-0001-0779-2245"
+    affiliation: "Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology"
+version: "dedup_v1_20261220"
+date-released: "2026-12-20"
+doi: "10.5281/zenodo.25445494"
+url: "https://github.com/tjogzt/PARPiresist_StructBiomarker"
+license: MIT
