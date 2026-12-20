@@ -3,7 +3,7 @@
 - **Release:** dedup_v1_20261220b (corrected)
 - **Date:** 2026-12-20
 - **GitHub:** https://github.com/tjogzt/PARPiresist_StructBiomarker
-- **Zenodo (concept DOI, resolves to the latest version):** https://doi.org/10.5281/zenodo.25445494
+- **Zenodo (concept DOI, resolves to the latest version):** https://doi.org/10.5281/zenodo.25445493
 - **License:** MIT (see LICENSE)
 
 This repository is the corrected frozen code-and-processed-data release accompanying the manuscript
@@ -55,7 +55,7 @@ Other frozen findings: AlphaMissense matched-621 AUC 0.956 versus 0.874 ± 0.006
 
 ## Citation
 
-If you use this release: Mo, Q., Chen, P., Xu, C., Wang, Y., Hu, T., Sun, Q., & Zhu, T. (2026). PARPiresist_StructBiomarker dedup_v1 (corrected): code and processed data for six-feature BRCA missense variant classification [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25445494
+If you use this release: Mo, Q., Chen, P., Xu, C., Wang, Y., Hu, T., Sun, Q., & Zhu, T. (2026). PARPiresist_StructBiomarker dedup_v1 (corrected): code and processed data for six-feature BRCA missense variant classification [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25445493
 
 ## Contact
 

@@ -33,6 +33,6 @@ authors:
     affiliation: "Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology"
 version: "dedup_v1_20261220b"
 date-released: "2026-12-20"
-doi: "10.5281/zenodo.25445494"
+doi: "10.5281/zenodo.25445493"
 url: "https://github.com/tjogzt/PARPiresist_StructBiomarker"
 license: MIT
