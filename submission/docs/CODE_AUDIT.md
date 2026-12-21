@@ -8,7 +8,7 @@ All 41 code files in `scripts/` have an English header containing: purpose, auth
 
 - Python: `python3 -m py_compile scripts/*.py` passes; `python3 -m pyflakes scripts/*.py` reported no issues after cleanup.
 - R: `parse(file=f)` succeeds for all 13 `.R` scripts.
-- Runtime: all executed B1+B2 stages exit 0; canonical validator passes 39/39.
+- Runtime: all executed B1+B2 stages exit 0; canonical validator passes 39/39. Optional steps 09 (FoldX, actual licensed engine via Rosetta; exit 0 in 907.93 s) and 10 (complete ORCESTRA RDS; exit 0 in 16.15 s) also executed and validated against frozen outputs on 2026-12-22.
 
 ## Literal classes deliberately retained
 

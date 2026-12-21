@@ -1,5 +1,9 @@
 # Provenance and reconstruction notes (v1.2.0, B1+B2)
 
+> **Execution update — 2026-12-22.** The two limitations below that were previously marked pending have now been resolved locally with verified real resources. (1) A complete CC BY 4.0 ORCESTRA GDSC2 RDS from Zenodo record 5787145 (1,560,079,648 bytes; MD5 matches Zenodo) was obtained, upgraded in memory with PharmacoGx::updateObject, and optional script 10 completed exit 0; it reproduced the frozen 542-line truth table bit-for-bit (SHA-256 `dd076382…`). The old 85,868,544-byte truncated copy remains historical and unused. (2) The user's locally archived FoldX 5.1 binary (SHA-256 `3d2a9e58…`) plus molecules and freshly RepairPDB-generated 1JNX/1JM7/1N0W structures was run for optional script 09: 169 ordered tasks gave 167 ok / 2 no_average_rc255 and 11 initial tasks gave 11 ok, matching frozen statuses (max absolute ΔΔG difference among 167 ok = 0.00618 kcal/mol). These third-party/large resources are not redistributed in the public package. Full evidence: `docs/OPTIONAL_STEPS_EXECUTION.md` and `results/optional_regenerated/`. Statements below that describe the pre-execution state are retained as historical provenance.
+>
+> 
+
 This document records exactly how frozen v1.1.0 inputs were re-used and where provenance gaps remain. No missing value was filled from memory; when an input is absent or invalid, scripts fail rather than substitute literature/approximate values.
 
 ## 1. Frozen input checksums (B1 clean-copy snapshot)

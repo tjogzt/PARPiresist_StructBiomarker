@@ -11,3 +11,8 @@ __pycache__/
 .env
 .env.*
 tools/foldx/
+# Large runtime-only external inputs and FoldX work files (supplied locally, never redistributed).
+/data/raw/
+/results/intermediate/
+/results/_scratch/
+/tools/foldx/

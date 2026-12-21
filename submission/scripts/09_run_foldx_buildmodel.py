@@ -4,11 +4,15 @@
 Author: Research Team (refactor)
 Created: 2026-12-20
 Inputs: results/intermediate/processed/features_scored.csv; features_172_variants.csv;
-        user-supplied FoldX binary/rotabase/RepairPDB structures configured under foldx.*.
+        user-supplied FoldX 5.1 binary, optional molecules directory and pre-repaired PDB files
+        (1JNX_Repair.pdb, 1JM7_Repair.pdb, 1N0W_Repair.pdb) configured under foldx.*.
 Outputs: results/intermediate/processed/foldx_buildmodel_ordered_results.csv and foldx_buildmodel_172_results.csv.
 Usage: python3 scripts/09_run_foldx_buildmodel.py --config config/config.yaml [--dry-run]
 License note: FoldX is third-party software and is NOT redistributed. Users must obtain FoldX 5.1
-and place the binary/rotabase/RepairPDB files under the configured directory (see README.md).
+and place the binary/resources under the configured directory (see README.md).
+Rotabase note: FoldX 5 manages its rotamer library internally when rotabase.txt is absent. If a
+rotabase.txt is supplied it is linked into each task directory; otherwise the verified v5 binary
+runs without that file. The molecules directory is linked when present.
 """
 import argparse, os, re, shutil, subprocess
 from pathlib import Path
@@ -73,8 +77,11 @@ def run_one(task, foldx_dir, foldx_bin, work_root, structures):
     if wd.exists():
         shutil.rmtree(wd)
     wd.mkdir(parents=True)
-    os.symlink(foldx_dir / "rotabase.txt", wd / "rotabase.txt")
-    os.symlink(foldx_dir / "molecules", wd / "molecules")
+    # FoldX 5 uses its built-in rotamer library when rotabase.txt is absent; link user resources when present.
+    if (foldx_dir / "rotabase.txt").is_file():
+        os.symlink(foldx_dir / "rotabase.txt", wd / "rotabase.txt")
+    if (foldx_dir / "molecules").is_dir():
+        os.symlink(foldx_dir / "molecules", wd / "molecules")
     shutil.copy(foldx_dir / info["pdb"], wd / info["pdb"])
     (wd / "individual_list.txt").write_text(f"{ref1}{info['chain']}{pos}{alt1};\n")
     try:
@@ -169,9 +176,10 @@ def main():
     if args.dry_run:
         print("dry-run OK: inputs and structure mapping valid; engine not executed")
         return
-    if not foldx_bin.is_file() or not (foldx_dir / "rotabase.txt").is_file():
+    # The executable is mandatory. External rotabase.txt is optional for FoldX 5; molecules is optional.
+    if not foldx_bin.is_file() or not os.access(foldx_bin, os.X_OK):
         raise SystemExit(
-            f"ERROR: FoldX engine/resources not found under {foldx_dir}. Provide licensed FoldX 5.1 files per README (not redistributed)."
+            f"ERROR: executable FoldX binary not found under {foldx_dir}. Provide licensed FoldX 5.1 files per README (not redistributed)."
         )
     work_root.mkdir(parents=True, exist_ok=True)
     results = []

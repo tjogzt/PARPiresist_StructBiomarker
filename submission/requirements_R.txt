@@ -16,3 +16,4 @@ SummarizedExperiment 1.40.0
 yaml 2.3.12 
 
 jsonlite 2.0.0
+PharmacoGx 3.12.2

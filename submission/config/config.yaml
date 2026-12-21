@@ -33,7 +33,14 @@ inputs:
   clinvar_validation_raw: "external/clinvar_20261215/variant_summary.txt.gz"
   clinvar_validation_snapshot_md5: "2695614285848a7e59f03cce90280fc3"
   clinvar_validation_download_date: "2026-12-15"
-  gdsc2_rds: "raw/drug_response/GDSC2_updated.rds"
+  # Complete ORCESTRA/PharmacoGx GDSC2 PSet, Zenodo record 5787145 (not redistributed; user-supplied).
+  gdsc2_rds: "raw/drug_response/GDSC2_orcestra_zenodo5787145.rds"
+  gdsc2_rds_source_url: "https://zenodo.org/records/5787145/files/GDSC2.rds?download=1"
+  gdsc2_rds_record_doi: "10.5281/zenodo.5787145"
+  gdsc2_rds_access_date: "2026-12-22"
+  gdsc2_rds_expected_size: 1560079648
+  gdsc2_rds_expected_md5: "e6fc02954e3ad117829b0e96ef7564f1"
+  gdsc2_rds_expected_sha256: "f9d7a7aec8e59e0e7343658ba16a2b7e3d49788b014af74734ab03a0941ecef4"
   foldx_results_ordered: "frozen/foldx_buildmodel_ordered_results.csv"  # frozen BuildModel outputs (external engine)
   foldx_results_172: "frozen/foldx_buildmodel_172_results.csv"
   gdsc2_truth_table: "frozen/gdsc2_brca_ic50.csv"
