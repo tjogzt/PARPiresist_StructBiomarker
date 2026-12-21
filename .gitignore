@@ -1,0 +1,23 @@
+# Large/runtime inputs and outputs are not committed; curated small frozen inputs are tracked.
+data/*
+!data/README.md
+!data/.gitkeep
+!data/frozen/
+!data/frozen/**
+results/intermediate/
+results/_scratch/
+results/figures/*
+!results/figures/.gitkeep
+results/tables/*
+!results/tables/.gitkeep
+__pycache__/
+*.pyc
+.Rhistory
+.RData
+*.log
+*.out
+*.aux
+.DS_Store
+.env
+.env.*
+tools/foldx/

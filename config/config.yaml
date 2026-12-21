@@ -1,0 +1,353 @@
+# PARPiresist_StructBiomarker v1.2.0 configuration
+# All scientific constants are centralized here. Scripts accept --config <path>.
+# Relative paths are resolved against the repository root unless noted as data_dir-relative.
+
+project:
+  name: PARPiresist_StructBiomarker
+  version: 1.2.0
+  manuscript_version: v1.2.0
+  random_seed_default: 49
+
+paths:
+  # Input data root is read-only for analysis scripts. Populate it from data/README.md.
+  data_dir: "data"
+  results_dir: "results"
+  figures_dir: "results/figures"
+  tables_dir: "results/tables"
+  intermediate_dir: "results/intermediate"
+  scratch_dir: "results/_scratch"
+
+inputs:
+  # Paths below are relative to paths.data_dir unless marked repo-relative.
+  clinvar_raw: "external/clinvar.tsv.gz"
+  clinvar_raw_expected_sha256: "2f591d4ea919e81f0094c32f5901dbb3afad39a8d8de5c59ea9029d2d3a49ccc"
+  clinvar_raw_access_date: "2026-05-24"
+  clinvar_brca_highconf: "frozen/clinvar_missense_highconf.csv"  # curated 644-variant cohort included in data/frozen
+  initial_cleaned_missense: "frozen/cleaned_missense_variants.csv"  # frozen structural initial-cohort input included in data/frozen
+  initial_mutations_input: "frozen/mutations_input.csv"  # corrected mutation list included in data/frozen
+  alpha_missense: "frozen/AlphaMissense_BRCA1_BRCA2.tsv.gz"  # small frozen TSV included under CC BY-NC-SA 4.0
+  alpha_missense_access_date: "2026-08-21"
+  findlay_sge_xlsx: "frozen/findlay_2018/41586_2018_461_MOESM3_ESM.xlsx"
+  findlay_sge_access_date: "2026-12-20"
+  clinvar_validation_tsv: "frozen/clinvar_20261215_brca_rows.tsv.gz"  # compressed slice of frozen 2026-12-15 snapshot
+  clinvar_validation_raw: "external/clinvar_20261215/variant_summary.txt.gz"
+  clinvar_validation_snapshot_md5: "2695614285848a7e59f03cce90280fc3"
+  clinvar_validation_download_date: "2026-12-15"
+  gdsc2_rds: "raw/drug_response/GDSC2_updated.rds"
+  foldx_results_ordered: "frozen/foldx_buildmodel_ordered_results.csv"  # frozen BuildModel outputs (external engine)
+  foldx_results_172: "frozen/foldx_buildmodel_172_results.csv"
+  gdsc2_truth_table: "frozen/gdsc2_brca_ic50.csv"
+
+resources:
+  # Download-only resources. If a required file is absent and download fails, scripts must exit non-zero.
+  clinvar:
+    download_url: "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/archive/variant_summary_2026-05.txt.gz"
+    archive_snapshot: "variant_summary_2026-05.txt.gz"
+    expected_sha256: "2f591d4ea919e81f0094c32f5901dbb3afad39a8d8de5c59ea9029d2d3a49ccc"
+    note: "Pinned official NCBI archive URL for the 2026-05 snapshot; expected SHA-256 is the curated cached snapshot. If the downloaded archive differs, report drift and exit non-zero; never silently use new data."
+  alpha_missense:
+    download_url: "https://zenodo.org/records/10809263/files/AlphaMissense_aa_substitutions_{uniprot_id}.tsv.gz"
+    expected_uniprot_ids: ["P38398", "P51587"]
+    license: "CC BY-NC-SA 4.0; small frozen BRCA1/2 TSV included in data/frozen with attribution (noncommercial share-alike)"
+  findlay_sge:
+    doi: "10.1038/s41586-018-0461-z"
+    license: "Nature supplementary data (Findlay et al. 2018); frozen xlsx included under source terms for research reproducibility"
+
+cohorts:
+  brca_genes: ["BRCA1", "BRCA2"]
+  hrd_panel: ["BRCA1", "BRCA2", "ATM", "CHEK2", "PALB2", "BRIP1", "RAD51C", "RAD51D", "BARD1", "RAD51"]
+  initial_cohort_expected_n: 172
+  brca_highconf_expected_n: 644
+  pan_gene_expected_n: 986
+  expected_brca_unique_n: 630
+  expected_brca_pathogenic_n: 241
+  expected_brca_benign_n: 389
+  expected_pangene_unique_n: 797
+  expected_am_matched_unique_n: 621
+  expected_vus_unique_n: 5238
+  nonbrca_expected_counts:
+    ATM: 202
+    CHEK2: 16
+    PALB2: 38
+    BRIP1: 24
+    RAD51C: 20
+    RAD51D: 8
+    BARD1: 26
+    RAD51: 8
+
+clinvar:
+  raw_columns:
+    allele_id: 0
+    variant_type: 1
+    name: 2
+    gene_symbol: 4
+    clinical_significance: 6
+    chromosome: 18
+    start: 19
+    reference_allele: 21
+    alternate_allele: 22
+    review_status: 24
+  review_score_map:
+    expert_panel: 4
+    multiple_submitters_no_conflicts: 3
+    single_submitter: 1
+    other: 0
+  expert_review_status: "reviewed by expert panel"
+  multiple_submitter_status: "criteria provided, multiple submitters, no conflicts"
+  protein_change_regex: "\\(p\\.([A-Z][a-z]{2})(\\d+)([A-Z][a-z]{2})\\)"
+  accepted_variant_type: "single nucleotide variant"
+  pathogenic_labels: ["Pathogenic", "Likely pathogenic", "Pathogenic/Likely pathogenic"]
+  benign_labels: ["Benign", "Likely benign", "Benign/Likely benign"]
+  highconf_min_review_score: 3
+  exclude_termination: true
+  exclude_synonymous: true
+  validation:
+    assembly: "GRCh38"
+    last_evaluated_after: "2026-05-15"
+    review_statuses: ["reviewed by expert panel", "criteria provided, multiple submitters, no conflicts"]
+    exclude_termination: true
+    exclude_training_overlap: true
+
+dedup:
+  key: ["Gene", "AA_Change"]
+  keep: "highest_Review_score"
+  tie_break: ["numeric_ClinVar_ID", "original_row_index"]
+  require_zero_label_conflicts: true
+  feature_conflict_check: ["BLOSUM62", "Grantham", "Combined_score", "Domain_importance", "In_functional_domain", "Is_PPI_interface", "Domain"]
+  # Dedup rule and counts documented in Methods and Table S9.
+
+features:
+  combined_score:
+    blosum_sign: -1
+    grantham_divisor: 200.0
+  sequence_score_columns: ["BLOSUM62", "Grantham", "Combined_score"]
+
+model:
+  features:
+    primary: ["BLOSUM62", "Grantham", "Combined_score", "Domain_importance", "In_functional_domain", "Is_PPI_interface"]
+    sensitivity: ["BLOSUM62", "Grantham", "Combined_score", "Domain_importance", "In_functional_domain", "Is_PPI_interface", "Review_score"]
+    review_score: "Review_score"
+  xgboost:
+    objective: "binary:logistic"
+    eval_metric: "auc"
+    max_depth: 4
+    eta: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    nthread: 2
+    nrounds: 100
+    early_stopping: false
+  ablation:
+    models:
+      six_full: ["BLOSUM62", "Grantham", "Combined_score", "Domain_importance", "In_functional_domain", "Is_PPI_interface"]
+      drop_BLOSUM62: ["Grantham", "Combined_score", "Domain_importance", "In_functional_domain", "Is_PPI_interface"]
+      drop_Grantham: ["BLOSUM62", "Combined_score", "Domain_importance", "In_functional_domain", "Is_PPI_interface"]
+      drop_Combined: ["BLOSUM62", "Grantham", "Domain_importance", "In_functional_domain", "Is_PPI_interface"]
+      drop_DomainImp: ["BLOSUM62", "Grantham", "Combined_score", "In_functional_domain", "Is_PPI_interface"]
+      drop_InDomain: ["BLOSUM62", "Grantham", "Combined_score", "Domain_importance", "Is_PPI_interface"]
+      drop_PPI: ["BLOSUM62", "Grantham", "Combined_score", "Domain_importance", "In_functional_domain"]
+      drop_sequence_group: ["Domain_importance", "In_functional_domain", "Is_PPI_interface"]
+      drop_domain_group: ["BLOSUM62", "Grantham", "Combined_score", "Is_PPI_interface"]
+      keep_sequence_only: ["BLOSUM62", "Grantham", "Combined_score"]
+
+  table2_rows:
+    - {key: "brca630_six", label: "BRCA1/2 six-feature (primary)", n: 630}
+    - {key: "brca630_seven", label: "BRCA1/2 seven-feature (sensitivity)", n: 630}
+    - {key: "atm99_six", label: "ATM only six-feature", n: 99}
+    - {key: "atm99_seven", label: "ATM only seven-feature", n: 99}
+    - {key: "nonbrca167_six", label: "Pooled non-BRCA (8 genes) six-feature", n: 167}
+    - {key: "nonbrca167_seven", label: "Pooled non-BRCA (8 genes) seven-feature", n: 167}
+    - {key: "pangene797_six", label: "All 10 genes six-feature", n: 797}
+    - {key: "pangene797_seven", label: "All 10 genes seven-feature", n: 797}
+
+cv:
+  seeds: [49, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+  n_folds: 5
+  group_columns: ["Gene", "Position"]
+  group_label_strategy: "mean_rounded"
+  positions_grouped: true
+  primary_fit_seed: 49
+  oof_seed: 49
+  aux_seed: 1
+
+thresholds:
+  prediction: 0.5
+  high_conf_positive: 0.8
+  high_conf_negative: 0.2
+
+bootstrap:
+  seed: 20261220
+  n: 2000
+  foldx_n: 10000
+  ci: 0.95
+  stratified: true
+
+calibration:
+  n_bins: 10
+  strategy: "equal_frequency"
+
+subgroups:
+  min_n: 30
+  min_class_n: 10
+
+vus:
+  primary_model: "brca_only_six"
+  models:
+    - {id: "brca_only_six", training_cohort: "brca630", features: "primary"}
+    - {id: "brca_only_seven", training_cohort: "brca630", features: "sensitivity"}
+    - {id: "pan_gene_six", training_cohort: "pangene797", features: "primary"}
+    - {id: "pan_gene_seven", training_cohort: "pangene797", features: "sensitivity"}
+
+sge:
+  bootstrap_seed: 20261220  # matches frozen enhance_004/005 bootstrap seed
+  excel_header_row: 2
+  consequence: "Missense"
+  source_class_column: "func.class"
+  # Source-defined class boundaries from Findlay 2018; derived/validated in scripts where possible.
+  func_score_min: -0.7484
+  lof_score_max: -1.3283
+  primary_classes: ["FUNC", "LOF"]
+  exclude_discordant: true
+  exclude_training_overlap: true
+  domain_groups:
+    RING: ["RING"]
+    BRCT: ["BRCT1", "BRCT2"]
+    Other: ["Other"]
+
+comparators:
+  alphamissense_classification_threshold: 0.564
+  myvariant:
+    base_url: "https://myvariant.info/v1"
+    assembly: "hg19"
+    fields: "dbsnp.rsid,dbnsfp.revel,dbnsfp.bayesdel,dbnsfp.clinpred,dbnsfp.eve,dbnsfp.alphamissense"
+    get_timeout_sec: 25
+    post_timeout_sec: 90
+    chunk_size: 200
+    query_size: 5
+    max_workers: 6
+    max_retries: 3
+    retry_sleep_sec: 3
+
+gdsc:
+  drug_id: "olaparib"
+  ic50_min_um: 0
+  ic50_max_um: 100
+  usable_if_finite: true
+  wt_tokens: ["", "wt", "WT"]
+  truncating_pattern: "fs|\\*"
+  missense_pattern: "^[A-Z][0-9]+[A-Z]$"
+
+foldx:
+  engine:
+    dir: "tools/foldx"  # user-supplied; binary not redistributed (see README license note)
+    binary: "foldx_20261231"
+    runs: 5
+    workers: 10
+    timeout_sec: 900
+    work_dir: "results/intermediate/_foldx_work"
+  structures:
+    "1JNX": {pdb: "1JNX_Repair.pdb", chain: "X", lo: 1649, hi: 1859}
+    "1JM7": {pdb: "1JM7_Repair.pdb", chain: "A", lo: 1, hi: 103}
+    "1N0W": {pdb: "1N0W_Repair.pdb", chain: "B", lo: 1519, hi: 1551}
+  initial_cohort_domains:
+    BRC: {importance: 1, in_domain: 1}
+    BRCT: {importance: 2, in_domain: 1}
+    DBD: {importance: 3, in_domain: 1}
+    RING: {importance: 2, in_domain: 1}
+    Other: {importance: 0, in_domain: 0}
+  ddg_category_thresholds:
+    high_destable: 2.0
+    moderate_destable: 0.5
+    neutral: -0.5
+
+figures:
+  seed: 49
+  style:
+    base_size: 7
+    width_mm: 120
+    height_mm: 95
+    device: "cairo_pdf"
+    font_family: "Arial"
+  schema: "v1.2.0"
+  qc_flow:  # frozen curation-flow counts; pre-172 compilation table is not retained (see docs/provenance.md)
+    initial_compiled: 234
+    synonymous_excluded: 44
+    after_synonymous: 190
+    duplicates_excluded: 18
+    final_cohort: 172
+
+# Domain/interface definitions. Boundaries are UniProt/structural definitions used in the manuscript.
+domains:
+  importance_rules:
+    BRCA1:
+      RING: 2
+      BRCT: 1
+      Coiled-coil: 1
+      Other: 0
+    BRCA2:
+      BRC: 1
+      OB: 3
+      Other: 0
+    pan_gene:
+      "PI3Kc": 3
+      "STKc": 3
+      "BRCT": 2
+      "WD40": 2
+      "RAD51": 2
+      "DEAD": 2
+      "HELICc": 2
+      "BRCA1_bd": 2
+      "RING": 2
+      "FATC": 2
+      default_in_domain: 1
+  brca1:
+    RING: [24, 65]
+    BRCT1: [1646, 1736]
+    BRCT2: [1760, 1855]
+    Coiled-coil: [1395, 1424]
+  brca2:
+    BRC1: [1002, 1036]
+    BRC2: [1212, 1246]
+    BRC3: [1424, 1458]
+    BRC4: [1521, 1555]
+    BRC5: [1666, 1700]
+    BRC6: [1830, 1864]
+    BRC7: [1971, 2005]
+    BRC8: [2050, 2084]
+    OB1: [2670, 2800]
+    OB2: [2801, 2930]
+    OB3: [2931, 3069]
+  pan_gene:
+    ATM:
+      TAN: [1, 200]
+      FAT: [2100, 2500]
+      PI3Kc: [2715, 2960]
+      FATC: [3024, 3056]
+    CHEK2:
+      SQ_TQ: [20, 80]
+      FHA: [115, 175]
+      STKc: [220, 495]
+    PALB2:
+      WD40: [850, 1186]
+      CC: [9, 44]
+    BRIP1:
+      DEAD: [250, 450]
+      HELICc: [550, 750]
+      BRCA1_bd: [888, 1063]
+    RAD51C:
+      RAD51: [1, 340]
+      NLS: [341, 376]
+    RAD51D:
+      RAD51: [1, 330]
+    BARD1:
+      RING: [46, 90]
+      ANK: [425, 555]
+      BRCT1: [568, 667]
+      BRCT2: [743, 777]
+    RAD51:
+      RAD51: [1, 339]
+  interfaces:
+    BRCA1_BARD1: [24, 65]
+    # Canonical features_scored boundary: UniProt SEM1/DSS1 interaction region 2481-2832.
+    BRCA2_DSS1: [2481, 2832]
+    BRCA2_RAD51_BRC_repeats: [[1002, 1036], [1212, 1246], [1424, 1458], [1521, 1555], [1666, 1700], [1830, 1864], [1971, 2005], [2050, 2084]]

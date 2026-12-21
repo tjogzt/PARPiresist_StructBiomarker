@@ -1,2 +1,0 @@
-"cohort","model","auc","pr_auc","sensitivity","specificity","balanced_acc","brier"
-"matched621","AlphaMissense(official)",0.955927001152378,0.949625938416383,0.862068965517241,0.974293059125964,0.918181012321603,0.0632890480193237

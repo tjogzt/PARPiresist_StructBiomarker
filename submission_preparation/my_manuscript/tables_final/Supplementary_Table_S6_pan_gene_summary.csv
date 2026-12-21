@@ -1,9 +1,0 @@
-Model,Features,Role,N,AUC,AUC_SD,AUC_lo,AUC_hi,PR_AUC,Sensitivity,Specificity,Balanced_accuracy,Brier
-BRCA1/2 only,six,primary,630,0.8698,0.0061,0.8617,0.8818,0.8285,0.6775,0.8999,0.7887,0.1357
-BRCA1/2 only,seven,sensitivity,630,0.8789,0.0065,0.8676,0.8889,0.8415,0.7173,0.9,0.8086,0.1302
-ATM only,six,sensitivity,99,0.7707,0.031,0.7112,0.8266,0.8718,0.7928,0.5348,0.6638,0.1881
-ATM only,seven,sensitivity,99,0.7644,0.0283,0.7114,0.8104,0.8691,0.7903,0.5206,0.6555,0.1924
-Pooled non-BRCA (8 genes),six,sensitivity,167,0.724,0.0207,0.677,0.7497,0.7688,0.6844,0.6164,0.6504,0.2199
-Pooled non-BRCA (8 genes),seven,sensitivity,167,0.7189,0.0216,0.6762,0.7481,0.7657,0.6842,0.6169,0.6506,0.2233
-All 10 genes combined,six,primary,797,0.8189,0.0055,0.8078,0.8265,0.7906,0.6088,0.8642,0.7365,0.1678
-All 10 genes combined,seven,sensitivity,797,0.834,0.0051,0.8241,0.8422,0.804,0.648,0.8562,0.7521,0.1613

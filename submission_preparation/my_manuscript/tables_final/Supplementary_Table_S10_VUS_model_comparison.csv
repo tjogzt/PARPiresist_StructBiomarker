@@ -1,5 +1,0 @@
-Model,Training_set,Features,Role,N,Likely_Pathogenic,Pct_Likely_Pathogenic,Likely_Benign,High_Confidence,Pct_High_Confidence,High_Confidence_Pathogenic,High_Confidence_Benign,Spearman_vs_primary,Pearson_vs_primary,Class_agreement_pct,Class_discordant,Mean_abs_prob_diff
-BRCA-only six-feature (primary),BRCA1/2 only,six,primary,5238,607,11.6,4631,3259,62.2,225,3034,1.0,1.0,100.0,0,0.0
-BRCA-only seven-feature,BRCA1/2 only,seven,sensitivity,5238,1067,20.4,4171,2175,41.5,336,1839,0.964,0.965,91.1,464,0.0864
-Pan-gene six-feature,Pan-gene,six,sensitivity,5238,874,16.7,4364,2011,38.4,253,1758,0.9322,0.9505,92.9,371,0.0659
-Pan-gene seven-feature,Pan-gene,seven,sensitivity,5238,1217,23.2,4021,1427,27.2,299,1128,0.9118,0.9068,87.5,654,0.1485

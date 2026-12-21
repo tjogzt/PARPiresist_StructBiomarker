@@ -1,5 +1,0 @@
-comparator,n_total,n_scored,coverage_pct
-REVEL,630,621,98.6
-BayesDel,630,624,99.0
-ClinPred,630,624,99.0
-EVE,630,0,0.0

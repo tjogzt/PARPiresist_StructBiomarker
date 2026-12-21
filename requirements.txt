@@ -1,0 +1,9 @@
+# Python 3.12.7; pinned from the v1.1.0/v1.2.0 release environment (2026-12-20)
+pandas==2.3.3
+numpy==2.2.6
+scipy==1.13.1
+scikit-learn==1.6.1
+PyYAML==6.0.3
+requests==2.32.3
+openpyxl==3.1.5
+matplotlib==3.9.3

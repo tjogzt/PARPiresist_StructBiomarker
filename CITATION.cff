@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this release, cite it as below."
 type: dataset
-title: "PARPiresist_StructBiomarker (v1.1.0): code, processed data and manuscript sources for coverage-limited stability and domain-context BRCA missense variant classification"
+title: "PARPiresist_StructBiomarker (v1.2.0): standardized analysis pipeline, unified VUS interface boundaries, and domain-context BRCA missense variant classification"
 authors:
   - family-names: Mo
     given-names: Qingqing
@@ -31,8 +31,24 @@ authors:
     given-names: Tao
     orcid: "https://orcid.org/0009-0001-0779-2245"
     affiliation: "Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology"
-version: "v1.1.0"
-date-released: "2026-12-20"
-doi: "10.5281/zenodo.25451728"
+version: "v1.2.0"
+date-released: "2026-12-21"
+doi: "10.5281/zenodo.25479134"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25445493"
+    description: "Zenodo concept DOI (all versions)"
 url: "https://github.com/tjogzt/PARPiresist_StructBiomarker"
 license: MIT
+keywords:
+  - BRCA1
+  - BRCA2
+  - missense variants
+  - variant classification
+  - XGBoost
+  - variants of uncertain significance
+  - FoldX
+  - AlphaMissense
+  - external validation
+  - saturation genome editing
+  - domain context

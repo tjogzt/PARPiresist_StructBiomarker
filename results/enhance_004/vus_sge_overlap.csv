@@ -1,3 +1,0 @@
-primary_class,total_vus,covered_by_sge,SGE_LOF,SGE_FUNC,SGE_INT,SGE_DISCORDANT,pct_LOF_of_all,pct_LOF_of_covered
-likely_pathogenic,607,217,35,138,33,11,5.77,16.13
-likely_benign,4631,153,17,105,24,7,0.37,11.11

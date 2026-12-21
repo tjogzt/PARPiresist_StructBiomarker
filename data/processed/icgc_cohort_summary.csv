@@ -1,5 +1,0 @@
-"study","country","n_samples","brca_mutations","brca_mutation_rate","hrd_median","source"
-"OV-AU","Australia",96,20,20.8,38,"ICGC 2016"
-"OV-US","USA",416,93,22.3,42,"TCGA-OV"
-"OV-CA","Canada",86,17,19.8,35,"ICGC 2019"
-"OV-UK","UK",50,14,28,40,"ICGC 2020"

@@ -1,9 +1,0 @@
-Model,N,AUC,AUC SD,PR-AUC,Sensitivity,Specificity,Brier
-BRCA1/2 six-feature (primary),630,0.870,0.006,0.829,0.678,0.900,0.136
-BRCA1/2 seven-feature (sensitivity),630,0.879,0.007,0.841,0.717,0.900,0.130
-ATM only six-feature,99,0.771,0.031,0.872,0.793,0.535,0.188
-ATM only seven-feature,99,0.764,0.028,0.869,0.790,0.521,0.192
-Pooled non-BRCA (8 genes) six-feature,167,0.724,0.021,0.769,0.684,0.616,0.220
-Pooled non-BRCA (8 genes) seven-feature,167,0.719,0.022,0.766,0.684,0.617,0.223
-All 10 genes six-feature,797,0.819,0.005,0.791,0.609,0.864,0.168
-All 10 genes seven-feature,797,0.834,0.005,0.804,0.648,0.856,0.161
