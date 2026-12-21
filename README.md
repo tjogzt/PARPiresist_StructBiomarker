@@ -1,5 +1,7 @@
 # PARPiresist_StructBiomarker — v1.2.0 (standardized reconstruction)
 
+> **New organized submission package (branch `submission/organized-20261222`, 2026-12-22):** see [`submission/README.md`](submission/README.md) for the refactored, English-commented code package with centralized configuration, generated figures/tables and validation logs. It is derived from the published v1.2.0 snapshot; the `v1.2.0` tag, GitHub release and Zenodo record remain unchanged. The v1.2.0 documentation below still describes that published snapshot.
+
 Released v1.2.0 of the standardized analysis pipeline (2026-12-21). This release supersedes the v1.1.0 analysis layout while preserving the published v1.1.0 tree and tag unchanged. **Zenodo version DOI: 10.5281/zenodo.25479134; concept DOI: 10.5281/zenodo.25445493; GitHub tag: v1.2.0.** Original project code, `submission_preparation/` and `_bridge/` are not part of this release repository and were not modified by the release commit.
 
 - Previous v1.1.0 (unchanged): GitHub commit `04ecdc283cea949a5f7e25175589db212a5fb3d0`; Zenodo version DOI `10.5281/zenodo.25451728`, concept DOI `10.5281/zenodo.25445493`.

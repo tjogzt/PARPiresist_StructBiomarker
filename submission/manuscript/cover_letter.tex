@@ -1,0 +1,60 @@
+% =============================================================================
+% Cover Letter - Human Genomics (Research article) submission
+% Manuscript: Coverage limited stability and domain context in BRCA missense variant classification
+% Authors: Qingqing Mo, Pingbo Chen, Cheng Xu, Ya Wang, Ting Hu, Qian Sun, Tao Zhu (corresponding)
+% =============================================================================
+\documentclass[11pt]{letter}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\setlength{\emergencystretch}{2em}
+\usepackage{hyperref}
+
+\signature{Tao Zhu, M.D.\\
+Corresponding author, on behalf of all co-authors\\
+Department of Obstetrics and Gynecology\\
+Tongji Hospital, Tongji Medical College\\
+Huazhong University of Science and Technology\\
+Wuhan, Hubei Province, China\\
+Email: \texttt{zhutao@tjh.tjmu.edu.cn}\\
+ORCID: 0009-0001-0779-2245}
+
+\address{%
+Tao Zhu\\
+Department of Obstetrics and Gynecology\\
+Tongji Hospital, Tongji Medical College, HUST\\
+1095 Jiefang Avenue, Wuhan 430030, Hubei, China}
+
+\date{\today}
+
+\begin{document}
+
+\begin{letter}{The Editor\\
+Human Genomics\\
+BMC, part of Springer Nature\\
+London, UK}
+
+\opening{Dear Editor,}
+
+I am pleased to submit our manuscript entitled ``Coverage limited stability and domain context in BRCA missense variant classification'' for your consideration as a Research article in \textit{Human Genomics}.
+
+This study addresses a critical challenge in genomic medicine: the large number of BRCA1/2 missense variants of uncertain significance (VUS) that limit genetic risk assessment and PARP inhibitor guidance. We evaluated whether structure-based stability (FoldX $\Delta\Delta G$) and a transparent six-feature model can classify these variants, and where the approach fails.
+
+Key findings:
+\begin{enumerate}
+\item \textbf{Structure-based stability is coverage-limited.} FoldX 5.1 BuildModel $\Delta\Delta G$ was computable for only 11 of 172 variants (6.4\%) in the initial discovery cohort and 167 of 630 unique variants (26.5\%) in the primary cohort. On the matched subset (n = 167), $\Delta\Delta G$ achieved an AUC of 0.830 and also discriminated SGE functional classes (LOF vs FUNC) where computable (AUC 0.851, n = 154); however, its coverage prevents use as a genome-wide feature.
+\item \textbf{A transparent six-feature model.} Under repeated position-grouped 5-fold cross-validation (30 seeds; fixed hyperparameters; 100 boosting rounds; no early stopping), the XGBoost model achieved AUC 0.870, sensitivity 0.678 and specificity 0.900 on 630 unique high-confidence ClinVar variants; calibration intercept was 0.025 and slope 1.040 (ECE 0.057). Adding ClinVar review confidence raised AUC to 0.879 but was sensitivity-only. AlphaMissense (matched 621, AUC 0.956) and REVEL, BayesDel and ClinPred all outperformed the model on matched variants.
+\item \textbf{External validation was weak in BRCA1 saturation genome editing and modest in newly classified variants.} In the primary SGE set (n = 1,508 non-overlapping functional variants), the model achieved AUC 0.626 with specificity 0.430 at the fixed 0.5 threshold; established predictors retained substantial discrimination on the same SGE set (AlphaMissense AUC 0.892, REVEL 0.847, BayesDel 0.866, ClinPred 0.833). In 69 variants newly classified in ClinVar after 2026-05-15 and absent from the training set, AUC was 0.829 (95\% CI 0.719--0.926).
+\item \textbf{Domain context explains the overall AUC but fails within domains.} Ablation and subgroup analyses showed that the model relies on between-domain pathogenic prevalence: BRCT1 AUC was 0.495 (specificity 0), the FoldX-computable ordered-domain subset had AUC 0.640 versus 0.825 in non-computable variants, and SGE BRCT/RING false-positive rates were 0.847/0.725. The model's overall AUC should therefore not be read as within-domain biological discrimination; this failure map is the main contribution.
+\item \textbf{VUS predictions are hypothesis-generating only.} The primary BRCA-only six-feature model classified 795 of 5,238 unique VUS as likely pathogenic and 3,176 as high-confidence. Orthogonal checks showed weak enrichment: SGE loss-of-function variants accounted for 35/173 (20.2\%) of predicted likely-pathogenic versus 17/122 (13.9\%) of predicted likely-benign variants, and only 2 of 69 newly classified ClinVar variants were in the VUS set. GDSC2 cannot validate the classifier because it contains no BRCA missense variants with olaparib response data (Additional file 1: Note 1, Additional file 1: Fig. S2 and Additional file 1: Table S5).
+\end{enumerate}
+
+We believe the work fits \textit{Human Genomics} because it directly addresses AI-enabled and computational variant interpretation, combines transparent machine learning with structural and domain biology, and provides a reproducible failure-mode map of where such models can and cannot be trusted. Rather than claiming a superior clinical classifier, the study reports negative external-validation results and comparator benchmarks that are important for the responsible development of genomic prediction tools. All data are from public resources (ClinVar, TCGA, COSMIC, AlphaFold DB, GDSC, and published BRCA1 saturation genome editing data). The standardized analysis code, configuration, documentation and bundled frozen curated inputs are available in the GitHub repository (\url{https://github.com/tjogzt/PARPiresist_StructBiomarker}) and archived on Zenodo under the version DOI \url{https://doi.org/10.5281/zenodo.25479134} (concept DOI \url{https://doi.org/10.5281/zenodo.25445493}); source tables are provided in the Additional files. The release is pinned to GitHub tag v1.2.0, commit 97c32a4f6aaf093e5a2163bd3ea9a9ec4461c2cc. The manuscript has not been published elsewhere and is not under consideration by another journal. The authors declare no competing interests. Large language models were used only as computational assistance for code writing and text editing, as described in the Methods.
+
+Thank you for your consideration.
+
+\closing{Sincerely,}
+
+\end{letter}
+
+\end{document}

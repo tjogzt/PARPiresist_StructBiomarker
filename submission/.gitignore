@@ -1,0 +1,13 @@
+# Local caches and runtime artifacts only. Curated frozen inputs and formal outputs are intentionally included.
+__pycache__/
+*.pyc
+.Rhistory
+.RData
+.Rproj.user/
+*.log
+*.out
+*.aux
+.DS_Store
+.env
+.env.*
+tools/foldx/

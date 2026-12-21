@@ -1,0 +1,4 @@
+Method,N,AUC,PR-AUC,Sensitivity,Specificity,Balanced_accuracy,Brier,Note
+AlphaMissense (official),621,0.956,0.95,0.862,0.974,0.918,0.063,Threshold score >= 0.564
+XGBoost six-feature (primary),621,0.874 ± 0.006,0.831,0.69,0.9,0.795,0.13,"Repeated position-grouped 5-fold CV, 30 seeds"
+XGBoost seven-feature (+ review confidence),621,0.887 ± 0.005,0.845,0.713,0.902,0.807,0.125,Sensitivity analysis
