@@ -320,11 +320,13 @@ and identical across all folds (max\_depth 4, eta 0.05, subsample 0.8,
 colsample\_bytree 0.8, 100 boosting rounds, binary:logistic objective);
 no early stopping was used and the test fold was never used for model
 selection. No hyperparameter optimization or feature selection was
-performed on the training data. The same 30-seed repeated
-position-grouped protocol was applied to the 630 unique-variant BRCA
-cohort, the 621-variant AlphaMissense-matched subset and the 797-variant
-pan-gene cohort; six- and seven-feature models used identical folds at
-each seed, enabling paired comparisons.
+performed on the training data. As the model and comparator scores are
+computational rather than clinical evidence, we interpret them against
+current ClinGen PP3/BP4 calibration guidance {[}45{]} {[}46{]} {[}47{]}.
+The same 30-seed repeated position-grouped protocol was applied to the
+630 unique-variant BRCA cohort, the 621-variant AlphaMissense-matched
+subset and the 797-variant pan-gene cohort; six- and seven-feature
+models used identical folds at each seed, enabling paired comparisons.
 
 Performance metrics calculated for each fold included AUC (pROC,
 trapezoidal rule), PR-AUC (PRROC), sensitivity (proportion of pathogenic
@@ -415,7 +417,7 @@ single submitter; 0: no assertion criteria).
 \subsubsection{XGBoost classification and
 cross-validation}\label{xgboost-classification-and-cross-validation}
 
-Model training and evaluation were performed using XGBoost{[}45,46{]}
+Model training and evaluation were performed using XGBoost{[}48,49{]}
 (Extreme Gradient Boosting) implemented in R (version 4.5.0) with the
 xgboost package (version 1.7.6.1). The primary model used six features:
 BLOSUM62 score, Grantham distance, combined BLOSUM62-Grantham score,
@@ -467,7 +469,7 @@ analyses}\label{external-validation-calibration-and-comparator-analyses}
 
 \textbf{SGE external validation.} BRCA1 saturation genome editing
 functional classes were obtained from the published Findlay et
-al.~dataset{[}47{]}. Missense nucleotide-level records were collapsed to
+al.~dataset{[}50{]}. Missense nucleotide-level records were collapsed to
 unique protein variants (Gene + AA\_Change); variants with discordant
 functional classes across records (n = 33) were excluded from the
 primary binary analysis, as were intermediate (INT) variants. The
@@ -479,10 +481,10 @@ the same definitions as in the main cohort, and a single XGBoost model
 trained on all 630 variants with the frozen hyperparameters (seed 49)
 was applied without retraining. Thresholds were fixed at 0.5 (and
 \textgreater0.80 or \textless0.20 for high confidence). To contextualize
-SGE performance, AlphaMissense{[}48{]} (official BRCA1 scores),
-REVEL{[}49{]}, BayesDel{[}50{]} and ClinPred{[}51{]} were evaluated on
+SGE performance, AlphaMissense{[}51{]} (official BRCA1 scores),
+REVEL{[}52{]}, BayesDel{[}53{]} and ClinPred{[}54{]} were evaluated on
 the same primary SGE set; REVEL, BayesDel and ClinPred were retrieved by
-MyVariant.info dbNSFP{[}52,53{]} using hg19 variant IDs from the SGE
+MyVariant.info dbNSFP{[}55,56{]} using hg19 variant IDs from the SGE
 records and averaged across nucleotide records per protein variant.
 FoldX ΔΔG discrimination of SGE LOF versus FUNC used the 167 BuildModel
 results mapped to SGE variants (all training-overlap). Domain-stratified
@@ -514,13 +516,13 @@ computability was defined by the 167 successful BuildModel results in
 the 630 cohort. Missingness was tested by Fisher exact test, and
 domain/label crosstabs were reported descriptively.
 
-\textbf{Comparators.} REVEL{[}49{]}, BayesDel{[}50{]} (add\_af) and
-ClinPred{[}51{]} scores were retrieved from MyVariant.info{[}52{]}
-dbNSFP{[}53{]} (accessed 2026-12-20) using ClinVar RS\_IDs and requiring
+\textbf{Comparators.} REVEL{[}52{]}, BayesDel{[}53{]} (add\_af) and
+ClinPred{[}54{]} scores were retrieved from MyVariant.info{[}55{]}
+dbNSFP{[}56{]} (accessed 2026-12-20) using ClinVar RS\_IDs and requiring
 the matched allele; when multiple transcript scores were returned, the
 maximum was used. Coverage and matched-subset AUCs were reported; paired
 AUC differences against the six-feature model used 2,000 stratified
-bootstrap resamples (seed 20261220). EVE{[}54{]} scores were not
+bootstrap resamples (seed 20261220). EVE{[}57{]} scores were not
 available from the queried database and no proxy or approximate score
 was substituted.
 
@@ -885,7 +887,7 @@ persist outside ClinVar-style labels. We therefore tested the frozen
 six-feature model, trained on all 630 variants with the prespecified
 hyperparameters and 0.5 threshold, without refitting, in two independent
 settings. First, in BRCA1 saturation genome editing (SGE; Findlay et
-al.){[}47{]}, 1,837 unique BRCA1 protein variants had functional class
+al.){[}50{]}, 1,837 unique BRCA1 protein variants had functional class
 calls; 163 overlapped the 630 training set and 33 had discordant classes
 across nucleotide records, leaving 1,508 for the primary non-overlap
 analysis (1,255 functional, 253 loss-of-function; 135 intermediate
@@ -909,13 +911,13 @@ had wide confidence intervals.
 \textbf{SGE comparator context and FoldX.} To determine whether the weak
 SGE performance reflects model failure or SGE-versus-ClinVar label
 discordance, we evaluated established predictors on the same primary SGE
-set. AlphaMissense{[}48{]} (n = 1,507; coverage 99.9\%) achieved AUC
-0.892 (95\% CI 0.869-0.912), REVEL{[}49{]} (n = 1,507) 0.847
-(0.819-0.873), BayesDel{[}50{]} (n = 1,508) 0.866 (0.840-0.890) and
-ClinPred{[}51{]} (n = 1,508) 0.833 (0.807-0.857), whereas the
+set. AlphaMissense{[}51{]} (n = 1,507; coverage 99.9\%) achieved AUC
+0.892 (95\% CI 0.869-0.912), REVEL{[}52{]} (n = 1,507) 0.847
+(0.819-0.873), BayesDel{[}53{]} (n = 1,508) 0.866 (0.840-0.890) and
+ClinPred{[}54{]} (n = 1,508) 0.833 (0.807-0.857), whereas the
 six-feature model achieved 0.625-0.628 on these matched subsets (paired
 differences -0.208 to -0.263; Additional file 1: Table S30; per-variant
-scores in Additional file 5: Table S34); EVE{[}54{]} was not available.
+scores in Additional file 5: Table S34); EVE{[}57{]} was not available.
 The weak SGE result therefore cannot be attributed simply to SGE labels
 being unrelated to pathogenicity. In contrast, FoldX ΔΔG discriminated
 SGE LOF from FUNC with an AUC of 0.851 (95\% CI 0.778-0.910; n = 154, 16
@@ -964,14 +966,14 @@ variants (0.825, 0.765-0.879; difference -0.184, 95\% CI -0.313 to
 -0.058; Additional file 1: Table S25). Thus good performance was not
 uniform across genes, domains or structural subsets.
 
-\textbf{Comparator panel.} On the same matched variants, REVEL{[}49{]}
-(available for 621/630), BayesDel{[}50{]} (624/630) and ClinPred{[}51{]}
+\textbf{Comparator panel.} On the same matched variants, REVEL{[}52{]}
+(available for 621/630), BayesDel{[}53{]} (624/630) and ClinPred{[}54{]}
 (624/630) achieved AUCs of 0.919, 0.974 and 0.985, respectively,
 compared with 0.877, 0.874 and 0.874 for the six-feature model; paired
 AUC differences (model minus comparator) were -0.042 (95\% CI -0.073 to
 -0.012) for REVEL, -0.100 (-0.131 to -0.072) for BayesDel and -0.111
 (-0.142 to -0.083) for ClinPred (Additional file 1: Table S26).
-EVE{[}54{]} scores were not available from the public database used and
+EVE{[}57{]} scores were not available from the public database used and
 no approximate score was substituted. The transparent model therefore
 does not match established predictors. Importantly, BayesDel and
 ClinPred were trained on ClinVar-derived data, so their high AUCs on
@@ -1025,7 +1027,7 @@ of missense variants occur in intrinsically disordered regions where
 folding stability is undefined. These findings are consistent with prior
 work that applied protein folding-energy calculations to BRCA variant
 classification and reported only partial discriminative
-accuracy{[}55{]}, and with the growing recognition that protein
+accuracy{[}58{]}, and with the growing recognition that protein
 stability represents only one of many mechanisms by which missense
 mutations cause disease, and that thermodynamic measurements of global
 fold stability may not capture effects on protein-protein interactions,
@@ -1125,7 +1127,7 @@ information (PM1) and computational evidence, but the present framework
 has not been calibrated as formal ACMG evidence and its weights remain
 research-grade proposals. The interface feature reflects annotated
 binding regions, including the BRCA2-DSS1 region (amino acids
-2481-2832){[}56{]}, rather than residue-level structural interfaces for
+2481-2832){[}59{]}, rather than residue-level structural interfaces for
 every variant, and should be interpreted accordingly.
 
 These mechanistic explanations also delimit the scope of the findings.
@@ -1135,8 +1137,8 @@ gene and domain (BRCA1 AUC 0.896 vs BRCA2 0.824; BRCT1 0.495;
 FoldX-computable subset 0.640 vs non-computable 0.825) and was weaker
 externally (SGE AUC 0.626; 69 newly classified ClinVar variants AUC
 0.829, 95\% CI 0.719-0.926). On matched variants the model was
-outperformed by REVEL{[}49{]} (AUC 0.919), BayesDel{[}50{]} (0.974),
-ClinPred{[}51{]} (0.985) and AlphaMissense{[}48{]} (0.956); BayesDel and
+outperformed by REVEL{[}52{]} (AUC 0.919), BayesDel{[}53{]} (0.974),
+ClinPred{[}54{]} (0.985) and AlphaMissense{[}51{]} (0.956); BayesDel and
 ClinPred were trained on ClinVar-derived data, so those two comparisons
 may include training-set overlap and cannot be regarded as independent
 validation. Calibration estimates are likely optimistic. External
@@ -1157,27 +1159,28 @@ sensitivity analysis, and orthogonal validation showed weak enrichment
 --- SGE LOF accounted for 35/173 (20.2\%) of predicted likely-pathogenic
 versus 17/122 (13.9\%) of predicted likely-benign variants, and only 2
 of 69 newly classified ClinVar variants were in the VUS set (both
-concordant). VUS predictions are hypotheses for prioritisation, not
-calibrated clinical probabilities, and the model is not calibrated for
-ACMG evidence weighting; these predictions must not be used to assign
-ACMG/AMP evidence codes until validated against the ClinGen Sequence
-Variant Interpretation framework (Additional file 1: Supplementary Note
-2). The pharmacogenomic analysis remains descriptive and cannot
-establish variant-drug-response associations (Additional file 1:
-Supplementary Note 1).
+concordant). Recent analyses of ClinVar reclassification rates provide
+context for this limited overlap {[}60{]}. VUS predictions are
+hypotheses for prioritisation, not calibrated clinical probabilities,
+and the model is not calibrated for ACMG evidence weighting; these
+predictions must not be used to assign ACMG/AMP evidence codes until
+validated against the ClinGen Sequence Variant Interpretation framework
+(Additional file 1: Supplementary Note 2). The pharmacogenomic analysis
+remains descriptive and cannot establish variant-drug-response
+associations (Additional file 1: Supplementary Note 1).
 
 GDSC2 contains no BRCA missense variants with olaparib response data, so
 it cannot validate the classifier; the exploratory analysis is confined
 to Additional file 1: Note 1, Additional file 1: Fig. S2 and Additional
 file 1: Table S5, and cell-line compensatory mechanisms such as
-reversion mutations{[}57-60{]} further limit pharmacogenomic inference.
+reversion mutations{[}61-64{]} further limit pharmacogenomic inference.
 
 Threshold-based heuristic comparisons using BLOSUM62 and Grantham scores
 are reported in Additional file 1: Note 2 and are not substitutes for
-established predictors such as PROVEAN{[}61{]} or AlphaMissense{[}48{]}.
+established predictors such as PROVEAN{[}65{]} or AlphaMissense{[}51{]}.
 
 \textbf{Comparison with AlphaMissense.} AlphaMissense (Cheng et al.,
-2023, Science){[}48{]} is a variant-effect predictor built on the
+2023, Science){[}51{]} is a variant-effect predictor built on the
 AlphaFold protein structure architecture and fine-tuned with weak labels
 from human and primate population allele frequencies; ClinVar
 annotations were used primarily for calibration and evaluation, not as
@@ -1199,7 +1202,7 @@ performance cost of restricting the model to six interpretable features.
 
 Future work should focus on the failure modes identified here: (i)
 external validation and functional calibration in independent cohorts,
-including saturation genome editing{[}47,62{]} and prospective or
+including saturation genome editing{[}50,66{]} and prospective or
 biobank-based reclassification{[}20,21{]}; (ii) prospective evaluation
 of VUS prioritisation against reclassification or functional assays; and
 (iii) integration of population-frequency, splicing and
@@ -1226,8 +1229,8 @@ differences in pathogenic prevalence rather than within-domain
 discrimination. Third, this internal performance did not translate into
 reliable external classification: discrimination was weak in BRCA1
 saturation genome editing (AUC 0.626, specificity 0.430) and modest in
-69 newly classified ClinVar variants (AUC 0.829), while REVEL{[}49{]},
-BayesDel{[}50{]}, ClinPred{[}51{]} and AlphaMissense{[}48{]} all
+69 newly classified ClinVar variants (AUC 0.829), while REVEL{[}52{]},
+BayesDel{[}53{]}, ClinPred{[}54{]} and AlphaMissense{[}51{]} all
 outperformed the model on matched variants; FoldX ΔΔG itself
 discriminated SGE functional classes where computable (AUC 0.851).
 Accordingly, the contribution of this work is a transparent baseline and
@@ -1268,7 +1271,7 @@ annotations (https://www.ncbi.nlm.nih.gov/clinvar/, snapshot downloaded
 24 May 2026; latest record LastEvaluated 15 May 2026; temporal
 validation used the variant\_summary release downloaded 15 December
 2026); BRCA1 saturation genome editing functional data from Findlay et
-al.{[}47{]}; TCGA pan-cancer mutation calls (MC3 pipeline, GDC); COSMIC
+al.{[}50{]}; TCGA pan-cancer mutation calls (MC3 pipeline, GDC); COSMIC
 (https://cancer.sanger.ac.uk/cosmic); GDSC2 pharmacogenomic data
 (https://www.cancerrxgene.org/, release 8.4); AlphaFold Protein
 Structure Database (https://alphafold.ebi.ac.uk/, UniProt P38398 and
@@ -1533,6 +1536,20 @@ Tongji Medical College, Huazhong University of Science and Technology.
   al.~BRCA2 function in DNA binding and recombination from a
   BRCA2-DSS1-ssDNA structure. Science. 2002;297(5588):1837-1848.
 \item
+  Pejaver V, Byrne AB, Feng BJ, Pagel KA, Mooney SD, Karchin R, et
+  al.~Calibration of computational tools for missense variant
+  pathogenicity classification and ClinGen recommendations for PP3/BP4
+  criteria. Am J Hum Genet. 2022;109(12):2163-2177.
+\item
+  Bergquist T, Stenton SL, Nadeau EAW, Byrne AB, Greenblatt MS, Harrison
+  SM, et al.~Calibration of additional computational tools expands
+  ClinGen recommendation options for variant classification with PP3/BP4
+  criteria. Genet Med. 2025;27(6):101402.
+\item
+  Stenton SL, Pejaver V, Bergquist T, Biesecker LG, Byrne AB, Nadeau
+  EAW, et al.~Assessment of the evidence yield for the calibrated
+  PP3/BP4 computational recommendations. Genet Med. 2024;26(11):101213.
+\item
   Chen T, Guestrin C. XGBoost: a scalable tree boosting system. In:
   Proceedings of the 22nd ACM SIGKDD International Conference on
   Knowledge Discovery and Data Mining. New York: ACM; 2016. p.~785-794.
@@ -1580,6 +1597,10 @@ Tongji Medical College, Huazhong University of Science and Technology.
   A. Interaction between the product of the breast cancer susceptibility
   gene BRCA2 and DSS1, a protein functionally conserved from yeast to
   mammals. Mol Cell Biol. 1999;19(7):4633-4642.
+\item
+  Walsh N, Heron EA. Profiling the reclassification rates and directions
+  for germline single nucleotide variants in the ClinVar database. Genet
+  Med. 2026:102797.
 \item
   Edwards SL, Brough R, Lord CJ, Natrajan R, Vatcheva R, Levine DA, et
   al.~Resistance to therapy caused by intragenic deletion in BRCA2.
