@@ -82,9 +82,10 @@ Author ORCIDs: Qingqing Mo 0009-0000-2946-2362; Pingbo Chen
 \textbf{Background:} Pathogenic BRCA1 and BRCA2 missense variants
 increase cancer risk and may influence poly(ADP-ribose) polymerase
 (PARP) inhibitor eligibility, but many remain variants of uncertain
-significance (VUS). We evaluated whether structure-based stability and a
-transparent six-feature model can classify these variants, and where the
-approach fails.
+significance (VUS). Using repeated position-grouped cross-validation and
+independent functional labels, we evaluated whether structure-based
+stability and a transparent six-feature model can classify these
+variants, and where the approach fails.
 
 \textbf{Results:} FoldX change in folding free energy (ΔΔG) was
 computable for 167 of 630 high-confidence ClinVar variants in ordered
@@ -138,6 +139,9 @@ such as FoldX, Rosetta and DynaMut enable ΔΔG prediction from
 three-dimensional structures{[}23-26{]}, and several studies have
 reported promising discrimination between pathogenic and benign
 variants{[}27-29{]}, although usually in small, well-annotated datasets.
+Such studies rarely test, within one transparent baseline, structural
+coverage, within-domain discrimination and independent functional labels
+simultaneously.
 
 The BRCA1 and BRCA2 proteins also illustrate the structural challenge.
 BRCA1 contains an N-terminal RING domain{[}30,31{]} and tandem
@@ -152,10 +156,13 @@ valid.
 Important questions remain about threshold simplification, label and
 ascertainment bias, domain dependence, and whether predicted
 destabilization relates to PARP inhibitor response in pharmacogenomic
-datasets such as GDSC{[}39{]}. We therefore designed this study not to
-develop a classifier that outperforms established predictors, but to
-test a transparent, interpretable baseline: whether structure-based
-stability and domain-context features capture variant-level effects that
+datasets such as GDSC{[}39{]}. We hypothesized that internal
+discrimination would be driven mainly by between-domain differences in
+pathogenic prevalence and would therefore attenuate on independent
+functional labels. We therefore designed this study not to develop a
+classifier that outperforms established predictors, but to test a
+transparent, interpretable baseline: whether structure-based stability
+and domain-context features capture variant-level effects that
 generalise beyond ClinVar-style labels, and where they fail. We first
 evaluated structure-based classification in a 172-variant discovery
 cohort, which exposed a structural coverage ceiling. We then expanded to
@@ -330,9 +337,9 @@ averaged; reported means and standard deviations are across the 30
 seed-level means (SD measures between-seed variation, not fold-to-fold
 variation). The 2.5th and 97.5th percentiles of seed-level mean AUC are
 reported as AUC\_lo and AUC\_hi. Pooled out-of-fold predictions at seed
-49 were used only for the ROC display in Figure 4a. Full per-fold values
-and seed-level summaries are in Additional file 10: Table S14 and
-Additional file 1: Table S15.
+49 were used only for the out-of-fold receiver operating characteristic
+display. Full per-fold values and seed-level summaries are in Additional
+file 10: Table S14 and Additional file 1: Table S15.
 
 \subsubsection{Pan-gene variant extraction and domain
 annotation}\label{pan-gene-variant-extraction-and-domain-annotation}
@@ -576,20 +583,21 @@ is provided in Additional file 7: Table S2.
 feasible for only a small fraction of BRCA
 variants}\label{structural-stability-prediction-is-computationally-feasible-for-only-a-small-fraction-of-brca-variants}
 
-To test whether stability changes could discriminate pathogenic from
-benign BRCA missense variants, we computed structure-based stability
-changes (ΔΔG) with FoldX 5.1 BuildModel on experimentally determined
-structures. Of the 172 variants, only 11 (6.4\%) mapped to residues
-present in experimentally solved domains: 6 in the BRCA1 BRCT domain
-(PDB 1JNX), 4 in the BRCA1 RING domain (PDB 1JM7), and 1 in the BRCA2
-BRC4 repeat (PDB 1N0W) (Fig. 3). The remaining 161 variants could not be
-computed for two principal reasons. First, 103 variants (59.9\%) reside
-in intrinsically disordered regions that lack stable tertiary structure,
-where folding stability is physically undefined. Second, the 20 variants
-in the BRCA2 DNA-binding domain (DBD) could not be mapped because the
-available DBD crystal structures (PDB 1MJE and 1MIU) contain the mouse
-BRCA2 DBD, whose residue numbering is not alignable to the human
-sequence.
+The domain architecture underlying the structural and interface
+annotations is shown in Fig. 2. To test whether stability changes could
+discriminate pathogenic from benign BRCA missense variants, we computed
+structure-based stability changes (ΔΔG) with FoldX 5.1 BuildModel on
+experimentally determined structures. Of the 172 variants, only 11
+(6.4\%) mapped to residues present in experimentally solved domains: 6
+in the BRCA1 BRCT domain (PDB 1JNX), 4 in the BRCA1 RING domain (PDB
+1JM7), and 1 in the BRCA2 BRC4 repeat (PDB 1N0W) (Fig. 3). The remaining
+161 variants could not be computed for two principal reasons. First, 103
+variants (59.9\%) reside in intrinsically disordered regions that lack
+stable tertiary structure, where folding stability is physically
+undefined. Second, the 20 variants in the BRCA2 DNA-binding domain (DBD)
+could not be mapped because the available DBD crystal structures (PDB
+1MJE and 1MIU) contain the mouse BRCA2 DBD, whose residue numbering is
+not alignable to the human sequence.
 
 Among the 11 computable variants, the FoldX ΔΔG values ranged from 0.00
 to 14.79 kcal/mol (median 0.62 kcal/mol), with positive values
@@ -608,8 +616,8 @@ phenotype. Consequently, no meaningful statistical comparison of ΔΔG
 between pathogenic and benign variants was possible within this initial
 172-variant cohort.
 
-\textbf{Table 1. FoldX 5.1 BuildModel ΔΔG for the 11 structurally
-mappable variants in the 172-variant cohort.}
+\textbf{Table 1. FoldX 5.1 BuildModel ΔΔG for the 11 mappable variants
+in the 172-variant cohort.}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0825}}
@@ -731,6 +739,10 @@ model, gain-based importance was highest for domain importance (36.1\%),
 followed by protein-protein interface status (19.1\%), combined score
 (17.4\%), Grantham distance (12.6\%), in-functional-domain indicator
 (7.7\%) and BLOSUM62 (7.0\%) (Fig. 4c,d; Additional file 1: Table S13).
+The importance profile (Fig. 4c) and ablation results (Fig. 4d)
+therefore identify domain-related annotations as the main source of
+internal discrimination, consistent with the between-domain
+interpretation.
 
 Structure-based stability (FoldX ΔΔG) was available for only the 167
 ordered-region variants of the expanded cohort (144 pathogenic, 23
@@ -769,7 +781,7 @@ subsets preclude gene-specific claims. Detailed pan-gene results are
 provided in Additional file 1: Tables S6 and S7.
 
 \textbf{Table 2. Repeated position-grouped 5-fold cross-validation (30
-seeds) of the primary six-feature model and sensitivity models.}
+seeds) of the six-feature model and sensitivity models.}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.4396}}
@@ -1067,7 +1079,9 @@ benign (sensitivity 0). By contrast, FoldX ΔΔG itself discriminated SGE
 LOF from FUNC with an AUC of 0.851 in the 154 computable variants. The
 model therefore fails where domain context is uninformative or where the
 threshold is applied within a domain; its overall AUC should not be read
-as within-domain biological discrimination.
+as within-domain biological discrimination; the independent functional
+data therefore refute the transportability implied by the internal
+estimate rather than merely attenuating it.
 
 The ablation analysis provides the clearest interpretation of the model.
 Removing the domain group reduced AUC to 0.751 and removing interface
@@ -1114,6 +1128,7 @@ binding regions, including the BRCA2-DSS1 region (amino acids
 2481-2832){[}56{]}, rather than residue-level structural interfaces for
 every variant, and should be interpreted accordingly.
 
+These mechanistic explanations also delimit the scope of the findings.
 Several limitations should be considered. The 630-variant dataset is
 modest and enriched for well-reviewed variants; performance varied by
 gene and domain (BRCA1 AUC 0.896 vs BRCA2 0.824; BRCT1 0.495;
@@ -1124,24 +1139,32 @@ outperformed by REVEL{[}49{]} (AUC 0.919), BayesDel{[}50{]} (0.974),
 ClinPred{[}51{]} (0.985) and AlphaMissense{[}48{]} (0.956); BayesDel and
 ClinPred were trained on ClinVar-derived data, so those two comparisons
 may include training-set overlap and cannot be regarded as independent
-validation. Calibration estimates are likely optimistic. FoldX coverage
-remains 167/630 (26.5\%) and is strongly label- and domain-dependent.
-ClinVar labels may already incorporate computational evidence;
-submitter-level evidence codes were unavailable, although review-score
-distributions differed markedly between training variants (60.8\%
-expert-panel) and unique VUS (0.4\%). The feature set omits population
-allele frequency, splicing predictions, protein-language-model
-embeddings and functional assay data, and binary classification
-simplifies a spectrum of variant effects. VUS prediction extrapolates
-beyond the training distribution: predicted likely-pathogenic counts
-varied from 795 to 1,446 across the 2 x 2 model sensitivity analysis,
-and orthogonal validation showed weak enrichment --- SGE LOF accounted
-for 35/173 (20.2\%) of predicted likely-pathogenic versus 17/122
-(13.9\%) of predicted likely-benign variants, and only 2 of 69 newly
-classified ClinVar variants were in the VUS set (both concordant). VUS
-predictions are hypotheses for prioritisation, not calibrated clinical
-probabilities, and the model is not calibrated for ACMG evidence
-weighting.
+validation. Calibration estimates are likely optimistic. External
+functional validation was confined to BRCA1 saturation genome editing;
+BRCA2 missense variants and other independent functional-label cohorts
+were not validated, and the 69-variant temporal set remains
+statistically imprecise. FoldX coverage remains 167/630 (26.5\%) and is
+strongly label- and domain-dependent. ClinVar labels may already
+incorporate computational evidence; submitter-level evidence codes were
+unavailable, although review-score distributions differed markedly
+between training variants (60.8\% expert-panel) and unique VUS (0.4\%).
+The feature set omits population allele frequency, splicing predictions,
+protein-language-model embeddings and functional assay data, and binary
+classification simplifies a spectrum of variant effects. VUS prediction
+extrapolates beyond the training distribution: predicted
+likely-pathogenic counts varied from 795 to 1,446 across the 2 x 2 model
+sensitivity analysis, and orthogonal validation showed weak enrichment
+--- SGE LOF accounted for 35/173 (20.2\%) of predicted likely-pathogenic
+versus 17/122 (13.9\%) of predicted likely-benign variants, and only 2
+of 69 newly classified ClinVar variants were in the VUS set (both
+concordant). VUS predictions are hypotheses for prioritisation, not
+calibrated clinical probabilities, and the model is not calibrated for
+ACMG evidence weighting; these predictions must not be used to assign
+ACMG/AMP evidence codes until validated against the ClinGen Sequence
+Variant Interpretation framework (Additional file 1: Supplementary Note
+2). The pharmacogenomic analysis remains descriptive and cannot
+establish variant-drug-response associations (Additional file 1:
+Supplementary Note 1).
 
 GDSC2 contains no BRCA missense variants with olaparib response data, so
 it cannot validate the classifier; the exploratory analysis is confined
@@ -1211,12 +1234,14 @@ Accordingly, the contribution of this work is a transparent baseline and
 failure map, not a clinical classifier. Predictions for 5,238 unique
 BRCA1/2 VUS, including 795 predicted likely pathogenic by the primary
 model, remain a hypothesis-generating resource for functional testing
-and expert review, not calibrated clinical probabilities. Future work
-should prioritise independent functional validation, prospective
-evaluation of VUS prioritisation, and integration of
-population-frequency and splicing evidence; variant-classifier studies
-should routinely report external validation, domain-stratified
-performance, calibration and established-predictor benchmarks.
+and expert review, not calibrated clinical probabilities. These
+boundaries, together with the limitations noted in the Discussion,
+delimit the clinical scope of the findings. Future work should
+prioritise independent functional validation, prospective evaluation of
+VUS prioritisation, and integration of population-frequency and splicing
+evidence; variant-classifier studies should routinely report external
+validation, domain-stratified performance, calibration and
+established-predictor benchmarks.
 
 \subsection{Declarations}\label{declarations}
 
@@ -1598,7 +1623,9 @@ data: TCGA MC3, COSMIC, ClinVar (see Methods).
 structure showing the RING finger (BARD1-binding region), BRCT1, BRCT2
 and coiled-coil intervals. (B) BRCA2 domain structure showing the eight
 BRC repeats and the DNA-binding domain (OB1-OB3). Functional domains
-were annotated from UniProt (Additional file 1: Table S8).
+were annotated from UniProt (Additional file 1: Table S8). These
+boundaries define the domain-context and interface features used in the
+six-feature model.
 
 \textbf{Figure 3. FoldX stability changes (ΔΔG) for the 11 structurally
 mappable BRCA missense variants.} Each point represents the FoldX 5.1
