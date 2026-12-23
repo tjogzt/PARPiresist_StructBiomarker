@@ -1,0 +1,13 @@
+Model,Gene,Predicted_likely_pathogenic,Predicted_likely_benign,High_confidence,Total
+BRCA-only six-feature (PRIMARY),BRCA1,295,1551,1214,1846
+BRCA-only six-feature (PRIMARY),BRCA2,500,2892,1962,3392
+BRCA-only six-feature (PRIMARY),All,795,4443,3176,5238
+BRCA-only seven-feature,BRCA1,436,1410,854,1846
+BRCA-only seven-feature,BRCA2,883,2509,1324,3392
+BRCA-only seven-feature,All,1319,3919,2178,5238
+Pan-gene six-feature,BRCA1,347,1499,732,1846
+Pan-gene six-feature,BRCA2,726,2666,1260,3392
+Pan-gene six-feature,All,1073,4165,1992,5238
+Pan-gene seven-feature,BRCA1,430,1416,542,1846
+Pan-gene seven-feature,BRCA2,1016,2376,929,3392
+Pan-gene seven-feature,All,1446,3792,1471,5238

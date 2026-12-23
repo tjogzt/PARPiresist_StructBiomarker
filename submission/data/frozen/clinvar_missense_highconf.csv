@@ -1,0 +1,645 @@
+Gene,Chromosome,Position,Ref,Alt,AA_Change,_ref_aa,_pos,_alt_aa,Label,ClinicalSignificance,ReviewStatus,RS_ID,ClinVar_ID,Clinical_Class
+BRCA2,13,32337161,TAAAC,T,p.Ala938Pro,Ala,938,Pro,Pathogenic,Pathogenic,reviewed by expert panel,80359351,9322,Pathogenic
+BRCA2,13,32332592,A,C,p.Asn372His,Asn,372,His,Benign,Benign,reviewed by expert panel,144848,9329,Benign
+BRCA2,13,32363367,C,G,p.Thr2722Arg,Thr,2722,Arg,Pathogenic,Pathogenic,reviewed by expert panel,80359062,9340,Pathogenic
+BRCA2,13,32356521,T,C,p.Leu2510Pro,Leu,2510,Pro,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80358979,9345,Likely_pathogenic
+BRCA1,17,43106478,A,C,p.Cys64Gly,Cys,64,Gly,Pathogenic,Pathogenic,"criteria provided, multiple submitters, no conflicts",80357064,17660,Pathogenic
+BRCA1,17,43106487,A,C,p.Cys61Gly,Cys,61,Gly,Pathogenic,Pathogenic,reviewed by expert panel,28897672,17661,Pathogenic
+BRCA1,17,43092412,C,T,p.Ser1040Asn,Ser,1040,Asn,Benign,Benign,reviewed by expert panel,4986852,17670,Benign
+BRCA1,17,43082434,G,C,p.Arg1443Gly,Arg,1443,Gly,Benign,Benign,reviewed by expert panel,41293455,17676,Benign
+BRCA1,17,43093010,G,A,p.Arg841Trp,Arg,841,Trp,Benign,Benign,reviewed by expert panel,1800709,17681,Benign
+BRCA1,17,43106457,T,C,p.Arg71Gly,Arg,71,Gly,Pathogenic,Pathogenic,reviewed by expert panel,80357382,17693,Pathogenic
+BRCA1,17,43051071,A,C,p.Met1775Arg,Met,1775,Arg,Pathogenic,Pathogenic,reviewed by expert panel,41293463,17694,Pathogenic
+BRCA1,17,43051071,A,T,p.Met1775Lys,Met,1775,Lys,Pathogenic,Pathogenic,reviewed by expert panel,41293463,17695,Pathogenic
+BRCA1,17,43094495,G,A,p.Pro346Ser,Pro,346,Ser,Benign,Benign,reviewed by expert panel,80357015,37389,Benign
+BRCA1,17,43094426,C,T,p.Asp369Asn,Asp,369,Asn,Benign,Benign,reviewed by expert panel,56056711,37390,Benign
+BRCA1,17,43115744,C,T,p.Cys39Tyr,Cys,39,Tyr,Pathogenic,Pathogenic,"criteria provided, multiple submitters, no conflicts",80357498,37392,Pathogenic
+BRCA1,17,43115744,C,A,p.Cys39Phe,Cys,39,Phe,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357498,37393,Likely_pathogenic
+BRCA1,17,43094045,G,A,p.Arg496Cys,Arg,496,Cys,Benign,Benign,reviewed by expert panel,28897676,37416,Benign
+BRCA1,17,43093997,G,A,p.Leu512Phe,Leu,512,Phe,Benign,Benign,reviewed by expert panel,41286294,37420,Benign
+BRCA1,17,43093883,T,G,p.Asn550His,Asn,550,His,Benign,Benign,reviewed by expert panel,56012641,37423,Benign
+BRCA1,17,43093529,G,A,p.Leu668Phe,Leu,668,Phe,Benign,Benign,reviewed by expert panel,80357250,37441,Benign
+BRCA1,17,43093376,T,C,p.Lys719Glu,Lys,719,Glu,Benign,Benign,reviewed by expert panel,80357147,37452,Benign
+BRCA1,17,43093364,T,C,p.Asn723Asp,Asn,723,Asp,Benign,Benign,reviewed by expert panel,4986845,37454,Benign
+BRCA1,17,43093324,T,G,p.Glu736Ala,Glu,736,Ala,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",397507196,37455,Likely_benign
+BRCA1,17,43093180,G,A,p.Ser784Leu,Ser,784,Leu,Benign,Benign,reviewed by expert panel,55914168,37464,Benign
+BRCA1,17,43093054,G,T,p.Thr826Lys,Thr,826,Lys,Benign,Benign,reviewed by expert panel,28897683,37473,Benign
+BRCA1,17,43092947,T,C,p.Lys862Glu,Lys,862,Glu,Benign,Benign,reviewed by expert panel,80356927,37476,Benign
+BRCA1,17,43092862,C,A,p.Gly890Val,Gly,890,Val,Benign,Benign,reviewed by expert panel,80356874,37479,Benign
+BRCA1,17,43092796,T,C,p.Lys912Arg,Lys,912,Arg,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",397507204,37487,Likely_benign
+BRCA1,17,43092773,C,T,p.Val920Ile,Val,920,Ile,Benign,Benign,reviewed by expert panel,80357361,37488,Benign
+BRCA1,17,43092758,T,G,p.Ile925Leu,Ile,925,Leu,Benign,Benign,reviewed by expert panel,4986847,37489,Benign
+BRCA1,17,43104258,G,C,p.Ala102Gly,Ala,102,Gly,Benign,Benign,reviewed by expert panel,80357190,37505,Benign
+BRCA1,17,43092449,G,A,p.Arg1028Cys,Arg,1028,Cys,Benign,Benign,reviewed by expert panel,80357049,37506,Benign
+BRCA1,17,43092448,C,T,p.Arg1028His,Arg,1028,His,Benign,Benign,reviewed by expert panel,80357459,37507,Benign
+BRCA1,17,43092401,T,C,p.Ile1044Val,Ile,1044,Val,Benign,Benign,reviewed by expert panel,80357271,37510,Benign
+BRCA1,17,43092204,T,G,p.Lys1109Asn,Lys,1109,Asn,Benign,Benign,reviewed by expert panel,41293449,37522,Benign
+BRCA1,17,43091874,C,G,p.Glu1219Asp,Glu,1219,Asp,Benign,Benign,reviewed by expert panel,80356876,37537,Benign
+BRCA1,17,43091818,G,A,p.Pro1238Leu,Pro,1238,Leu,Benign,Benign,reviewed by expert panel,28897688,37543,Benign
+BRCA1,17,43091708,T,C,p.Ile1275Val,Ile,1275,Val,Benign,Benign,reviewed by expert panel,80357280,37549,Benign
+BRCA1,17,43091495,C,T,p.Glu1346Lys,Glu,1346,Lys,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",80357407,37561,Likely_benign
+BRCA1,17,43082548,T,C,p.Ile1405Val,Ile,1405,Val,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",80357353,37575,Likely_benign
+BRCA1,17,43104136,C,T,p.Glu143Lys,Glu,143,Lys,Benign,Benign,reviewed by expert panel,80356991,37580,Benign
+BRCA1,17,43076488,C,T,p.Arg1495Lys,Arg,1495,Lys,Pathogenic,Pathogenic,"criteria provided, multiple submitters, no conflicts",80357389,37597,Pathogenic
+BRCA1,17,43076488,C,A,p.Arg1495Met,Arg,1495,Met,Pathogenic,Pathogenic,"criteria provided, multiple submitters, no conflicts",80357389,37598,Pathogenic
+BRCA1,17,43099865,T,G,p.Ser153Arg,Ser,153,Arg,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",28897674,37600,Likely_benign
+BRCA1,17,43074331,C,T,p.Glu1559Lys,Glu,1559,Lys,Pathogenic,Pathogenic,reviewed by expert panel,80356988,37604,Pathogenic
+BRCA1,17,43074331,C,G,p.Glu1559Gln,Glu,1559,Gln,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80356988,37605,Likely_pathogenic
+BRCA1,17,43071098,T,C,p.Lys1606Glu,Lys,1606,Glu,Benign,Benign,reviewed by expert panel,80356943,37612,Benign
+BRCA1,17,43071077,T,A,p.Ser1613Cys,Ser,1613,Cys,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",1799966,37613,Likely_benign
+BRCA1,17,43071046,G,C,p.Ala1623Gly,Ala,1623,Gly,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80356862,37614,Likely_pathogenic
+BRCA1,17,43070959,A,G,p.Met1652Thr,Met,1652,Thr,Benign,Benign,reviewed by expert panel,80356968,37615,Benign
+BRCA1,17,43067691,A,G,p.Leu1664Pro,Leu,1664,Pro,Benign,Benign,reviewed by expert panel,80357314,37621,Benign
+BRCA1,17,43067616,A,C,p.Met1689Arg,Met,1689,Arg,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357061,37625,Likely_pathogenic
+BRCA1,17,43067610,G,T,p.Thr1691Lys,Thr,1691,Lys,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357034,37627,Likely_pathogenic
+BRCA1,17,43067610,G,A,p.Thr1691Ile,Thr,1691,Ile,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357034,37628,Likely_pathogenic
+BRCA1,17,43067608,C,T,p.Asp1692Asn,Asp,1692,Asn,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80187739,37632,Likely_pathogenic
+BRCA1,17,43067608,C,G,p.Asp1692His,Asp,1692,His,Pathogenic,Pathogenic,reviewed by expert panel,80187739,37633,Pathogenic
+BRCA1,17,43063936,C,T,p.Cys1697Tyr,Cys,1697,Tyr,Pathogenic,Likely pathogenic,reviewed by expert panel,397507241,37635,Likely_pathogenic
+BRCA1,17,43063930,C,T,p.Arg1699Gln,Arg,1699,Gln,Pathogenic,Pathogenic,reviewed by expert panel,41293459,37636,Pathogenic
+BRCA1,17,43063912,A,G,p.Leu1705Pro,Leu,1705,Pro,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",397507242,37637,Likely_pathogenic
+BRCA1,17,43063909,C,T,p.Gly1706Glu,Gly,1706,Glu,Pathogenic,Pathogenic,reviewed by expert panel,80356860,37638,Pathogenic
+BRCA1,17,43057122,A,G,p.Val1736Ala,Val,1736,Ala,Pathogenic,Pathogenic,reviewed by expert panel,45553935,37648,Pathogenic
+BRCA1,17,43057087,C,A,p.Gly1748Cys,Gly,1748,Cys,Pathogenic,Likely pathogenic,reviewed by expert panel,397507245,37650,Likely_pathogenic
+BRCA1,17,43051098,A,C,p.Ile1766Ser,Ile,1766,Ser,Pathogenic,Pathogenic,reviewed by expert panel,80357463,37656,Pathogenic
+BRCA1,17,43049164,C,A,p.Gly1788Val,Gly,1788,Val,Pathogenic,Pathogenic,reviewed by expert panel,80357069,37660,Pathogenic
+BRCA1,17,43099786,T,C,p.Tyr179Cys,Tyr,179,Cys,Benign,Benign,reviewed by expert panel,56187033,37661,Benign
+BRCA1,17,43124044,A,G,p.Met18Thr,Met,18,Thr,Pathogenic,Pathogenic,reviewed by expert panel,80356929,37664,Pathogenic
+BRCA1,17,43047702,C,G,p.Gly1803Ala,Gly,1803,Ala,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357149,37668,Likely_pathogenic
+BRCA1,17,43047676,G,C,p.Pro1812Ala,Pro,1812,Ala,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",1800751,37670,Likely_pathogenic
+BRCA1,17,43047657,T,C,p.Asp1818Gly,Asp,1818,Gly,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357477,37672,Likely_pathogenic
+BRCA1,17,43045761,A,G,p.Trp1837Arg,Trp,1837,Arg,Pathogenic,Pathogenic,reviewed by expert panel,80356959,37679,Pathogenic
+BRCA1,17,43045759,C,A,p.Trp1837Cys,Trp,1837,Cys,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80356914,37680,Likely_pathogenic
+BRCA1,17,43045749,T,G,p.Ser1841Arg,Ser,1841,Arg,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357299,37681,Likely_pathogenic
+BRCA1,17,43097266,C,T,p.Val191Ile,Val,191,Ile,Benign,Benign,reviewed by expert panel,80357090,37684,Benign
+BRCA1,17,43095875,T,C,p.Asp214Gly,Asp,214,Gly,Benign,Benign,reviewed by expert panel,55680408,37689,Benign
+BRCA1,17,43094704,G,C,p.Thr276Arg,Thr,276,Arg,Benign,Benign,reviewed by expert panel,80357436,37706,Benign
+BRCA1,17,43094585,T,C,p.Ser316Gly,Ser,316,Gly,Benign,Benign,reviewed by expert panel,55874646,37709,Benign
+BRCA2,13,32398558,A,G,p.Thr3349Ala,Thr,3349,Ala,Benign,Benign,reviewed by expert panel,80358387,37719,Benign
+BRCA2,13,32398624,A,G,p.Thr3371Ala,Thr,3371,Ala,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",80358393,37720,Likely_benign
+BRCA2,13,32398666,C,T,p.Arg3385Cys,Arg,3385,Cys,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",397507261,37721,Likely_benign
+BRCA2,13,32319134,A,G,p.Tyr42Cys,Tyr,42,Cys,Benign,Benign,reviewed by expert panel,4987046,37734,Benign
+BRCA2,13,32332863,A,G,p.Glu462Gly,Glu,462,Gly,Benign,Benign,reviewed by expert panel,56403624,37738,Benign
+BRCA2,13,32332991,A,G,p.Ile505Val,Ile,505,Val,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",397507270,37744,Likely_benign
+BRCA2,13,32319176,A,C,p.Asn56Thr,Asn,56,Thr,Benign,Benign,reviewed by expert panel,80358454,37751,Benign
+BRCA2,13,32333222,A,C,p.Thr582Pro,Thr,582,Pro,Benign,Benign,reviewed by expert panel,80358457,37753,Benign
+BRCA2,13,32333288,A,G,p.Lys604Glu,Lys,604,Glu,Benign,Benign,reviewed by expert panel,80358467,37760,Benign
+BRCA2,13,32333343,C,T,p.Ala622Val,Ala,622,Val,Benign,Benign,reviewed by expert panel,80358477,37767,Benign
+BRCA2,13,32333367,C,T,p.Thr630Ile,Thr,630,Ile,Benign,Benign,reviewed by expert panel,80358479,37768,Benign
+BRCA2,13,32336319,C,G,p.Pro655Arg,Pro,655,Arg,Benign,Benign,reviewed by expert panel,28897712,37770,Benign
+BRCA2,13,32337158,G,C,p.Asp935His,Asp,935,His,Benign,Benign,reviewed by expert panel,28897716,37801,Benign
+BRCA2,13,32337410,C,G,p.Leu1019Val,Leu,1019,Val,Benign,Benign,reviewed by expert panel,55638633,37817,Benign
+BRCA2,13,32337659,A,T,p.Asn1102Tyr,Asn,1102,Tyr,Benign,Benign,reviewed by expert panel,28897719,37833,Benign
+BRCA2,13,32338037,A,G,p.Asn1228Asp,Asn,1228,Asp,Benign,Benign,reviewed by expert panel,28897722,37852,Benign
+BRCA2,13,32338224,G,A,p.Cys1290Tyr,Cys,1290,Tyr,Benign,Benign,reviewed by expert panel,41293485,37863,Benign
+BRCA2,13,32338271,G,A,p.Val1306Ile,Val,1306,Ile,Benign,Benign,reviewed by expert panel,80358636,37866,Benign
+BRCA2,13,32316463,G,T,p.Met1Ile,Met,1,Ile,Pathogenic,Pathogenic,"criteria provided, multiple submitters, no conflicts",80358650,37871,Pathogenic
+BRCA2,13,32338449,G,A,p.Cys1365Tyr,Cys,1365,Tyr,Benign,Benign,reviewed by expert panel,80358657,37878,Benign
+BRCA2,13,32338542,A,G,p.Gln1396Arg,Gln,1396,Arg,Benign,Benign,reviewed by expert panel,55969723,37886,Benign
+BRCA2,13,32338940,G,A,p.Gly1529Arg,Gly,1529,Arg,Benign,Benign,reviewed by expert panel,28897728,37910,Benign
+BRCA2,13,32339025,C,G,p.Thr1557Ser,Thr,1557,Ser,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",80358698,37917,Likely_benign
+BRCA2,13,32339425,A,C,p.Lys1690Asn,Lys,1690,Asn,Benign,Benign,reviewed by expert panel,56087561,37942,Benign
+BRCA2,13,32339450,G,A,p.Asp1699Asn,Asp,1699,Asn,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",80358731,37946,Likely_benign
+BRCA2,13,32326498,AG,A,p.Gly173Val,Gly,173,Val,Pathogenic,Pathogenic,reviewed by expert panel,80359492,37949,Pathogenic
+BRCA2,13,32339553,C,T,p.Ser1733Phe,Ser,1733,Phe,Benign,Benign,reviewed by expert panel,55639415,37950,Benign
+BRCA2,13,32339667,G,A,p.Gly1771Asp,Gly,1771,Asp,Benign,Benign,reviewed by expert panel,80358755,37958,Benign
+BRCA2,13,32339829,C,T,p.Ala1825Val,Ala,1825,Val,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",397507352,37968,Likely_benign
+BRCA2,13,32339907,T,G,p.Ile1851Ser,Ile,1851,Ser,Benign,Benign,reviewed by expert panel,80358776,37972,Benign
+BRCA2,13,32339989,C,G,p.Asn1878Lys,Asn,1878,Lys,Benign,Benign,reviewed by expert panel,80358784,37983,Benign
+BRCA2,13,32340065,C,G,p.Leu1904Val,Leu,1904,Val,Benign,Benign,reviewed by expert panel,55875643,37990,Benign
+BRCA2,13,32340123,A,C,p.Asp1923Ala,Asp,1923,Ala,Benign,Benign,reviewed by expert panel,45491005,37995,Benign
+BRCA2,13,32340140,A,G,p.Ile1929Val,Ile,1929,Val,Benign,Benign,reviewed by expert panel,79538375,37997,Benign
+BRCA2,13,32340234,G,A,p.Cys1960Tyr,Cys,1960,Tyr,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",56157628,38003,Likely_benign
+BRCA2,13,32340498,A,T,p.Asn2048Ile,Asn,2048,Ile,Benign,Benign,reviewed by expert panel,80358853,38022,Benign
+BRCA2,13,32340575,C,A,p.His2074Asn,His,2074,Asn,Benign,Benign,reviewed by expert panel,34309943,38028,Benign
+BRCA2,13,32340645,C,T,p.Thr2097Met,Thr,2097,Met,Benign,Benign,reviewed by expert panel,80358866,38032,Benign
+BRCA2,13,32326613,G,C,p.Val211Leu,Val,211,Leu,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80358871,38035,Likely_pathogenic
+BRCA2,13,32340678,G,A,p.Arg2108His,Arg,2108,His,Benign,Benign,reviewed by expert panel,35029074,38037,Benign
+BRCA2,13,32340693,A,G,p.Asn2113Ser,Asn,2113,Ser,Benign,Benign,reviewed by expert panel,80358874,38039,Benign
+BRCA2,13,32329474,T,G,p.Phe221Leu,Phe,221,Leu,Benign,Likely benign,reviewed by expert panel,80358891,38058,Likely_benign
+BRCA2,13,32341103,A,G,p.Thr2250Ala,Thr,2250,Ala,Benign,Benign,reviewed by expert panel,80358899,38064,Benign
+BRCA2,13,32344569,A,G,p.Ile2285Val,Ile,2285,Val,Benign,Benign,reviewed by expert panel,56272235,38070,Benign
+BRCA2,13,32346896,G,A,p.Arg2336His,Arg,2336,His,Pathogenic,Pathogenic,reviewed by expert panel,28897743,38077,Pathogenic
+BRCA2,13,32354905,C,G,p.Ala2351Gly,Ala,2351,Gly,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",80358932,38081,Likely_benign
+BRCA2,13,32355003,C,A,p.Gln2384Lys,Gln,2384,Lys,Benign,Benign,reviewed by expert panel,55977008,38086,Benign
+BRCA2,13,32356536,C,T,p.Thr2515Ile,Thr,2515,Ile,Benign,Benign,reviewed by expert panel,28897744,38102,Benign
+BRCA2,13,32362585,A,G,p.His2623Arg,His,2623,Arg,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359012,38123,Likely_pathogenic
+BRCA2,13,32362595,G,C,p.Trp2626Cys,Trp,2626,Cys,Pathogenic,Pathogenic,reviewed by expert panel,80359013,38125,Pathogenic
+BRCA2,13,32362692,A,G,p.Arg2659Gly,Arg,2659,Gly,Pathogenic,Pathogenic,reviewed by expert panel,80359026,38130,Pathogenic
+BRCA2,13,32362693,G,A,p.Arg2659Lys,Arg,2659,Lys,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359027,38131,Likely_pathogenic
+BRCA2,13,32363196,A,G,p.Asp2665Gly,Asp,2665,Gly,Benign,Benign,reviewed by expert panel,28897745,38134,Benign
+BRCA2,13,32363216,A,G,p.Ile2672Val,Ile,2672,Val,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",80359037,38135,Likely_benign
+BRCA2,13,32363229,T,C,p.Met2676Thr,Met,2676,Thr,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",80359038,38136,Likely_benign
+BRCA2,13,32363265,T,C,p.Leu2688Pro,Leu,2688,Pro,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359045,38137,Likely_pathogenic
+BRCA2,13,32363370,A,G,p.Asp2723Gly,Asp,2723,Gly,Pathogenic,Pathogenic,reviewed by expert panel,41293513,38141,Pathogenic
+BRCA2,13,32363389,G,T,p.Lys2729Asn,Lys,2729,Asn,Benign,Benign,reviewed by expert panel,80359065,38142,Benign
+BRCA2,13,32332309,T,G,p.Asn277Lys,Asn,277,Lys,Benign,Benign,reviewed by expert panel,28897705,38152,Benign
+BRCA2,13,32370420,C,T,p.Arg2784Trp,Arg,2784,Trp,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359075,38155,Likely_pathogenic
+BRCA2,13,32370448,G,A,p.Gly2793Glu,Gly,2793,Glu,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359083,38157,Likely_pathogenic
+BRCA2,13,32370556,A,G,p.Gln2829Arg,Gln,2829,Arg,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359100,38161,Likely_pathogenic
+BRCA2,13,32376739,G,A,p.Gly2901Asp,Gly,2901,Asp,Benign,Benign,reviewed by expert panel,80359129,38180,Benign
+BRCA2,13,32379326,A,G,p.Ser2922Gly,Ser,2922,Gly,Benign,Benign,reviewed by expert panel,80359132,38186,Benign
+BRCA2,13,32379479,C,T,p.Arg2973Cys,Arg,2973,Cys,Benign,Benign,reviewed by expert panel,45469092,38193,Benign
+BRCA2,13,32379768,G,A,p.Arg2991His,Arg,2991,His,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",80359150,38200,Likely_benign
+BRCA2,13,32379800,G,A,p.Glu3002Lys,Glu,3002,Lys,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359152,38201,Likely_pathogenic
+BRCA2,13,32379812,T,G,p.Tyr3006Asp,Tyr,3006,Asp,Pathogenic,Pathogenic,reviewed by expert panel,397507416,38202,Pathogenic
+BRCA2,13,32379834,C,T,p.Thr3013Ile,Thr,3013,Ile,Benign,Benign,reviewed by expert panel,28897755,38205,Benign
+BRCA2,13,32380124,G,A,p.Val3079Ile,Val,3079,Ile,Benign,Benign,reviewed by expert panel,55933907,38220,Benign
+BRCA2,13,32394724,T,C,p.Tyr3098His,Tyr,3098,His,Benign,Benign,reviewed by expert panel,41293521,38227,Benign
+BRCA2,13,32394734,T,G,p.Leu3101Arg,Leu,3101,Arg,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",28897758,38230,Likely_pathogenic
+BRCA2,13,32394803,A,T,p.Asn3124Ile,Asn,3124,Ile,Pathogenic,Pathogenic,reviewed by expert panel,28897759,38233,Pathogenic
+BRCA2,13,32332421,T,A,p.Cys315Ser,Cys,315,Ser,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",79483201,38241,Likely_benign
+BRCA2,13,32396988,T,C,p.Cys3198Arg,Cys,3198,Arg,Benign,Benign,reviewed by expert panel,80359229,38252,Benign
+BRCA2,13,32397001,C,T,p.Pro3202Leu,Pro,3202,Leu,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",397507432,38254,Likely_benign
+BRCA2,13,32397030,G,C,p.Gly3212Arg,Gly,3212,Arg,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",55775473,38257,Likely_benign
+BRCA2,13,32332442,A,C,p.Lys322Gln,Lys,322,Gln,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",11571640,38258,Likely_benign
+BRCA2,13,32398747,A,G,p.Ile3412Val,Ile,3412,Val,Benign,Benign,reviewed by expert panel,1801426,41540,Benign
+BRCA2,13,32332629,C,T,p.Ser384Phe,Ser,384,Phe,Benign,Benign,reviewed by expert panel,41293475,41541,Benign
+BRCA2,13,32332992,T,C,p.Ile505Thr,Ile,505,Thr,Benign,Benign,reviewed by expert panel,28897708,41542,Benign
+BRCA2,13,32333270,A,G,p.Thr598Ala,Thr,598,Ala,Benign,Benign,reviewed by expert panel,28897710,41543,Benign
+BRCA2,13,32336705,A,G,p.Met784Val,Met,784,Val,Benign,Benign,reviewed by expert panel,11571653,41544,Benign
+BRCA2,13,32337326,A,G,p.Asn991Asp,Asn,991,Asp,Benign,Benign,reviewed by expert panel,1799944,41545,Benign
+BRCA2,13,32337870,C,T,p.Ser1172Leu,Ser,1172,Leu,Benign,Benign,reviewed by expert panel,80358600,41546,Benign
+BRCA2,13,32337936,G,A,p.Gly1194Asp,Gly,1194,Asp,Benign,Benign,reviewed by expert panel,28897721,41548,Benign
+BRCA2,13,32338613,G,T,p.Asp1420Tyr,Asp,1420,Tyr,Benign,Benign,reviewed by expert panel,28897727,41549,Benign
+BRCA2,13,32339134,A,C,p.Glu1593Asp,Glu,1593,Asp,Benign,Benign,reviewed by expert panel,80358703,41551,Benign
+BRCA2,13,32340099,C,T,p.Thr1915Met,Thr,1915,Met,Benign,Benign,reviewed by expert panel,4987117,41556,Benign
+BRCA2,13,32340455,C,T,p.Arg2034Cys,Arg,2034,Cys,Benign,Benign,reviewed by expert panel,1799954,41558,Benign
+BRCA2,13,32340677,C,T,p.Arg2108Cys,Arg,2108,Cys,Benign,Benign,reviewed by expert panel,55794205,41559,Benign
+BRCA2,13,32340702,A,G,p.His2116Arg,His,2116,Arg,Benign,Benign,reviewed by expert panel,55953736,41561,Benign
+BRCA2,13,32355172,A,G,p.His2440Arg,His,2440,Arg,Benign,Benign,reviewed by expert panel,4986860,41562,Benign
+BRCA2,13,32363351,G,T,p.Ala2717Ser,Ala,2717,Ser,Benign,Benign,reviewed by expert panel,28897747,41564,Benign
+BRCA2,13,32363384,G,A,p.Val2728Ile,Val,2728,Ile,Benign,Benign,reviewed by expert panel,28897749,41565,Benign
+BRCA2,13,32332343,A,C,p.Asn289His,Asn,289,His,Benign,Benign,reviewed by expert panel,766173,41567,Benign
+BRCA2,13,32379392,A,T,p.Ile2944Phe,Ile,2944,Phe,Benign,Benign,reviewed by expert panel,4987047,41569,Benign
+BRCA2,13,32379413,G,A,p.Ala2951Thr,Ala,2951,Thr,Benign,Benign,reviewed by expert panel,11571769,41570,Benign
+BRCA2,13,32398243,G,A,p.Val3244Ile,Val,3244,Ile,Benign,Benign,reviewed by expert panel,11571831,41572,Benign
+BRCA1,17,43094464,T,C,p.Gln356Arg,Gln,356,Arg,Benign,Benign,reviewed by expert panel,1799950,41803,Benign
+BRCA1,17,43094298,A,C,p.Asp411Glu,Asp,411,Glu,Benign,Benign,reviewed by expert panel,80357024,41804,Benign
+BRCA1,17,43094044,C,T,p.Arg496His,Arg,496,His,Benign,Benign,reviewed by expert panel,28897677,41805,Benign
+BRCA1,17,43093742,C,T,p.Glu597Lys,Glu,597,Lys,Benign,Benign,reviewed by expert panel,55650082,41806,Benign
+BRCA1,17,43093454,C,T,p.Asp693Asn,Asp,693,Asn,Benign,Benign,reviewed by expert panel,4986850,41808,Benign
+BRCA1,17,43093216,A,G,p.Val772Ala,Val,772,Ala,Benign,Benign,reviewed by expert panel,80357467,41809,Benign
+BRCA1,17,43093073,T,C,p.Lys820Glu,Lys,820,Glu,Benign,Benign,reviewed by expert panel,56082113,41810,Benign
+BRCA1,17,43092935,G,A,p.Arg866Cys,Arg,866,Cys,Benign,Benign,reviewed by expert panel,41286300,41811,Benign
+BRCA1,17,43092919,G,A,p.Pro871Leu,Pro,871,Leu,Benign,Benign,reviewed by expert panel,799917,41812,Benign
+BRCA1,17,43092507,C,T,p.Met1008Ile,Met,1008,Ile,Benign,Benign,reviewed by expert panel,1800704,41814,Benign
+BRCA1,17,43092418,T,C,p.Glu1038Gly,Glu,1038,Gly,Benign,Benign,reviewed by expert panel,16941,41815,Benign
+BRCA1,17,43092235,G,A,p.Pro1099Leu,Pro,1099,Leu,Benign,Benign,reviewed by expert panel,80357201,41816,Benign
+BRCA1,17,43092113,T,C,p.Ser1140Gly,Ser,1140,Gly,Benign,Benign,reviewed by expert panel,2227945,41817,Benign
+BRCA1,17,43091983,T,C,p.Lys1183Arg,Lys,1183,Arg,Benign,Benign,reviewed by expert panel,16942,41818,Benign
+BRCA1,17,43091492,T,C,p.Arg1347Gly,Arg,1347,Gly,Benign,Benign,reviewed by expert panel,28897689,41821,Benign
+BRCA1,17,43104138,G,T,p.Pro142His,Pro,142,His,Benign,Benign,reviewed by expert panel,55971303,41823,Benign
+BRCA1,17,43074486,C,G,p.Arg1507Thr,Arg,1507,Thr,Benign,Benign,reviewed by expert panel,80357470,41825,Benign
+BRCA1,17,43074471,C,A,p.Ser1512Ile,Ser,1512,Ile,Benign,Benign,reviewed by expert panel,1800744,41826,Benign
+BRCA1,17,43071077,T,C,p.Ser1613Gly,Ser,1613,Gly,Benign,Benign,reviewed by expert panel,1799966,41827,Benign
+BRCA1,17,43071031,A,G,p.Met1628Thr,Met,1628,Thr,Benign,Benign,reviewed by expert panel,4986854,41828,Benign
+BRCA1,17,43070958,C,T,p.Met1652Ile,Met,1652,Ile,Benign,Benign,reviewed by expert panel,1799967,41830,Benign
+BRCA1,17,43094795,A,C,p.Leu246Val,Leu,246,Val,Benign,Benign,reviewed by expert panel,28897675,41835,Benign
+BRCA2,13,32398634,C,T,p.Thr3374Ile,Thr,3374,Ile,Benign,Benign,reviewed by expert panel,56309455,51047,Benign
+BRCA2,13,32332518,A,G,p.Gln347Arg,Gln,347,Arg,Benign,Benign,reviewed by expert panel,55800493,51060,Benign
+BRCA2,13,32332601,C,T,p.Pro375Ser,Pro,375,Ser,Benign,Benign,reviewed by expert panel,80358408,51066,Benign
+BRCA2,13,32332659,A,C,p.Glu394Ala,Glu,394,Ala,Benign,Benign,reviewed by expert panel,56016241,51077,Benign
+BRCA2,13,32319130,C,T,p.Pro41Ser,Pro,41,Ser,Benign,Benign,reviewed by expert panel,80358415,51085,Benign
+BRCA2,13,32332832,C,A,p.Leu452Ile,Leu,452,Ile,Benign,Benign,reviewed by expert panel,80358424,51107,Benign
+BRCA2,13,32333140,T,G,p.Cys554Trp,Cys,554,Trp,Benign,Benign,reviewed by expert panel,80358451,51169,Benign
+BRCA2,13,32333264,G,C,p.Asp596His,Asp,596,His,Benign,Benign,reviewed by expert panel,56328701,51192,Benign
+BRCA2,13,32333276,T,C,p.Tyr600His,Tyr,600,His,Benign,Benign,reviewed by expert panel,75419644,51197,Benign
+BRCA2,13,32333282,G,A,p.Gly602Arg,Gly,602,Arg,Benign,Benign,reviewed by expert panel,80358466,51200,Benign
+BRCA2,13,32336493,A,T,p.Gln713Leu,Gln,713,Leu,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",55816687,51249,Likely_benign
+BRCA2,13,32319232,G,C,p.Ala75Pro,Ala,75,Pro,Benign,Benign,reviewed by expert panel,28897701,51258,Benign
+BRCA2,13,32336771,G,C,p.Asp806His,Asp,806,His,Benign,Benign,reviewed by expert panel,56404215,51278,Benign
+BRCA2,13,32337035,G,A,p.Val894Ile,Val,894,Ile,Benign,Benign,reviewed by expert panel,28897715,51326,Benign
+BRCA2,13,32337053,A,G,p.Asn900Asp,Asn,900,Asp,Benign,Benign,reviewed by expert panel,55736268,51328,Benign
+BRCA2,13,32337141,T,C,p.Leu929Ser,Leu,929,Ser,Benign,Benign,reviewed by expert panel,2227943,51343,Benign
+BRCA2,13,32337158,G,A,p.Asp935Asn,Asp,935,Asn,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",28897716,51349,Likely_benign
+BRCA2,13,32337227,A,G,p.Ser958Gly,Ser,958,Gly,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",80358537,51364,Likely_benign
+BRCA2,13,32337315,A,T,p.Asn987Ile,Asn,987,Ile,Benign,Benign,reviewed by expert panel,2227944,51379,Benign
+BRCA2,13,32337342,T,G,p.Leu996Arg,Leu,996,Arg,Benign,Benign,reviewed by expert panel,80358545,51381,Benign
+BRCA2,13,32316462,T,C,p.Met1Thr,Met,1,Thr,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80358547,51384,Likely_pathogenic
+BRCA2,13,32316462,T,G,p.Met1Arg,Met,1,Arg,Pathogenic,Pathogenic,"criteria provided, multiple submitters, no conflicts",80358547,51385,Pathogenic
+BRCA2,13,32325081,A,C,p.Asn108His,Asn,108,His,Benign,Benign,reviewed by expert panel,80358567,51428,Benign
+BRCA2,13,32337800,A,G,p.Met1149Val,Met,1149,Val,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",80358589,51465,Likely_benign
+BRCA2,13,32337923,C,T,p.Arg1190Trp,Arg,1190,Trp,Benign,Benign,reviewed by expert panel,80358604,51488,Benign
+BRCA2,13,32337930,T,G,p.Phe1192Cys,Phe,1192,Cys,Benign,Benign,reviewed by expert panel,80358606,51490,Benign
+BRCA2,13,32338194,A,T,p.Asp1280Val,Asp,1280,Val,Benign,Benign,reviewed by expert panel,56337919,51537,Benign
+BRCA2,13,32316463,G,A,p.Met1Ile,Met,1,Ile,Pathogenic,Pathogenic,reviewed by expert panel,80358650,51579,Pathogenic
+BRCA2,13,32338401,T,C,p.Ile1349Thr,Ile,1349,Thr,Benign,Benign,reviewed by expert panel,80358654,51586,Benign
+BRCA2,13,32338416,C,T,p.Thr1354Met,Thr,1354,Met,Benign,Benign,reviewed by expert panel,80358656,51588,Benign
+BRCA2,13,32338445,A,C,p.Ile1364Leu,Ile,1364,Leu,Benign,Benign,reviewed by expert panel,56248502,51592,Benign
+BRCA2,13,32338596,C,T,p.Thr1414Met,Thr,1414,Met,Benign,Benign,reviewed by expert panel,70953664,51616,Benign
+BRCA2,13,32338626,C,G,p.Ser1424Cys,Ser,1424,Cys,Benign,Benign,reviewed by expert panel,80358664,51623,Benign
+BRCA2,13,32326115,A,G,p.Gln147Arg,Gln,147,Arg,Benign,Benign,reviewed by expert panel,80358674,51644,Benign
+BRCA2,13,32338791,G,C,p.Ser1479Thr,Ser,1479,Thr,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",80358678,51648,Likely_benign
+BRCA2,13,32338925,T,G,p.Phe1524Val,Phe,1524,Val,Benign,Benign,reviewed by expert panel,56386506,51676,Benign
+BRCA2,13,32339073,G,A,p.Cys1573Tyr,Cys,1573,Tyr,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",56249050,51702,Likely_benign
+BRCA2,13,32326150,G,A,p.Val159Met,Val,159,Met,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80358702,51711,Likely_pathogenic
+BRCA2,13,32326268,C,A,p.Pro168Thr,Pro,168,Thr,Benign,Benign,reviewed by expert panel,80358726,51757,Benign
+BRCA2,13,32316513,G,A,p.Arg18His,Arg,18,His,Benign,Benign,reviewed by expert panel,80358762,51855,Benign
+BRCA2,13,32339810,C,T,p.Pro1819Ser,Pro,1819,Ser,Benign,Benign,reviewed by expert panel,80358768,51865,Benign
+BRCA2,13,32339995,T,G,p.Asn1880Lys,Asn,1880,Lys,Benign,Benign,reviewed by expert panel,11571657,51896,Benign
+BRCA2,13,32340107,C,T,p.His1918Tyr,His,1918,Tyr,Benign,Benign,reviewed by expert panel,80358803,51927,Benign
+BRCA2,13,32340108,A,G,p.His1918Arg,His,1918,Arg,Benign,Benign,reviewed by expert panel,80358804,51928,Benign
+BRCA2,13,32326613,G,A,p.Val211Ile,Val,211,Ile,Pathogenic,Pathogenic,"criteria provided, multiple submitters, no conflicts",80358871,52058,Pathogenic
+BRCA2,13,32340810,C,A,p.Ser2152Tyr,Ser,2152,Tyr,Benign,Benign,reviewed by expert panel,80358881,52108,Benign
+BRCA2,13,32316527,G,T,p.Asp23Tyr,Asp,23,Tyr,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",397507881,52185,Likely_pathogenic
+BRCA2,13,32344651,A,T,p.Asp2312Val,Asp,2312,Val,Benign,Benign,reviewed by expert panel,80358916,52220,Benign
+BRCA2,13,32346842,G,A,p.Arg2318Gln,Arg,2318,Gln,Benign,Benign,reviewed by expert panel,80358921,52225,Benign
+BRCA2,13,32346896,G,C,p.Arg2336Pro,Arg,2336,Pro,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",28897743,52241,Likely_pathogenic
+BRCA2,13,32346896,G,T,p.Arg2336Leu,Arg,2336,Leu,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",28897743,52242,Likely_pathogenic
+BRCA2,13,32354870,G,C,p.Lys2339Asn,Lys,2339,Asn,Benign,Benign,reviewed by expert panel,45574331,52249,Benign
+BRCA2,13,32354910,G,C,p.Gly2353Arg,Gly,2353,Arg,Benign,Benign,reviewed by expert panel,80358935,52260,Benign
+BRCA2,13,32355085,A,C,p.Lys2411Thr,Lys,2411,Thr,Benign,Benign,reviewed by expert panel,80358950,52294,Benign
+BRCA2,13,32355160,A,T,p.Asn2436Ile,Asn,2436,Ile,Benign,Benign,reviewed by expert panel,80358955,52306,Benign
+BRCA2,13,32355268,A,C,p.Lys2472Thr,Lys,2472,Thr,Benign,Benign,reviewed by expert panel,80358963,52322,Benign
+BRCA2,13,32356497,G,A,p.Arg2502His,Arg,2502,His,Benign,Benign,reviewed by expert panel,56070345,52345,Benign
+BRCA2,13,32356526,C,T,p.Leu2512Phe,Leu,2512,Phe,Benign,Benign,reviewed by expert panel,80358980,52349,Benign
+BRCA2,13,32357877,G,A,p.Gly2585Arg,Gly,2585,Arg,Pathogenic,Likely pathogenic,reviewed by expert panel,80359002,52400,Likely_pathogenic
+BRCA2,13,32362543,G,A,p.Gly2609Asp,Gly,2609,Asp,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359009,52423,Likely_pathogenic
+BRCA2,13,32362596,A,T,p.Ile2627Phe,Ile,2627,Phe,Pathogenic,Pathogenic,reviewed by expert panel,80359014,52430,Pathogenic
+BRCA2,13,32362657,T,C,p.Leu2647Pro,Leu,2647,Pro,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359021,52443,Likely_pathogenic
+BRCA2,13,32362675,T,C,p.Leu2653Pro,Leu,2653,Pro,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359022,52447,Likely_pathogenic
+BRCA2,13,32362681,A,G,p.Gln2655Arg,Gln,2655,Arg,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359024,52450,Likely_pathogenic
+BRCA2,13,32362693,G,C,p.Arg2659Thr,Arg,2659,Thr,Pathogenic,Pathogenic,reviewed by expert panel,80359027,52455,Pathogenic
+BRCA2,13,32363180,T,G,p.Tyr2660Asp,Tyr,2660,Asp,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359029,52458,Likely_pathogenic
+BRCA2,13,32363189,G,A,p.Glu2663Lys,Glu,2663,Lys,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359030,52461,Likely_pathogenic
+BRCA2,13,32363190,A,T,p.Glu2663Val,Glu,2663,Val,Pathogenic,Pathogenic,reviewed by expert panel,80359031,52462,Pathogenic
+BRCA2,13,32363211,C,T,p.Ser2670Leu,Ser,2670,Leu,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359035,52471,Likely_pathogenic
+BRCA2,13,32363225,A,G,p.Ile2675Val,Ile,2675,Val,Pathogenic,Pathogenic,reviewed by expert panel,397507954,52475,Pathogenic
+BRCA2,13,32363259,T,C,p.Leu2686Pro,Leu,2686,Pro,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",28897746,52489,Likely_pathogenic
+BRCA2,13,32363364,T,A,p.Leu2721His,Leu,2721,His,Pathogenic,Likely pathogenic,reviewed by expert panel,80359061,52513,Likely_pathogenic
+BRCA2,13,32363369,G,C,p.Asp2723His,Asp,2723,His,Pathogenic,Pathogenic,reviewed by expert panel,41293511,52515,Pathogenic
+BRCA2,13,32363370,A,C,p.Asp2723Ala,Asp,2723,Ala,Pathogenic,Pathogenic,reviewed by expert panel,41293513,52516,Pathogenic
+BRCA2,13,32363373,G,T,p.Gly2724Val,Gly,2724,Val,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359063,52517,Likely_pathogenic
+BRCA2,13,32363379,A,G,p.Tyr2726Cys,Tyr,2726,Cys,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359064,52520,Likely_pathogenic
+BRCA2,13,32363445,G,A,p.Gly2748Asp,Gly,2748,Asp,Pathogenic,Pathogenic,reviewed by expert panel,80359071,52535,Pathogenic
+BRCA2,13,32363510,G,A,p.Ala2770Thr,Ala,2770,Thr,Benign,Benign,reviewed by expert panel,397507974,52542,Benign
+BRCA2,13,32370432,T,C,p.Trp2788Arg,Trp,2788,Arg,Pathogenic,Likely pathogenic,reviewed by expert panel,80359079,52563,Likely_pathogenic
+BRCA2,13,32370445,T,C,p.Leu2792Pro,Leu,2792,Pro,Pathogenic,Likely pathogenic,reviewed by expert panel,28897751,52568,Likely_pathogenic
+BRCA2,13,32370447,G,A,p.Gly2793Arg,Gly,2793,Arg,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359082,52569,Likely_pathogenic
+BRCA2,13,32370971,T,C,p.Ser2835Pro,Ser,2835,Pro,Benign,Benign,reviewed by expert panel,11571746,52606,Benign
+BRCA2,13,32370993,G,A,p.Arg2842His,Arg,2842,His,Benign,Benign,reviewed by expert panel,80359105,52611,Benign
+BRCA2,13,32332334,T,C,p.Ser286Pro,Ser,286,Pro,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",80359111,52622,Likely_benign
+BRCA2,13,32379467,G,A,p.Val2969Met,Val,2969,Met,Benign,Benign,reviewed by expert panel,59004709,52697,Benign
+BRCA2,13,32380043,C,T,p.Arg3052Trp,Arg,3052,Trp,Pathogenic,Pathogenic,reviewed by expert panel,45580035,52763,Pathogenic
+BRCA2,13,32380064,A,G,p.Lys3059Glu,Lys,3059,Glu,Benign,Benign,reviewed by expert panel,80359174,52767,Benign
+BRCA2,13,32380076,C,T,p.Pro3063Ser,Pro,3063,Ser,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",80359176,52770,Likely_benign
+BRCA2,13,32319100,T,C,p.Trp31Arg,Trp,31,Arg,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359182,52775,Likely_pathogenic
+BRCA2,13,32380116,G,A,p.Gly3076Glu,Gly,3076,Glu,Pathogenic,Likely pathogenic,reviewed by expert panel,80359187,52780,Likely_pathogenic
+BRCA2,13,32394717,C,G,p.Asp3095Glu,Asp,3095,Glu,Pathogenic,Pathogenic,"criteria provided, multiple submitters, no conflicts",80359198,52805,Pathogenic
+BRCA2,13,32394806,T,A,p.Leu3125His,Leu,3125,His,Pathogenic,Likely pathogenic,reviewed by expert panel,80359209,52823,Likely_pathogenic
+BRCA2,13,32396905,A,G,p.Asp3170Gly,Asp,3170,Gly,Benign,Benign,reviewed by expert panel,80359224,52861,Benign
+BRCA2,13,32396934,C,T,p.Leu3180Phe,Leu,3180,Phe,Benign,Benign,reviewed by expert panel,200598289,52865,Benign
+BRCA2,13,32332456,C,A,p.Ser326Arg,Ser,326,Arg,Benign,Benign,reviewed by expert panel,28897706,52898,Benign
+BRCA2,13,32398388,C,T,p.Pro3292Leu,Pro,3292,Leu,Benign,Benign,reviewed by expert panel,56121817,52910,Benign
+BRCA1,17,43094530,G,A,p.Pro334Leu,Pro,334,Leu,Benign,Benign,reviewed by expert panel,41286290,54099,Benign
+BRCA1,17,43115750,G,T,p.Thr37Lys,Thr,37,Lys,Pathogenic,Pathogenic,reviewed by expert panel,80356880,54131,Pathogenic
+BRCA1,17,43115750,G,C,p.Thr37Arg,Thr,37,Arg,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80356880,54132,Likely_pathogenic
+BRCA1,17,43094394,A,C,p.Ile379Met,Ile,379,Met,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",56128296,54143,Likely_benign
+BRCA1,17,43115745,A,T,p.Cys39Ser,Cys,39,Ser,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357164,54151,Likely_pathogenic
+BRCA1,17,43115745,A,G,p.Cys39Arg,Cys,39,Arg,Pathogenic,Pathogenic,reviewed by expert panel,80357164,54152,Pathogenic
+BRCA1,17,43115745,A,C,p.Cys39Gly,Cys,39,Gly,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357164,54153,Likely_pathogenic
+BRCA1,17,43115738,T,C,p.His41Arg,His,41,Arg,Pathogenic,Pathogenic,reviewed by expert panel,80357276,54166,Pathogenic
+BRCA1,17,43115730,A,T,p.Cys44Ser,Cys,44,Ser,Pathogenic,Pathogenic,reviewed by expert panel,80357327,54191,Pathogenic
+BRCA1,17,43115729,C,T,p.Cys44Tyr,Cys,44,Tyr,Pathogenic,Pathogenic,reviewed by expert panel,80357446,54199,Pathogenic
+BRCA1,17,43115729,C,A,p.Cys44Phe,Cys,44,Phe,Pathogenic,Pathogenic,reviewed by expert panel,80357446,54200,Pathogenic
+BRCA1,17,43094148,A,T,p.Phe461Leu,Phe,461,Leu,Benign,Benign,reviewed by expert panel,56046357,54228,Benign
+BRCA1,17,43106528,C,T,p.Cys47Tyr,Cys,47,Tyr,Pathogenic,Pathogenic,reviewed by expert panel,80357150,54246,Pathogenic
+BRCA1,17,43106528,C,A,p.Cys47Phe,Cys,47,Phe,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357150,54247,Likely_pathogenic
+BRCA1,17,43094113,T,C,p.Asn473Ser,Asn,473,Ser,Benign,Benign,reviewed by expert panel,80357057,54248,Benign
+BRCA1,17,43094113,T,A,p.Asn473Ile,Asn,473,Ile,Benign,Benign,reviewed by expert panel,80357057,54249,Benign
+BRCA1,17,43094104,T,C,p.His476Arg,His,476,Arg,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",55720177,54251,Likely_benign
+BRCA1,17,43094075,A,G,p.Phe486Leu,Phe,486,Leu,Benign,Benign,reviewed by expert panel,55906931,54258,Benign
+BRCA1,17,43094073,A,T,p.Phe486Leu,Phe,486,Leu,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",80357400,54259,Likely_benign
+BRCA1,17,43094020,C,T,p.Arg504His,Arg,504,His,Benign,Benign,reviewed by expert panel,56272539,54278,Benign
+BRCA1,17,43093915,G,A,p.Thr539Met,Thr,539,Met,Benign,Benign,reviewed by expert panel,80357374,54310,Benign
+BRCA1,17,43093828,G,A,p.Pro568Leu,Pro,568,Leu,Benign,Benign,reviewed by expert panel,80356910,54329,Benign
+BRCA1,17,43106487,A,T,p.Cys61Ser,Cys,61,Ser,Pathogenic,Pathogenic,"criteria provided, multiple submitters, no conflicts",28897672,54359,Pathogenic
+BRCA1,17,43106487,A,G,p.Cys61Arg,Cys,61,Arg,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",28897672,54360,Likely_pathogenic
+BRCA1,17,43106486,C,T,p.Cys61Tyr,Cys,61,Tyr,Pathogenic,Pathogenic,"criteria provided, multiple submitters, no conflicts",80357093,54364,Pathogenic
+BRCA1,17,43093697,T,C,p.Arg612Gly,Arg,612,Gly,Benign,Benign,reviewed by expert panel,80357245,54367,Benign
+BRCA1,17,43093666,G,A,p.Ala622Val,Ala,622,Val,Benign,Benign,reviewed by expert panel,56039126,54371,Benign
+BRCA1,17,43106478,A,G,p.Cys64Arg,Cys,64,Arg,Pathogenic,Pathogenic,"criteria provided, multiple submitters, no conflicts",80357064,54394,Pathogenic
+BRCA1,17,43106477,C,T,p.Cys64Tyr,Cys,64,Tyr,Pathogenic,Pathogenic,reviewed by expert panel,55851803,54400,Pathogenic
+BRCA1,17,43093607,C,G,p.Asp642His,Asp,642,His,Benign,Benign,reviewed by expert panel,80357344,54401,Benign
+BRCA1,17,43093604,T,C,p.Ser643Gly,Ser,643,Gly,Benign,Benign,reviewed by expert panel,80357105,54402,Benign
+BRCA1,17,43106469,C,A,p.Asp67Tyr,Asp,67,Tyr,Benign,Benign,reviewed by expert panel,80357102,54431,Benign
+BRCA1,17,43124096,T,C,p.Met1Val,Met,1,Val,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357287,54432,Likely_pathogenic
+BRCA1,17,43093448,C,A,p.Asp695Tyr,Asp,695,Tyr,Benign,Benign,reviewed by expert panel,28897681,54456,Benign
+BRCA1,17,43106456,C,T,p.Arg71Lys,Arg,71,Lys,Pathogenic,Pathogenic,"criteria provided, multiple submitters, no conflicts",80356913,54471,Pathogenic
+BRCA1,17,43093351,G,A,p.Pro727Leu,Pro,727,Leu,Benign,Benign,reviewed by expert panel,80356912,54486,Benign
+BRCA1,17,43093245,T,A,p.Arg762Ser,Arg,762,Ser,Benign,Benign,reviewed by expert panel,273898682,54522,Benign
+BRCA1,17,43093184,T,C,p.Ile783Val,Ile,783,Val,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",80356948,54541,Likely_benign
+BRCA1,17,43093119,C,G,p.Gln804His,Gln,804,His,Benign,Benign,reviewed by expert panel,55746541,54561,Benign
+BRCA1,17,43093103,T,A,p.Asn810Tyr,Asn,810,Tyr,Benign,Benign,reviewed by expert panel,28897682,54567,Benign
+BRCA1,17,43093009,C,T,p.Arg841Gln,Arg,841,Gln,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",80357337,54591,Likely_benign
+BRCA1,17,43092965,A,G,p.Tyr856His,Tyr,856,His,Benign,Benign,reviewed by expert panel,80356892,54604,Benign
+BRCA1,17,43092934,C,T,p.Arg866His,Arg,866,His,Benign,Benign,reviewed by expert panel,80356911,54613,Benign
+BRCA1,17,43104883,C,T,p.Asp96Asn,Asp,96,Asn,Pathogenic,Likely pathogenic,reviewed by expert panel,80357110,54704,Likely_pathogenic
+BRCA1,17,43092647,C,T,p.Glu962Lys,Glu,962,Lys,Benign,Benign,reviewed by expert panel,80356955,54709,Benign
+BRCA1,17,43092596,G,A,p.Arg979Cys,Arg,979,Cys,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",80356970,54727,Likely_benign
+BRCA1,17,43124095,A,G,p.Met1Thr,Met,1,Thr,Pathogenic,Pathogenic,"criteria provided, multiple submitters, no conflicts",80357111,54745,Pathogenic
+BRCA1,17,43124095,A,C,p.Met1Arg,Met,1,Arg,Pathogenic,Pathogenic,"criteria provided, multiple submitters, no conflicts",80357111,54746,Pathogenic
+BRCA1,17,43092509,T,C,p.Met1008Val,Met,1008,Val,Benign,Benign,reviewed by expert panel,56321129,54755,Benign
+BRCA1,17,43092388,C,A,p.Gly1048Val,Gly,1048,Val,Benign,Benign,reviewed by expert panel,80356899,54777,Benign
+BRCA1,17,43104249,T,C,p.Tyr105Cys,Tyr,105,Cys,Benign,Benign,reviewed by expert panel,28897673,54780,Benign
+BRCA1,17,43092229,C,T,p.Ser1101Asn,Ser,1101,Asn,Benign,Benign,reviewed by expert panel,41293447,54830,Benign
+BRCA1,17,43092115,C,A,p.Ser1139Ile,Ser,1139,Ile,Benign,Benign,reviewed by expert panel,80357228,54873,Benign
+BRCA1,17,43092083,G,A,p.Pro1150Ser,Pro,1150,Ser,Benign,Benign,reviewed by expert panel,80357272,54887,Benign
+BRCA1,17,43092068,C,G,p.Asp1155His,Asp,1155,His,Benign,Benign,reviewed by expert panel,80357484,54891,Benign
+BRCA1,17,43091990,C,T,p.Val1181Ile,Val,1181,Ile,Benign,Benign,reviewed by expert panel,56336919,54911,Benign
+BRCA1,17,43091931,C,G,p.Gln1200His,Gln,1200,His,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",56214134,54930,Likely_benign
+BRCA1,17,43091931,C,A,p.Gln1200His,Gln,1200,His,Benign,Benign,reviewed by expert panel,56214134,54931,Benign
+BRCA1,17,43091930,C,T,p.Gly1201Ser,Gly,1201,Ser,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",55725337,54932,Likely_benign
+BRCA1,17,43091923,C,T,p.Arg1203Gln,Arg,1203,Gln,Benign,Benign,reviewed by expert panel,55930959,54935,Benign
+BRCA1,17,43091891,C,T,p.Glu1214Lys,Glu,1214,Lys,Benign,Benign,reviewed by expert panel,80356923,54948,Benign
+BRCA1,17,43091823,A,C,p.Asn1236Lys,Asn,1236,Lys,Benign,Benign,reviewed by expert panel,28897687,54970,Benign
+BRCA1,17,43104193,T,C,p.Ile124Val,Ile,124,Val,Benign,Benign,reviewed by expert panel,80357448,54971,Benign
+BRCA1,17,43091807,T,C,p.Thr1242Ala,Thr,1242,Ala,Benign,Benign,reviewed by expert panel,80357037,54982,Benign
+BRCA1,17,43091792,C,T,p.Val1247Ile,Val,1247,Ile,Benign,Benign,reviewed by expert panel,80357191,54985,Benign
+BRCA1,17,43091783,C,T,p.Glu1250Lys,Glu,1250,Lys,Benign,Benign,reviewed by expert panel,28897686,54987,Benign
+BRCA1,17,43091734,C,G,p.Ser1266Thr,Ser,1266,Thr,Benign,Benign,reviewed by expert panel,80357160,55009,Benign
+BRCA1,17,43091683,T,C,p.His1283Arg,His,1283,Arg,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",80357047,55028,Likely_benign
+BRCA1,17,43104167,G,T,p.Asn132Lys,Asn,132,Lys,Benign,Benign,reviewed by expert panel,80357413,55064,Benign
+BRCA1,17,43104166,G,A,p.Arg133Cys,Arg,133,Cys,Benign,Benign,reviewed by expert panel,80357457,55067,Benign
+BRCA1,17,43124094,C,A,p.Met1Ile,Met,1,Ile,Pathogenic,Pathogenic,reviewed by expert panel,80357475,55072,Pathogenic
+BRCA1,17,43091485,G,A,p.Thr1349Met,Thr,1349,Met,Benign,Benign,reviewed by expert panel,80357345,55085,Benign
+BRCA1,17,43091450,T,G,p.Met1361Leu,Met,1361,Leu,Benign,Benign,reviewed by expert panel,80357218,55099,Benign
+BRCA1,17,43090997,C,T,p.Val1378Ile,Val,1378,Ile,Benign,Benign,reviewed by expert panel,28897690,55111,Benign
+BRCA1,17,43082557,G,A,p.His1402Tyr,His,1402,Tyr,Benign,Benign,reviewed by expert panel,80357365,55140,Benign
+BRCA1,17,43082529,A,G,p.Met1411Thr,Met,1411,Thr,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",273900729,55147,Likely_pathogenic
+BRCA1,17,43082506,C,G,p.Glu1419Gln,Glu,1419,Gln,Benign,Benign,reviewed by expert panel,80357309,55154,Benign
+BRCA1,17,43076570,T,G,p.Asn1468His,Asn,1468,His,Benign,Benign,reviewed by expert panel,80357022,55193,Benign
+BRCA1,17,43074406,C,T,p.Val1534Met,Val,1534,Met,Benign,Benign,reviewed by expert panel,55815649,55235,Benign
+BRCA1,17,43074370,C,T,p.Asp1546Asn,Asp,1546,Asn,Benign,Benign,reviewed by expert panel,28897691,55245,Benign
+BRCA1,17,43074370,C,A,p.Asp1546Tyr,Asp,1546,Tyr,Benign,Benign,reviewed by expert panel,28897691,55246,Benign
+BRCA1,17,43099859,G,C,p.Gln155Glu,Gln,155,Glu,Benign,Benign,reviewed by expert panel,80357180,55247,Benign
+BRCA1,17,43071232,G,A,p.Thr1561Ile,Thr,1561,Ile,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",56158747,55259,Likely_benign
+BRCA1,17,43071223,A,G,p.Leu1564Pro,Leu,1564,Pro,Benign,Benign,reviewed by expert panel,56119278,55262,Benign
+BRCA1,17,43071185,A,G,p.Ser1577Pro,Ser,1577,Pro,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",80356909,55272,Likely_benign
+BRCA1,17,43071164,C,A,p.Ala1584Ser,Ala,1584,Ser,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",80357070,55279,Likely_benign
+BRCA1,17,43071148,C,T,p.Arg1589His,Arg,1589,His,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",80357341,55284,Likely_benign
+BRCA1,17,43071074,G,A,p.Pro1614Ser,Pro,1614,Ser,Benign,Benign,reviewed by expert panel,70953660,55301,Benign
+BRCA1,17,43071004,G,A,p.Pro1637Leu,Pro,1637,Leu,Benign,Benign,reviewed by expert panel,80357048,55314,Benign
+BRCA1,17,43070950,G,A,p.Ser1655Phe,Ser,1655,Phe,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357390,55333,Likely_pathogenic
+BRCA1,17,43070929,A,G,p.Phe1662Ser,Phe,1662,Ser,Benign,Benign,reviewed by expert panel,28897695,55339,Benign
+BRCA1,17,43067638,C,T,p.Glu1682Lys,Glu,1682,Lys,Benign,Benign,reviewed by expert panel,80356958,55361,Benign
+BRCA1,17,43067629,T,C,p.Thr1685Ala,Thr,1685,Ala,Pathogenic,Pathogenic,reviewed by expert panel,80356890,55364,Pathogenic
+BRCA1,17,43067628,G,A,p.Thr1685Ile,Thr,1685,Ile,Pathogenic,Pathogenic,reviewed by expert panel,80357043,55365,Pathogenic
+BRCA1,17,43067624,A,T,p.His1686Gln,His,1686,Gln,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",397509218,55366,Likely_pathogenic
+BRCA1,17,43067610,G,C,p.Thr1691Arg,Thr,1691,Arg,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357034,55373,Likely_pathogenic
+BRCA1,17,43063951,T,A,p.Asp1692Val,Asp,1692,Val,Pathogenic,Likely pathogenic,reviewed by expert panel,397509222,55383,Likely_pathogenic
+BRCA1,17,43063937,A,G,p.Cys1697Arg,Cys,1697,Arg,Pathogenic,Pathogenic,reviewed by expert panel,80356993,55392,Pathogenic
+BRCA1,17,43099814,G,A,p.Arg170Trp,Arg,170,Trp,Benign,Benign,reviewed by expert panel,80357325,55393,Benign
+BRCA1,17,43063931,G,A,p.Arg1699Trp,Arg,1699,Trp,Pathogenic,Pathogenic,reviewed by expert panel,55770810,55396,Pathogenic
+BRCA1,17,43063930,C,A,p.Arg1699Leu,Arg,1699,Leu,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",41293459,55398,Likely_pathogenic
+BRCA1,17,43063928,T,C,p.Thr1700Ala,Thr,1700,Ala,Pathogenic,Likely pathogenic,reviewed by expert panel,397509227,55399,Likely_pathogenic
+BRCA1,17,43063909,C,G,p.Gly1706Ala,Gly,1706,Ala,Benign,Benign,reviewed by expert panel,80356860,55406,Benign
+BRCA1,17,43063903,G,T,p.Ala1708Glu,Ala,1708,Glu,Pathogenic,Pathogenic,reviewed by expert panel,28897696,55407,Pathogenic
+BRCA1,17,43063888,A,G,p.Val1713Ala,Val,1713,Ala,Pathogenic,Likely pathogenic,reviewed by expert panel,80357132,55412,Likely_pathogenic
+BRCA1,17,43063885,A,C,p.Val1714Gly,Val,1714,Gly,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357243,55413,Likely_pathogenic
+BRCA1,17,43063883,T,G,p.Ser1715Arg,Ser,1715,Arg,Pathogenic,Pathogenic,reviewed by expert panel,80357222,55414,Pathogenic
+BRCA1,17,43063883,T,A,p.Ser1715Cys,Ser,1715,Cys,Pathogenic,Likely pathogenic,reviewed by expert panel,80357222,55415,Likely_pathogenic
+BRCA1,17,43063882,C,T,p.Ser1715Asn,Ser,1715,Asn,Pathogenic,Pathogenic,reviewed by expert panel,45444999,55416,Pathogenic
+BRCA1,17,43063881,G,C,p.Ser1715Arg,Ser,1715,Arg,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357094,55418,Likely_pathogenic
+BRCA1,17,43063372,C,A,p.Trp1718Cys,Trp,1718,Cys,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357239,55435,Likely_pathogenic
+BRCA1,17,43063368,T,C,p.Thr1720Ala,Thr,1720,Ala,Benign,Benign,reviewed by expert panel,56195342,55438,Benign
+BRCA1,17,43057131,T,C,p.Asp1733Gly,Asp,1733,Gly,Benign,Benign,reviewed by expert panel,80357270,55453,Benign
+BRCA1,17,43057122,A,C,p.Val1736Gly,Val,1736,Gly,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",45553935,55456,Likely_pathogenic
+BRCA1,17,43057117,C,T,p.Gly1738Arg,Gly,1738,Arg,Pathogenic,Pathogenic,reviewed by expert panel,80356937,55461,Pathogenic
+BRCA1,17,43057116,C,T,p.Gly1738Glu,Gly,1738,Glu,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357450,55462,Likely_pathogenic
+BRCA1,17,43057114,C,A,p.Asp1739Tyr,Asp,1739,Tyr,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357283,55464,Likely_pathogenic
+BRCA1,17,43057113,T,C,p.Asp1739Gly,Asp,1739,Gly,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357227,55465,Likely_pathogenic
+BRCA1,17,43057113,T,A,p.Asp1739Val,Asp,1739,Val,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357227,55466,Likely_pathogenic
+BRCA1,17,43057086,C,T,p.Gly1748Asp,Gly,1748,Asp,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",397509243,55476,Likely_pathogenic
+BRCA1,17,43057077,C,T,p.Arg1751Gln,Arg,1751,Gln,Benign,Benign,reviewed by expert panel,80357442,55481,Benign
+BRCA1,17,43057077,C,G,p.Arg1751Pro,Arg,1751,Pro,Pathogenic,Likely pathogenic,reviewed by expert panel,80357442,55482,Likely_pathogenic
+BRCA1,17,43057075,C,G,p.Ala1752Pro,Ala,1752,Pro,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357074,55483,Likely_pathogenic
+BRCA1,17,43051113,A,G,p.Phe1761Ser,Phe,1761,Ser,Pathogenic,Pathogenic,reviewed by expert panel,80356905,55505,Pathogenic
+BRCA1,17,43051104,A,G,p.Leu1764Pro,Leu,1764,Pro,Pathogenic,Pathogenic,reviewed by expert panel,80357281,55510,Pathogenic
+BRCA1,17,43051063,C,T,p.Asp1778Asn,Asp,1778,Asn,Pathogenic,Pathogenic,reviewed by expert panel,80357112,55530,Pathogenic
+BRCA1,17,43049188,A,G,p.Leu1780Pro,Leu,1780,Pro,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357474,55541,Likely_pathogenic
+BRCA1,17,43049165,C,A,p.Gly1788Cys,Gly,1788,Cys,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",397509271,55550,Likely_pathogenic
+BRCA1,17,43049162,C,T,p.Ala1789Thr,Ala,1789,Thr,Pathogenic,Likely pathogenic,reviewed by expert panel,80357078,55552,Likely_pathogenic
+BRCA1,17,43124044,A,T,p.Met18Lys,Met,18,Lys,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80356929,55559,Likely_pathogenic
+BRCA1,17,43047699,A,T,p.Val1804Asp,Val,1804,Asp,Benign,Benign,reviewed by expert panel,80356920,55568,Benign
+BRCA1,17,43047685,C,A,p.Val1809Phe,Val,1809,Phe,Pathogenic,Likely pathogenic,reviewed by expert panel,28897698,55573,Likely_pathogenic
+BRCA1,17,43047678,T,C,p.Gln1811Arg,Gln,1811,Arg,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357040,55578,Likely_pathogenic
+BRCA1,17,43047654,T,C,p.Asn1819Ser,Asn,1819,Ser,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",80357286,55585,Likely_benign
+BRCA1,17,43047643,C,T,p.Ala1823Thr,Ala,1823,Thr,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357212,55588,Likely_pathogenic
+BRCA1,17,43045773,C,T,p.Val1833Met,Val,1833,Met,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357268,55598,Likely_pathogenic
+BRCA1,17,43045761,A,C,p.Trp1837Gly,Trp,1837,Gly,Pathogenic,Pathogenic,reviewed by expert panel,80356959,55607,Pathogenic
+BRCA1,17,43045757,A,T,p.Val1838Glu,Val,1838,Glu,Pathogenic,Pathogenic,reviewed by expert panel,80357107,55611,Pathogenic
+BRCA1,17,43045743,C,G,p.Ala1843Pro,Ala,1843,Pro,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357019,55614,Likely_pathogenic
+BRCA1,17,43045739,A,C,p.Leu1844Arg,Leu,1844,Arg,Benign,Benign,reviewed by expert panel,80357323,55615,Benign
+BRCA1,17,43045712,T,C,p.Tyr1853Cys,Tyr,1853,Cys,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357258,55627,Likely_pathogenic
+BRCA1,17,43045709,A,G,p.Leu1854Pro,Leu,1854,Pro,Pathogenic,Likely pathogenic,reviewed by expert panel,80356996,55631,Likely_pathogenic
+BRCA1,17,43045704,G,A,p.Pro1856Ser,Pro,1856,Ser,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",80357274,55632,Likely_benign
+BRCA1,17,43045694,G,C,p.Pro1859Arg,Pro,1859,Arg,Benign,Benign,reviewed by expert panel,80357322,55634,Benign
+BRCA1,17,43097280,G,T,p.Ser186Tyr,Ser,186,Tyr,Benign,Benign,reviewed by expert panel,55688530,55635,Benign
+BRCA1,17,43045685,T,A,p.His1862Leu,His,1862,Leu,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",80357183,55637,Likely_benign
+BRCA1,17,43124032,A,G,p.Leu22Ser,Leu,22,Ser,Pathogenic,Pathogenic,reviewed by expert panel,80357438,55656,Pathogenic
+BRCA1,17,43124027,A,G,p.Cys24Arg,Cys,24,Arg,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357410,55674,Likely_pathogenic
+BRCA1,17,43094815,T,C,p.His239Arg,His,239,Arg,Benign,Benign,reviewed by expert panel,80357396,55677,Benign
+BRCA1,17,43124026,C,T,p.Cys24Tyr,Cys,24,Tyr,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357198,55678,Likely_pathogenic
+BRCA1,17,43094720,C,T,p.Val271Met,Val,271,Met,Benign,Benign,reviewed by expert panel,80357244,55720,Benign
+BRCA1,17,43094708,C,T,p.Gly275Ser,Gly,275,Ser,Benign,Benign,reviewed by expert panel,8176153,55725,Benign
+BRCA1,17,43094707,C,T,p.Gly275Asp,Gly,275,Asp,Benign,Benign,reviewed by expert panel,397509327,55726,Benign
+BRCA1,17,43094692,G,C,p.Ala280Gly,Ala,280,Gly,Benign,Benign,reviewed by expert panel,80357199,55731,Benign
+BRCA1,17,43094640,C,T,p.Met297Ile,Met,297,Ile,Benign,Benign,reviewed by expert panel,80357103,55743,Benign
+BRCA1,17,43093006,T,C,p.Glu842Gly,Glu,842,Gly,Benign,Benign,reviewed by expert panel,28897684,91592,Benign
+BRCA1,17,43074462,C,T,p.Gly1515Glu,Gly,1515,Glu,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",398122688,91632,Likely_benign
+BRCA1,17,43049170,A,G,p.Leu1786Pro,Leu,1786,Pro,Pathogenic,Pathogenic,reviewed by expert panel,398122697,91649,Pathogenic
+BRCA1,17,43045754,A,G,p.Leu1839Ser,Leu,1839,Ser,Pathogenic,Pathogenic,reviewed by expert panel,398122702,91656,Pathogenic
+BRCA2,13,32371100,G,A,p.Glu2878Lys,Glu,2878,Lys,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",398122710,91730,Likely_pathogenic
+BRCA2,13,32376699,C,T,p.Arg2888Cys,Arg,2888,Cys,Benign,Benign,reviewed by expert panel,80359123,91732,Benign
+BRCA2,13,32332619,G,A,p.Asp381Asn,Asp,381,Asn,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",398122723,91747,Likely_benign
+BRCA2,13,32337756,G,C,p.Ser1134Thr,Ser,1134,Thr,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",398122764,91799,Likely_benign
+BRCA2,13,32398679,C,T,p.Ser3389Phe,Ser,3389,Phe,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",431825279,96760,Likely_benign
+BRCA2,13,32332644,C,A,p.Pro389Gln,Pro,389,Gln,Benign,Benign,reviewed by expert panel,397507263,96762,Benign
+BRCA2,13,32337110,G,A,p.Glu919Lys,Glu,919,Lys,Benign,Benign,reviewed by expert panel,431825298,96782,Benign
+BRCA2,13,32339525,A,G,p.Ile1724Val,Ile,1724,Val,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",35335654,96817,Likely_benign
+BRCA2,13,32356461,T,C,p.Ile2490Thr,Ile,2490,Thr,Benign,Benign,reviewed by expert panel,11571707,96852,Benign
+BRCA2,13,32356551,G,A,p.Arg2520Gln,Arg,2520,Gln,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",80358982,96853,Likely_benign
+BRCA2,13,32362528,T,C,p.Leu2604Pro,Leu,2604,Pro,Pathogenic,Likely pathogenic,reviewed by expert panel,431825357,96859,Likely_pathogenic
+BRCA1,17,43094530,G,T,p.Pro334His,Pro,334,His,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",41286290,96893,Likely_benign
+BRCA1,17,43091713,T,C,p.Gln1273Arg,Gln,1273,Arg,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",431825400,96917,Likely_benign
+BRCA1,17,43049188,A,C,p.Leu1780Arg,Leu,1780,Arg,Pathogenic,Likely pathogenic,reviewed by expert panel,80357474,96949,Likely_pathogenic
+BRCA1,17,43063362,A,G,p.Ser1722Pro,Ser,1722,Pro,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",483353100,125791,Likely_pathogenic
+BRCA2,13,32333016,A,G,p.Lys513Arg,Lys,513,Arg,Benign,Benign,reviewed by expert panel,28897709,125947,Benign
+BRCA2,13,32363390,G,C,p.Ala2730Pro,Ala,2730,Pro,Pathogenic,Likely pathogenic,reviewed by expert panel,80359066,126168,Likely_pathogenic
+BRCA2,13,32379878,G,C,p.Ala3028Pro,Ala,3028,Pro,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359161,126199,Likely_pathogenic
+BRCA2,13,32380116,G,T,p.Gly3076Val,Gly,3076,Val,Pathogenic,Pathogenic,reviewed by expert panel,80359187,126203,Pathogenic
+BRCA2,13,32336826,T,C,p.Leu824Ser,Leu,824,Ser,Benign,Likely benign,reviewed by expert panel,397507631,133734,Likely_benign
+BRCA2,13,32355250,T,C,p.Val2466Ala,Val,2466,Ala,Benign,Benign,"criteria provided, multiple submitters, no conflicts",169547,133738,Benign
+BRCA2,13,32363370,A,T,p.Asp2723Val,Asp,2723,Val,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",41293513,140975,Likely_pathogenic
+BRCA2,13,32379839,A,G,p.Lys3015Glu,Lys,3015,Glu,Benign,Benign,reviewed by expert panel,587781497,141104,Benign
+BRCA2,13,32357883,C,T,p.Leu2587Phe,Leu,2587,Phe,Benign,Benign,reviewed by expert panel,56335340,141335,Benign
+BRCA2,13,32355041,G,T,p.Leu2396Phe,Leu,2396,Phe,Benign,Benign,reviewed by expert panel,587780871,141729,Benign
+BRCA2,13,32332274,T,C,p.Phe266Leu,Phe,266,Leu,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",587782433,142396,Likely_benign
+BRCA2,13,32340087,A,G,p.Asp1911Gly,Asp,1911,Gly,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",200943373,142690,Likely_benign
+BRCA2,13,32357809,T,G,p.Phe2562Cys,Phe,2562,Cys,Pathogenic,Likely pathogenic,reviewed by expert panel,587782715,142784,Likely_pathogenic
+BRCA2,13,32326499,G,C,p.Gly173Arg,Gly,173,Arg,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",397507768,182177,Likely_pathogenic
+BRCA1,17,43067625,T,C,p.His1686Arg,His,1686,Arg,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",730882166,183179,Likely_pathogenic
+BRCA2,13,32357926,A,G,p.Tyr2601Cys,Tyr,2601,Cys,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",786202344,185651,Likely_pathogenic
+BRCA2,13,32370424,C,T,p.Pro2785Leu,Pro,2785,Leu,Benign,Likely benign,reviewed by expert panel,786202034,185253,Likely_benign
+BRCA1,17,43045698,T,G,p.Ile1858Leu,Ile,1858,Leu,Benign,Benign,reviewed by expert panel,765656957,183951,Benign
+BRCA1,17,43093301,C,T,p.Ala744Thr,Ala,744,Thr,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",786203435,187051,Likely_benign
+BRCA1,17,43094534,T,C,p.Thr333Ala,Thr,333,Ala,Benign,Benign,reviewed by expert panel,786201634,184709,Benign
+BRCA1,17,43106456,C,A,p.Arg71Met,Arg,71,Met,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80356913,185705,Likely_pathogenic
+BRCA1,17,43115727,T,G,p.Lys45Gln,Lys,45,Gln,Benign,Benign,reviewed by expert panel,769650474,183950,Benign
+BRCA1,17,43115759,G,A,p.Pro34Leu,Pro,34,Leu,Pathogenic,Likely pathogenic,reviewed by expert panel,786203319,186913,Likely_pathogenic
+BRCA2,13,32338148,T,A,p.Cys1265Ser,Cys,1265,Ser,Benign,Benign,reviewed by expert panel,797044976,209217,Benign
+BRCA2,13,32338964,G,A,p.Glu1537Lys,Glu,1537,Lys,Benign,Benign,reviewed by expert panel,753244927,209218,Benign
+BRCA2,13,32394734,T,C,p.Leu3101Pro,Leu,3101,Pro,Pathogenic,Likely pathogenic,reviewed by expert panel,28897758,216263,Likely_pathogenic
+BRCA1,17,43104882,T,C,p.Asp96Gly,Asp,96,Gly,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",864622444,220258,Likely_pathogenic
+BRCA1,17,43090970,A,G,p.Ser1387Pro,Ser,1387,Pro,Benign,Likely benign,reviewed by expert panel,876658221,224433,Likely_benign
+BRCA1,17,43106476,A,C,p.Cys64Trp,Cys,64,Trp,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",587781632,224427,Likely_pathogenic
+BRCA1,17,43057127,A,C,p.Phe1734Leu,Phe,1734,Leu,Pathogenic,Likely pathogenic,reviewed by expert panel,869320780,225711,Likely_pathogenic
+BRCA2,13,32362543,G,T,p.Gly2609Val,Gly,2609,Val,Pathogenic,Likely pathogenic,reviewed by expert panel,80359009,232537,Likely_pathogenic
+BRCA2,13,32362597,T,A,p.Ile2627Asn,Ile,2627,Asn,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",876658736,230735,Likely_pathogenic
+BRCA2,13,32363367,C,A,p.Thr2722Lys,Thr,2722,Lys,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359062,230821,Likely_pathogenic
+BRCA1,17,43057129,A,T,p.Phe1734Ile,Phe,1734,Ile,Pathogenic,Likely pathogenic,reviewed by expert panel,80356957,232047,Likely_pathogenic
+BRCA1,17,43063918,T,C,p.Tyr1703Cys,Tyr,1703,Cys,Pathogenic,Likely pathogenic,reviewed by expert panel,876660071,232915,Likely_pathogenic
+BRCA1,17,43090944,C,G,p.Gln1395His,Gln,1395,His,Pathogenic,Likely pathogenic,reviewed by expert panel,80356857,232793,Likely_pathogenic
+BRCA1,17,43092733,C,G,p.Gly933Ala,Gly,933,Ala,Benign,Benign,reviewed by expert panel,80356941,233288,Benign
+BRCA1,17,43094372,A,T,p.Ser387Thr,Ser,387,Thr,Benign,Benign,reviewed by expert panel,876659403,231852,Benign
+BRCA1,17,43094792,T,C,p.Asn247Asp,Asn,247,Asp,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",767720128,232600,Likely_benign
+BRCA1,17,43115738,T,A,p.His41Leu,His,41,Leu,Pathogenic,Likely pathogenic,reviewed by expert panel,80357276,230862,Likely_pathogenic
+BRCA1,17,43124023,G,A,p.Pro25Leu,Pro,25,Leu,Pathogenic,Likely pathogenic,reviewed by expert panel,876660096,232955,Likely_pathogenic
+BRCA1,17,43057087,C,G,p.Gly1748Arg,Gly,1748,Arg,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",397507245,240819,Likely_pathogenic
+BRCA1,17,43067658,G,A,p.Thr1675Ile,Thr,1675,Ile,Benign,Benign,reviewed by expert panel,150729791,240811,Benign
+BRCA1,17,43076488,C,G,p.Arg1495Thr,Arg,1495,Thr,Pathogenic,Pathogenic,reviewed by expert panel,80357389,245697,Pathogenic
+BRCA1,17,43124065,A,C,p.Val11Gly,Val,11,Gly,Pathogenic,Likely pathogenic,reviewed by expert panel,80357017,245973,Likely_pathogenic
+BRCA2,13,32338581,T,TA,p.Thr1410Asn,Thr,1410,Asn,Pathogenic,Pathogenic,reviewed by expert panel,879255450,252830,Pathogenic
+BRCA2,13,32394717,C,A,p.Asp3095Glu,Asp,3095,Glu,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359198,252859,Likely_pathogenic
+BRCA1,17,43063919,A,C,p.Tyr1703Asp,Tyr,1703,Asp,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",863224763,252884,Likely_pathogenic
+BRCA1,17,43067608,CCTGTTTTCATAACAACATGAGTAGTCTCTTCAGTAATTAGATTAGTTAAAGTGATGTGGTGTTTTCTGGCAAACTTGTACACGAGCAT,C,p.Val1665Ser,Val,1665,Ser,Pathogenic,Pathogenic,reviewed by expert panel,-1,266506,Pathogenic
+BRCA1,17,43063910,C,G,p.Gly1706Arg,Gly,1706,Arg,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",886040864,267219,Likely_pathogenic
+BRCA1,17,43063910,C,T,p.Gly1706Arg,Gly,1706,Arg,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",886040864,267221,Likely_pathogenic
+BRCA1,17,43051098,A,T,p.Ile1766Asn,Ile,1766,Asn,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357463,267594,Likely_pathogenic
+BRCA1,17,43106456,C,G,p.Arg71Thr,Arg,71,Thr,Pathogenic,Pathogenic,"criteria provided, multiple submitters, no conflicts",80356913,267512,Pathogenic
+BRCA1,17,43115743,A,C,p.Cys39Trp,Cys,39,Trp,Pathogenic,Pathogenic,"criteria provided, multiple submitters, no conflicts",886040898,267497,Pathogenic
+BRCA1,17,43070951,A,G,p.Ser1655Pro,Ser,1655,Pro,Pathogenic,Likely pathogenic,reviewed by expert panel,1057518639,373826,Likely_pathogenic
+BRCA2,13,32340896,G,A,p.Gly2181Arg,Gly,2181,Arg,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",371067421,387276,Likely_benign
+BRCA2,13,32341053,C,T,p.Ala2233Val,Ala,2233,Val,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",41293501,409574,Likely_benign
+BRCA2,13,32362684,T,A,p.Leu2656Gln,Leu,2656,Gln,Pathogenic,Likely pathogenic,reviewed by expert panel,886037817,409564,Likely_pathogenic
+BRCA2,13,32336837,T,C,p.Tyr828His,Tyr,828,His,Benign,Likely benign,reviewed by expert panel,1060502466,409559,Likely_benign
+BRCA2,13,32362593,T,A,p.Trp2626Arg,Trp,2626,Arg,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",1060502459,409541,Likely_pathogenic
+BRCA1,17,43115739,G,T,p.His41Asn,His,41,Asn,Pathogenic,Likely pathogenic,reviewed by expert panel,1060502353,409353,Likely_pathogenic
+BRCA1,17,43051086,C,A,p.Gly1770Val,Gly,1770,Val,Pathogenic,Pathogenic,reviewed by expert panel,863224765,417832,Pathogenic
+BRCA2,13,32357911,G,A,p.Gly2596Glu,Gly,2596,Glu,Pathogenic,Likely pathogenic,reviewed by expert panel,1064795140,421439,Likely_pathogenic
+BRCA2,13,32362591,G,T,p.Arg2625Ile,Arg,2625,Ile,Pathogenic,Likely pathogenic,reviewed by expert panel,864622552,419217,Likely_pathogenic
+BRCA1,17,43045759,C,G,p.Trp1837Cys,Trp,1837,Cys,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80356914,421244,Likely_pathogenic
+BRCA1,17,43115760,G,A,p.Pro34Ser,Pro,34,Ser,Pathogenic,Likely pathogenic,reviewed by expert panel,1064793357,418671,Likely_pathogenic
+BRCA2,13,32362593,T,C,p.Trp2626Arg,Trp,2626,Arg,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",1060502459,429208,Likely_pathogenic
+BRCA2,13,32316462,T,A,p.Met1Lys,Met,1,Lys,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80358547,431282,Likely_pathogenic
+BRCA1,17,43124094,C,T,p.Met1Ile,Met,1,Ile,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357475,431194,Likely_pathogenic
+BRCA2,13,32394805,C,T,p.Leu3125Phe,Leu,3125,Phe,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",1555289566,433840,Likely_pathogenic
+BRCA1,17,43045713,A,T,p.Tyr1853Asn,Tyr,1853,Asn,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",2050860958,433738,Likely_pathogenic
+BRCA1,17,43067622,A,C,p.Val1687Gly,Val,1687,Gly,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",1555579627,433721,Likely_pathogenic
+BRCA2,13,32337281,T,A,p.Ser976Thr,Ser,976,Thr,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",144862123,434527,Likely_benign
+BRCA2,13,32337282,C,T,p.Ser976Phe,Ser,976,Phe,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",11571656,434528,Likely_benign
+BRCA2,13,32362574,G,C,p.Trp2619Cys,Trp,2619,Cys,Pathogenic,Likely pathogenic,reviewed by expert panel,80359011,438744,Likely_pathogenic
+BRCA2,13,32394796,G,C,p.Ala3122Pro,Ala,3122,Pro,Pathogenic,Likely pathogenic,reviewed by expert panel,587782313,439019,Likely_pathogenic
+BRCA1,17,43051113,A,C,p.Phe1761Cys,Phe,1761,Cys,Pathogenic,Likely pathogenic,reviewed by expert panel,80356905,440481,Likely_pathogenic
+BRCA2,13,32332759,C,G,p.Asp427Glu,Asp,427,Glu,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",772430226,441324,Likely_benign
+BRCA2,13,32380044,G,T,p.Arg3052Leu,Arg,3052,Leu,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359171,462517,Likely_pathogenic
+BRCA2,13,32337239,C,T,p.His962Tyr,His,962,Tyr,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",755777807,462280,Likely_benign
+BRCA1,17,43091864,G,A,p.Leu1223Phe,Leu,1223,Phe,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",1555587309,462619,Likely_benign
+BRCA1,17,43106477,C,G,p.Cys64Ser,Cys,64,Ser,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",55851803,462571,Likely_pathogenic
+BRCA2,13,32333274,C,T,p.Ser599Phe,Ser,599,Phe,Benign,Benign,reviewed by expert panel,1046984,481597,Benign
+BRCA2,13,32336758,C,A,p.Asn801Lys,Asn,801,Lys,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",1379713510,485423,Likely_benign
+BRCA2,13,32339607,A,C,p.Tyr1751Ser,Tyr,1751,Ser,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",1341974678,479319,Likely_benign
+BRCA2,13,32357920,A,G,p.Glu2599Gly,Glu,2599,Gly,Pathogenic,Likely pathogenic,reviewed by expert panel,780715340,483130,Likely_pathogenic
+BRCA2,13,32338505,T,G,p.Leu1384Val,Leu,1384,Val,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",779408742,481593,Likely_benign
+BRCA2,13,32332550,G,A,p.Val358Met,Val,358,Met,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",1555281727,480892,Likely_benign
+BRCA2,13,32370445,T,G,p.Leu2792Arg,Leu,2792,Arg,Pathogenic,Likely pathogenic,reviewed by expert panel,28897751,481525,Likely_pathogenic
+BRCA2,13,32338793,T,C,p.Tyr1480His,Tyr,1480,His,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",1555283783,479343,Likely_benign
+BRCA2,13,32363366,A,G,p.Thr2722Ala,Thr,2722,Ala,Pathogenic,Likely pathogenic,reviewed by expert panel,1555287019,479367,Likely_pathogenic
+BRCA1,17,43091596,G,C,p.Thr1312Ser,Thr,1312,Ser,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",1555586769,479229,Likely_benign
+BRCA1,17,43094294,A,C,p.Leu413Val,Leu,413,Val,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",574008372,479198,Likely_benign
+BRCA1,17,43093324,T,C,p.Glu736Gly,Glu,736,Gly,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",397507196,481433,Likely_benign
+BRCA1,17,43124017,C,A,p.Cys27Phe,Cys,27,Phe,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",1064793052,481469,Likely_pathogenic
+BRCA2,13,32363211,C,G,p.Ser2670Trp,Ser,2670,Trp,Pathogenic,Pathogenic,reviewed by expert panel,80359035,489785,Pathogenic
+BRCA2,13,32362672,T,G,p.Val2652Gly,Val,2652,Gly,Pathogenic,Likely pathogenic,reviewed by expert panel,1555286868,489784,Likely_pathogenic
+BRCA2,13,32376688,A,T,p.Tyr2884Phe,Tyr,2884,Phe,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",587781494,491359,Likely_benign
+BRCA1,17,43091705,A,C,p.Leu1276Val,Leu,1276,Val,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",876659178,506525,Likely_benign
+BRCA2,13,32333153,G,A,p.Asp559Asn,Asp,559,Asn,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",1555282012,518255,Likely_benign
+BRCA2,13,32340185,A,G,p.Lys1944Glu,Lys,1944,Glu,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",1555284415,531537,Likely_benign
+BRCA2,13,32338128,T,G,p.Ile1258Arg,Ile,1258,Arg,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",776157715,531276,Likely_benign
+BRCA1,17,43067626,G,A,p.His1686Tyr,His,1686,Tyr,Pathogenic,Likely pathogenic,reviewed by expert panel,1555579648,531444,Likely_pathogenic
+BRCA1,17,43124044,A,C,p.Met18Arg,Met,18,Arg,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80356929,531241,Likely_pathogenic
+BRCA1,17,43057093,G,C,p.His1746Asp,His,1746,Asp,Pathogenic,Likely pathogenic,reviewed by expert panel,80357146,531399,Likely_pathogenic
+BRCA1,17,43063358,A,G,p.Ile1723Thr,Ile,1723,Thr,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",1064793533,531248,Likely_benign
+BRCA2,13,32363367,C,T,p.Thr2722Ile,Thr,2722,Ile,Pathogenic,Likely pathogenic,reviewed by expert panel,80359062,545487,Likely_pathogenic
+BRCA2,13,32362584,C,T,p.His2623Tyr,His,2623,Tyr,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",1566244783,573433,Likely_pathogenic
+BRCA1,17,43115739,G,A,p.His41Tyr,His,41,Tyr,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",1060502353,580736,Likely_pathogenic
+BRCA2,13,32398751,C,T,p.Thr3413Ile,Thr,3413,Ile,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",730881584,631384,Likely_benign
+BRCA1,17,43063874,A,C,p.Trp1718Gly,Trp,1718,Gly,Pathogenic,Likely pathogenic,reviewed by expert panel,1567769155,627968,Likely_pathogenic
+BRCA1,17,43063886,C,A,p.Val1714Phe,Val,1714,Phe,Pathogenic,Likely pathogenic,reviewed by expert panel,1567769244,631061,Likely_pathogenic
+BRCA1,17,43092619,T,C,p.His971Arg,His,971,Arg,Benign,Benign,reviewed by expert panel,1567793641,628452,Benign
+BRCA1,17,43049167,C,T,p.Cys1787Tyr,Cys,1787,Tyr,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",1597801649,662455,Likely_pathogenic
+BRCA1,17,43094057,T,C,p.Ile492Val,Ile,492,Val,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",1597875858,660456,Likely_benign
+BRCA1,17,43106529,A,G,p.Cys47Arg,Cys,47,Arg,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357370,651975,Likely_pathogenic
+BRCA1,17,43124027,A,C,p.Cys24Gly,Cys,24,Gly,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357410,649351,Likely_pathogenic
+BRCA1,17,43124027,A,T,p.Cys24Ser,Cys,24,Ser,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357410,638952,Likely_pathogenic
+BRCA2,13,32379348,T,G,p.Leu2929Trp,Leu,2929,Trp,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",1593936564,669147,Likely_benign
+BRCA1,17,43057072,T,C,p.Arg1753Gly,Arg,1753,Gly,Pathogenic,Likely pathogenic,reviewed by expert panel,1597810544,801086,Likely_pathogenic
+BRCA2,13,32336923,T,A,p.Asn856Lys,Asn,856,Lys,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",1166285186,802928,Likely_benign
+BRCA2,13,32340938,G,A,p.Gly2195Ser,Gly,2195,Ser,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",1593909184,802940,Likely_benign
+BRCA2,13,32376771,G,A,p.Ala2912Thr,Ala,2912,Thr,Benign,Benign,reviewed by expert panel,1593934989,812552,Benign
+BRCA1,17,43091450,T,A,p.Met1361Leu,Met,1361,Leu,Benign,Benign,reviewed by expert panel,80357218,812551,Benign
+BRCA1,17,43094640,C,A,p.Met297Ile,Met,297,Ile,Benign,Benign,reviewed by expert panel,80357103,812549,Benign
+BRCA2,13,32337932,G,T,p.Ala1193Ser,Ala,1193,Ser,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",1555283297,823949,Likely_benign
+BRCA2,13,32339502,A,G,p.Tyr1716Cys,Tyr,1716,Cys,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",1593904537,825477,Likely_benign
+BRCA1,17,43091536,C,T,p.Gly1332Glu,Gly,1332,Glu,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",730881490,824466,Likely_benign
+BRCA1,17,43104887,C,A,p.Gln94His,Gln,94,His,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",1597898117,821868,Likely_benign
+BRCA1,17,43124017,C,T,p.Cys27Tyr,Cys,27,Tyr,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",1064793052,827453,Likely_pathogenic
+BRCA2,13,32355189,A,G,p.Lys2446Glu,Lys,2446,Glu,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",2072682776,848086,Likely_benign
+BRCA1,17,43045761,A,T,p.Trp1837Arg,Trp,1837,Arg,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80356959,853483,Likely_pathogenic
+BRCA1,17,43045748,C,A,p.Ser1841Ile,Ser,1841,Ile,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80357368,869004,Likely_pathogenic
+BRCA1,17,43047643,C,A,p.Ala1823Ser,Ala,1823,Ser,Pathogenic,Pathogenic,"criteria provided, multiple submitters, no conflicts",80357212,868922,Pathogenic
+BRCA1,17,43057101,C,T,p.Gly1743Glu,Gly,1743,Glu,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",1346819781,867253,Likely_pathogenic
+BRCA1,17,43057117,C,G,p.Gly1738Arg,Gly,1738,Arg,Pathogenic,Pathogenic,"criteria provided, multiple submitters, no conflicts",80356937,865165,Pathogenic
+BRCA1,17,43057123,C,A,p.Val1736Phe,Val,1736,Phe,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",377595653,867843,Likely_pathogenic
+BRCA1,17,43067626,G,C,p.His1686Asp,His,1686,Asp,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",1555579648,867583,Likely_pathogenic
+BRCA1,17,43071017,T,C,p.Ser1633Gly,Ser,1633,Gly,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",1555580711,865661,Likely_benign
+BRCA1,17,43104882,T,A,p.Asp96Val,Asp,96,Val,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",864622444,868827,Likely_pathogenic
+BRCA1,17,43115779,A,C,p.Cys27Trp,Cys,27,Trp,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",587780805,867463,Likely_pathogenic
+BRCA2,13,32362605,A,C,p.Lys2630Gln,Lys,2630,Gln,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",1380792392,995948,Likely_pathogenic
+BRCA2,13,32338154,G,A,p.Asp1267Asn,Asp,1267,Asn,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",1191600785,1050590,Likely_benign
+BRCA1,17,43045759,CC,AG,p.Trp1837Ser,Trp,1837,Ser,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",2152547868,1065962,Likely_pathogenic
+BRCA2,13,32355250,TA,CT,p.Val2466Ala,Val,2466,Ala,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",2137558752,2849377,Likely_benign
+BRCA2,13,32379412,G,C,p.Lys2950Asn,Lys,2950,Asn,Benign,Benign/Likely benign,"criteria provided, multiple submitters, no conflicts",28897754,1169136,Likely_benign
+BRCA2,13,32339568,C,T,p.Thr1738Ile,Thr,1738,Ile,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",1593904785,1175141,Likely_benign
+BRCA2,13,32380088,C,T,p.Pro3067Ser,Pro,3067,Ser,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",769635024,1582641,Likely_benign
+BRCA2,13,32370556,A,C,p.Gln2829Pro,Gln,2829,Pro,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",80359100,1484629,Likely_pathogenic
+BRCA2,13,32338876,G,C,p.Gln1507His,Gln,1507,His,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",2137507194,1671339,Likely_benign
+BRCA2,13,32379401,G,A,p.Glu2947Lys,Glu,2947,Lys,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",398122715,1651000,Likely_benign
+BRCA1,17,43091803,C,G,p.Arg1243Thr,Arg,1243,Thr,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",1597861763,1708959,Likely_benign
+BRCA1,17,43092473,G,A,p.Pro1020Ser,Pro,1020,Ser,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",2154344816,1709805,Likely_benign
+BRCA2,13,32338414,A,C,p.Glu1353Asp,Glu,1353,Asp,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",2137502539,1710049,Likely_benign
+BRCA1,17,43091981,C,T,p.Gly1184Arg,Gly,1184,Arg,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",1472194405,1732593,Likely_benign
+BRCA2,13,32338442,A,C,p.Asn1363His,Asn,1363,His,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",2072495655,1737670,Likely_benign
+BRCA1,17,43091927,A,G,p.Tyr1202His,Tyr,1202,His,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",2154299794,1733143,Likely_benign
+BRCA1,17,43104150,A,C,p.Leu138Arg,Leu,138,Arg,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",200449040,1738154,Likely_benign
+BRCA2,13,32339837,A,G,p.Lys1828Glu,Lys,1828,Glu,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",2137517940,1747811,Likely_benign
+BRCA2,13,32340561,T,C,p.Leu2069Ser,Leu,2069,Ser,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",80358859,1752192,Likely_benign
+BRCA2,13,32339164,C,A,p.Asn1603Lys,Asn,1603,Lys,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",2072513261,1743239,Likely_benign
+BRCA2,13,32340137,G,C,p.Glu1928Gln,Glu,1928,Gln,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",56253082,1749615,Likely_benign
+BRCA2,13,32340163,G,T,p.Met1936Ile,Met,1936,Ile,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",759138390,1749822,Likely_benign
+BRCA2,13,32341181,C,G,p.Pro2276Ala,Pro,2276,Ala,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",80358907,1755661,Likely_benign
+BRCA1,17,43094063,G,A,p.Pro490Ser,Pro,490,Ser,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",2154444404,1773294,Likely_benign
+BRCA2,13,32336598,A,G,p.Tyr748Cys,Tyr,748,Cys,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",2137484585,1788306,Likely_benign
+BRCA2,13,32336292,G,A,p.Ser646Asn,Ser,646,Asn,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",2137481974,1782985,Likely_benign
+BRCA2,13,32336487,G,T,p.Cys711Phe,Cys,711,Phe,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",2072451032,1786435,Likely_benign
+BRCA2,13,32337057,T,C,p.Leu901Pro,Leu,901,Pro,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",2137489071,1794947,Likely_benign
+BRCA1,17,43092828,A,C,p.Phe901Leu,Phe,901,Leu,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",2154363694,1794958,Likely_benign
+BRCA1,17,43094458,A,G,p.Leu358Pro,Leu,358,Pro,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",2154477737,1784220,Likely_benign
+BRCA2,13,32336878,A,T,p.Arg841Ser,Arg,841,Ser,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",2137487360,1792567,Likely_benign
+BRCA1,17,43092629,G,C,p.Pro968Ala,Pro,968,Ala,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",1182090591,1797469,Likely_benign
+BRCA1,17,43092670,A,T,p.Leu954Gln,Leu,954,Gln,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",2154355783,1796968,Likely_benign
+BRCA2,13,32332428,C,G,p.Thr317Arg,Thr,317,Arg,Benign,Likely benign,"criteria provided, multiple submitters, no conflicts",1341473353,2004176,Likely_benign
+BRCA2,13,32319101,G,C,p.Trp31Ser,Trp,31,Ser,Pathogenic,Likely pathogenic,"criteria provided, multiple submitters, no conflicts",397508045,2098802,Likely_pathogenic
+BRCA2,13,32370557,G,C,p.Gln2829His,Gln,2829,His,Pathogenic,Pathogenic/Likely pathogenic,"criteria provided, multiple submitters, no conflicts",-1,4687466,Likely_pathogenic

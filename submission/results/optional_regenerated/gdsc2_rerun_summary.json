@@ -1,0 +1,42 @@
+{
+  "source": {
+    "record_url": "https://zenodo.org/records/5787145",
+    "record_doi": "10.5281/zenodo.5787145",
+    "title": "GDSC2",
+    "publication_date": "2021-12-16",
+    "file_url": "https://zenodo.org/records/5787145/files/GDSC2.rds?download=1",
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "access_date": "2026-12-22"
+  },
+  "file": {
+    "local_path": "data/raw/drug_response/GDSC2_orcestra_zenodo5787145.rds",
+    "bytes": 1560079648,
+    "md5": "e6fc02954e3ad117829b0e96ef7564f1",
+    "md5_matches_zenodo": true,
+    "sha256": "f9d7a7aec8e59e0e7343658ba16a2b7e3d49788b014af74734ab03a0941ecef4",
+    "gzip_integrity": true,
+    "redistributed_in_submission": false
+  },
+  "run": {
+    "script": "submission/scripts/10_prepare_gdsc2.R",
+    "command": "Rscript scripts/10_prepare_gdsc2.R --config config/config.yaml",
+    "exit_code": 0,
+    "wall_seconds": 16.15,
+    "date": "2026-12-22",
+    "pharmacogx_version": "3.12.2",
+    "compatibility": "Legacy ORCESTRA PSet upgraded in memory with updateObject before slot access"
+  },
+  "output": {
+    "file": "results/optional_regenerated/gdsc2_brca_ic50_rerun.csv",
+    "bytes": 24704,
+    "sha256": "dd07638267ee245a4d7177722dc205765c4d32dd09567ae0603709e958b09131",
+    "sha256_equals_frozen_truth_table": true,
+    "cell_lines": 542,
+    "brca_truncating": 8,
+    "brca_missense": 0,
+    "wild_type": 534,
+    "usable_ic50_le_100uM": 147
+  }
+}

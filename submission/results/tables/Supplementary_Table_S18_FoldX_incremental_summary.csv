@@ -1,0 +1,2 @@
+comparison,n_seeds,mean_diff,sd_diff,min_diff,max_diff,n_positive
+six_plus_FoldX_minus_six,30,0.139659713201689,0.0526419356600117,0.016141175444024,0.261382694858379,30

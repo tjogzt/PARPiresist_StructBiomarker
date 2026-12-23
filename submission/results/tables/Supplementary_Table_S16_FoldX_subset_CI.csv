@@ -1,0 +1,5 @@
+comparison,n,estimate,ci_low,ci_high,ci_method
+FoldX ddG AUC,167,0.8297,0.7615,0.8904,"stratified bootstrap, 10,000 resamples"
+FoldX ddG AUC (DeLong),167,0.8297,0.7663,0.8931,DeLong
+FoldX minus BLOSUM62 AUC,167,0.1707,0.0462,0.3033,"paired bootstrap, 10,000 resamples"
+FoldX minus Grantham AUC,167,0.136,0.0264,0.2533,"paired bootstrap, 10,000 resamples"

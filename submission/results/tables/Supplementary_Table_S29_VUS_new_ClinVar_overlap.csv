@@ -1,0 +1,3 @@
+subset,overlap_n,new_P_LP,new_B_LB,concordant,agreement_pct
+primary_likely_pathogenic (795),1,1,0,1,100.0
+primary_likely_benign (4443),1,0,1,1,100.0

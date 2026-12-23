@@ -1,0 +1,1823 @@
+% =====================================================================
+% PARPiresist_StructBiomarker -- Human Genomics Research article
+% manuscript.tex : standalone LaTeX typesetting source for manuscript.pdf
+% Compile with XeLaTeX (two passes):  xelatex manuscript.tex
+% Layout: 11 pt article, 1-inch margins, Times New Roman text,
+%         Menlo monospace, double-line spacing, continuous line
+%         numbers (left margin), centered page numbers.
+% No decorative horizontal rules are used; horizontal rules occur only
+% as table borders (booktabs/longtable). No manual page breaks.
+% =====================================================================
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\defaultfontfeatures{Scale=MatchLowercase}
+\defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\setmainfont{Times New Roman}
+\setmonofont{Menlo}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+\usepackage{lineno}
+\AtBeginDocument{\linenumbers}
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
+\sloppy
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{xcolor}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{xurl}
+\usepackage{bookmark}
+\hypersetup{
+  pdftitle={Coverage limited stability and domain context in BRCA missense variant classification},
+  pdfauthor={Qingqing Mo, Pingbo Chen, Cheng Xu, Ya Wang, Ting Hu, Qian Sun, Tao Zhu},
+  pdfsubject={Human Genomics Research article},
+  pdfcreator={XeLaTeX with hyperref (manuscript.tex)},
+  pdfproducer={xdvipdfmx}
+}
+\setcounter{secnumdepth}{-\maxdimen}
+\urlstyle{same}
+
+\begin{document}
+
+\setstretch{2}
+\section{Coverage limited stability and domain context in BRCA missense
+variant
+classification}\label{coverage-limited-stability-and-domain-context-in-brca-missense-variant-classification}
+
+\textbf{Qingqing Mo}¹,², \textbf{Pingbo Chen}¹,², \textbf{Cheng Xu}¹,²,
+\textbf{Ya Wang}¹,², \textbf{Ting Hu}¹,², \textbf{Qian Sun}¹,²,
+\textbf{Tao Zhu}¹,²*
+
+¹ Department of Obstetrics and Gynecology, National Clinical Research
+Center for Obstetrics and Gynecology, Tongji Hospital, Tongji Medical
+College, Huazhong University of Science and Technology, Wuhan, China
+
+² Key Laboratory of Cancer Invasion and Metastasis (Ministry of
+Education), Hubei Key Laboratory of Tumor Invasion and Metastasis,
+Tongji Hospital, Tongji Medical College, Huazhong University of Science
+and Technology, Wuhan, China
+
+*Corresponding author: Tao Zhu, Department of Obstetrics and Gynecology,
+National Clinical Research Center for Obstetrics and Gynecology, Tongji
+Hospital, Tongji Medical College, Huazhong University of Science and
+Technology, Wuhan, China. Email: zhutao@tjh.tjmu.edu.cn. ORCID:
+0009-0001-0779-2245
+
+Author ORCIDs: Qingqing Mo 0009-0000-2946-2362; Pingbo Chen
+0009-0009-2520-1697; Cheng Xu 0009-0009-8304-5290; Ya Wang
+0000-0002-8295-0784; Ting Hu 0000-0002-9693-4697; Qian Sun
+0000-0002-9313-8986; Tao Zhu 0009-0001-0779-2245.
+
+\subsection{Abstract}\label{abstract}
+
+\textbf{Background:} Pathogenic BRCA1 and BRCA2 missense variants
+increase cancer risk and may influence poly(ADP-ribose) polymerase
+(PARP) inhibitor eligibility, but many remain variants of uncertain
+significance (VUS). Using repeated position-grouped cross-validation and
+independent functional labels, we evaluated whether structure-based
+stability and a transparent six-feature model can classify these
+variants, and where the approach fails.
+
+\textbf{Results:} FoldX change in folding free energy (ΔΔG) was
+computable for 167 of 630 high-confidence ClinVar variants in ordered
+domains and achieved an area under the receiver operating characteristic
+curve (AUC) of 0.830, exceeding BLOSUM62 and Grantham distance; however,
+ΔΔG was undefined for most variants outside experimentally resolved
+domains. A six-feature XGBoost model using substitution scores, domain
+context and interface annotation achieved an AUC of 0.870, sensitivity
+0.678 and specificity 0.900 in repeated position-grouped
+cross-validation; adding ClinVar review confidence raised AUC to 0.879
+but was sensitivity-only. AlphaMissense (AUC 0.956), REVEL, BayesDel and
+ClinPred outperformed the model. In 1,508 non-overlapping BRCA1
+saturation genome editing (SGE) variants, discrimination was weak (AUC
+0.626; specificity 0.430), whereas AlphaMissense (0.892), REVEL (0.847),
+BayesDel (0.866) and ClinPred (0.833) remained discriminative. In 69
+newly classified ClinVar variants, AUC was 0.829. Overall performance
+reflected between-domain differences in pathogenic prevalence rather
+than within-domain discrimination: BRCA1 C-terminal domain 1 (BRCT1) AUC
+was 0.495, and the FoldX-computable subset had lower AUC (0.640) than
+non-computable variants (0.825). FoldX ΔΔG itself discriminated SGE
+functional classes where computable (AUC 0.851).
+
+\textbf{Conclusions:} Domain-context features drive much of the apparent
+performance, while within-domain and functional-label discrimination is
+limited. Predictions for 5,238 VUS are hypothesis-generating only;
+established predictors remain stronger.
+
+\textbf{Keywords}: BRCA1, BRCA2, protein stability, ΔΔG, variant
+classification, cross-validation, PARP inhibitor, precision oncology
+
+\subsection{Background}\label{background}
+
+Germline pathogenic variants in BRCA1 and BRCA2 cause a major hereditary
+cancer predisposition syndrome{[}1-5{]} and are increasingly identified
+through gene-panel sequencing{[}6{]}. Both genes are central to
+homologous recombination{[}7-10{]}, and their loss confers sensitivity
+to PARP inhibitors such as olaparib, rucaparib and niraparib, which
+improve outcomes in BRCA-mutated cancers{[}11-13{]}; accurate variant
+classification is therefore required for risk assessment and treatment
+selection{[}14,15{]}. A growing challenge is the accumulation of
+variants of uncertain significance (VUS), particularly missense
+variants: thousands have been observed, but only a fraction have
+definitive expert-panel classifications{[}16-19{]}. Reclassification
+occurs as evidence accumulates{[}20,21{]}, yet many patients face
+prolonged diagnostic uncertainty.
+
+Computational approaches are attractive complements to functional assays
+and population evidence. Structure-based methods predict changes in
+folding stability (ΔΔG) that may underlie pathogenicity{[}22{]}. Tools
+such as FoldX, Rosetta and DynaMut enable ΔΔG prediction from
+three-dimensional structures{[}23-26{]}, and several studies have
+reported promising discrimination between pathogenic and benign
+variants{[}27-29{]}, although usually in small, well-annotated datasets.
+Such studies rarely test, within one transparent baseline, structural
+coverage, within-domain discrimination and independent functional labels
+simultaneously.
+
+The BRCA1 and BRCA2 proteins also illustrate the structural challenge.
+BRCA1 contains an N-terminal RING domain{[}30,31{]} and tandem
+C-terminal BRCT domains{[}32-34{]}; BRCA2 contains eight BRC
+repeats{[}35,36{]}, an OB-fold/DSS1-binding region and a DNA-binding
+domain. Their large size (BRCA1 1863 amino acids; BRCA2 3418 amino
+acids) and extensive disordered regions limit structural coverage.
+AlphaFold2{[}37,38{]} provides near-experimental models for full-length
+proteins, but does not remove the need to test where predictions are
+valid.
+
+Important questions remain about threshold simplification, label and
+ascertainment bias, domain dependence, and whether predicted
+destabilization relates to PARP inhibitor response in pharmacogenomic
+datasets such as GDSC{[}39{]}. We hypothesized that internal
+discrimination would be driven mainly by between-domain differences in
+pathogenic prevalence and would therefore attenuate on independent
+functional labels. We therefore designed this study not to develop a
+classifier that outperforms established predictors, but to test a
+transparent, interpretable baseline: whether structure-based stability
+and domain-context features capture variant-level effects that
+generalise beyond ClinVar-style labels, and where they fail. We first
+evaluated structure-based classification in a 172-variant discovery
+cohort, which exposed a structural coverage ceiling. We then expanded to
+630 unique high-confidence ClinVar variants to develop and internally
+validate a transparent six-feature XGBoost model, quantified its
+calibration and subgroup performance, compared it with AlphaMissense and
+public predictors, and tested external validity in BRCA1 saturation
+genome editing and newly classified ClinVar variants. PARP inhibitor
+response is a clinical motivation for accurate classification, not a
+claim tested here, because the available pharmacogenomic data cannot
+validate it.
+
+\subsection{Methods}\label{methods}
+
+\subsubsection{Data sources and variant
+compilation}\label{data-sources-and-variant-compilation}
+
+BRCA missense variants were compiled from two complementary
+sources{[}40,41{]} to maximize both coverage and annotation quality. The
+Cancer Genome Atlas pan-cancer dataset, accessed through the MC3
+mutation calling pipeline (version 1.0), provided variants observed
+across diverse tumor types with annotation of clinical significance
+where available. The Catalogue of Somatic Mutations in Cancer (COSMIC,
+version 95) contributed additional variants from published cancer
+genomics studies. This dual-source approach captured both germline and
+somatic variants of clinical interest while ensuring comprehensive
+coverage of the BRCA variant spectrum.
+
+Clinical pathogenicity annotations were obtained from ClinVar (snapshot
+downloaded 24 May 2026; latest record LastEvaluated 15 May
+2026){[}42,43{]}, the NIH-sponsored database of variant interpretations
+with submitter-provided clinical significance classifications and review
+status; ClinVar record deduplication and the ClinVar ID mapping are
+summarized in Additional file 8: Table S9. We extracted classifications
+of Pathogenic, Likely Pathogenic, Benign, Likely Benign, and Variant of
+Uncertain Significance, along with review status indicators including
+single submitter, multiple submitters with concordant interpretations,
+and expert panel or practice guideline reviews. For primary analyses, we
+combined Pathogenic and Likely Pathogenic into a single group, and
+Benign and Likely Benign into another group, reflecting the clinical
+equivalence of these categories for patient management decisions.
+Variants with conflicting classifications between submitters or star
+ratings were excluded from analysis.
+
+\subsubsection{Quality control
+procedures}\label{quality-control-procedures}
+
+Initial quality review identified 44 variants that had been classified
+as Variants of Uncertain Significance but were in fact synonymous
+mutations where the reference and mutant amino acids were identical.
+Examples included p.N2119N in BRCA2 (c.6357A\textgreater T) and p.L668L
+in BRCA1 (c.2002C\textgreater T), which represent silent mutations that
+do not alter protein sequence and are typically benign polymorphisms.
+These were excluded as they do not represent true missense variants and
+their inclusion would artificially inflate the pathogenicity
+classification challenge. Additional quality measures included removal
+of duplicate variant entries, verification that all variants had correct
+gene annotation (BRCA1 vs BRCA2), and confirmation of proper amino acid
+and nucleotide annotation format.
+
+\subsubsection{Protein structures and stability
+calculations}\label{protein-structures-and-stability-calculations}
+
+Protein three-dimensional structures for structure-based ΔΔG
+calculations were obtained from experimentally determined crystal or NMR
+structures of the folded domains of BRCA1 and BRCA2. Specifically, the
+BRCA1 BRCT domain was represented by PDB 1JNX (chain X, residues
+1649-1859), the BRCA1 RING domain by PDB 1JM7 (model 1), and the BRCA2
+BRC4 repeat by PDB 1N0W (chain B, residues 1519-1551). Because the
+majority of BRCA missense variants occur in intrinsically disordered
+regions that lack stable tertiary structure, structure-based ΔΔG could
+be computed for only 11 of the 172 variants (6.4\%) in the initial
+cohort, and for 167 of the 630 variants (26.5\%) in the expanded cohort;
+169 candidates were evaluated and 2 failed. Variants in the BRCA2
+DNA-binding domain (20 of 172) could not be mapped because the available
+DBD crystal structures (PDB 1MJE and 1MIU){[}44{]} contain the mouse
+BRCA2 DBD, whose residue numbering is not alignable to the human
+sequence.
+
+Stability changes upon mutation were quantified using the FoldX 5.1
+suite (BuildModel after standard RepairPDB){[}23{]}. For each missense
+variant, the ΔΔG (kcal/mol) was computed as the difference in folding
+free energy between the mutant and the wild-type protein, with positive
+values indicating destabilization; five independent BuildModel runs were
+averaged. In the initial cohort the 11 ΔΔG values ranged from 0.00 to
+14.79 kcal/mol (median 0.62 kcal/mol) and are reported in Table 1; the
+expanded 630-variant cohort contributed 167 unique computable variants
+(AUC 0.830; per-variant BuildModel results with variant annotations in
+Additional file 9: Table S11).
+
+\subsubsection{Domain and interface
+annotation}\label{domain-and-interface-annotation}
+
+Functional domain annotations followed the exact boundary definitions
+used in the feature code (UniProt-based; Additional file 1: Table S8).
+For BRCA1: RING finger domain 24-65 (BARD1 interaction, E3 ubiquitin
+ligase; importance score 2), BRCT1 1646-1736 and BRCT2 1760-1855 (tandem
+phospho-peptide recognition; score 1 each), and coiled-coil 1395-1424
+(PALB2 interaction; score 1). For BRCA2: eight discrete BRC repeats
+(BRC1 1002-1036, BRC2 1212-1246, BRC3 1424-1458, BRC4 1521-1555, BRC5
+1666-1700, BRC6 1830-1864, BRC7 1971-2005, BRC8 2050-2084; RAD51
+recruitment; score 1 each) and the DNA-binding domain defined as OB1
+2670-2800, OB2 2801-2930 and OB3 2931-3069 (score 3). Variants not
+falling within these intervals were classified as ``Other'' (score 0).
+
+Protein-protein interface residues were annotated from published
+co-crystal structures and functional domain annotations. For BRCA1-BARD1
+interaction, interface residues were defined from the RING domain (PDB
+1JM7). For BRCA2-DSS1 (SEM1) interaction, interface residues were
+defined by the UniProt-annotated SEM1-binding region (amino acids
+2481-2832), because the human BRCA2 DBD is not available in an
+experimentally solved structure and the available mouse DBD structures
+(PDB 1MJE, 1MIU) are not residue-numbered against the human sequence.
+For BRCA2-RAD51 interaction, binding sites within BRC repeats were
+identified from structures of BRC peptide-RAD51 complexes including
+1N0W. Residues within these defined interface regions were annotated as
+interface residues.
+
+\subsubsection{Statistical analysis}\label{statistical-analysis}
+
+ΔΔG distributions were compared between pathogenic and benign variant
+groups using non-parametric Mann-Whitney U tests, as stability values
+were not normally distributed. Effect sizes were calculated using
+Cohen's d, computed as the difference in group means divided by the
+pooled standard deviation, with values of 0.2, 0.5, and 0.8 interpreted
+as small, medium, and large effects respectively. Binary comparisons of
+destabilization proportions used Fisher's exact test. Domain-stratified
+analyses compared ΔΔG metrics within each functional domain, with
+p-values reported for Mann-Whitney tests within each stratum. All
+statistical tests were two-sided with alpha set at 0.05. Analyses were
+performed in R version 4.5.0 using packages including dplyr, ggplot2,
+pROC, PRROC and xgboost; sensitivity and specificity were computed
+directly from confusion counts with pathogenic as the positive class.
+For the FoldX-matched subset, 95\% CIs for AUC were obtained by DeLong's
+method and by 10,000 stratified bootstrap resamples; paired bootstrap
+resamples were used for AUC differences.
+
+\subsubsection{Cross-validation
+methodology}\label{cross-validation-methodology}
+
+Model performance was evaluated by repeated position-grouped stratified
+5-fold cross-validation implemented in base R (30 random seeds: 49 and
+1--29). For each seed, variants were grouped by gene and residue
+position (Gene:Position); each group was labelled by the rounded mean of
+its variant labels, and groups within each label stratum were randomly
+permuted and distributed across the five folds with rep(1:5, length.out
+= n) so that each fold contained approximately the same proportion of
+pathogenic and benign position groups. All variants at the same protein
+position therefore fell in the same fold, preventing position-level
+leakage from multiple substitutions at the same residue.
+
+For each fold, the model was trained on four folds and evaluated on the
+held-out fifth fold. XGBoost hyperparameters were fixed before analysis
+and identical across all folds (max\_depth 4, eta 0.05, subsample 0.8,
+colsample\_bytree 0.8, 100 boosting rounds, binary:logistic objective);
+no early stopping was used and the test fold was never used for model
+selection. No hyperparameter optimization or feature selection was
+performed on the training data. As the model and comparator scores are
+computational rather than clinical evidence, we interpret them against
+current ClinGen PP3/BP4 calibration guidance {[}45{]} {[}46{]} {[}47{]}.
+The same 30-seed repeated position-grouped protocol was applied to the
+630 unique-variant BRCA cohort, the 621-variant AlphaMissense-matched
+subset and the 797-variant pan-gene cohort; six- and seven-feature
+models used identical folds at each seed, enabling paired comparisons.
+
+Performance metrics calculated for each fold included AUC (pROC,
+trapezoidal rule), PR-AUC (PRROC), sensitivity (proportion of pathogenic
+variants correctly classified), specificity (proportion of benign
+variants correctly classified), balanced accuracy, Brier score and
+accuracy at the default probability threshold of 0.5. Sensitivity and
+specificity were computed directly from confusion counts with pathogenic
+as the positive class. For each seed, the five fold metrics were
+averaged; reported means and standard deviations are across the 30
+seed-level means (SD measures between-seed variation, not fold-to-fold
+variation). The 2.5th and 97.5th percentiles of seed-level mean AUC are
+reported as AUC\_lo and AUC\_hi. Pooled out-of-fold predictions at seed
+49 were used only for the out-of-fold receiver operating characteristic
+display. Full per-fold values and seed-level summaries are in Additional
+file 10: Table S14 and Additional file 1: Table S15.
+
+\subsubsection{Pan-gene variant extraction and domain
+annotation}\label{pan-gene-variant-extraction-and-domain-annotation}
+
+For the pan-gene analysis, the same feature definitions were applied to
+BRCA1/2 and eight additional HRD-associated genes. Protein-protein
+interface annotation was available only for BRCA1/2 and was zero-coded
+for non-BRCA variants; zero-coding does not indicate absence of an
+interface. After deduplication by gene and protein change, the pan-gene
+cohort contained 797 unique variants (630 BRCA1/2 and 167 non-BRCA). The
+primary model used six features excluding review confidence;
+seven-feature models adding review confidence were sensitivity analyses.
+All models used repeated position-grouped 5-fold cross-validation with
+30 seeds, fixed hyperparameters and 100 boosting rounds.
+
+\subsubsection{VUS prediction and sensitivity
+analysis}\label{vus-prediction-and-sensitivity-analysis}
+
+All BRCA1/2 missense VUS were extracted from ClinVar using the same
+parsing pipeline applied to classified variants. Duplicate records for
+the same protein change were removed; the analysis unit was the unique
+(Gene, AA\_Change) protein variant, retaining the record with the
+highest review score. This reduced 10,708 records to 5,238 unique
+variants (BRCA1 1,846; BRCA2 3,392). The primary predictor was the
+BRCA-only six-feature model trained on all 630 unique classified
+variants. Sensitivity predictors were BRCA-only seven-feature, pan-gene
+six-feature and pan-gene seven-feature models trained on 630 or 797
+unique variants. VUS features used the same domain and interface
+boundary definitions as the training features (BRCA1 RING 24-65 for
+BARD1 interaction; BRCA2-DSS1 2481-2832; BRC-repeat intervals for
+BRCA2-RAD51). Primary and sensitivity probabilities are reported per
+variant in Additional file 2: Table S12, with the primary columns
+explicitly labelled; agreement summaries are in Additional file 1: Table
+S10. High-confidence predictions were defined as probability
+\textgreater{} 0.80 or \textless{} 0.20. No temporal validation was
+performed because an archived pre-prediction ClinVar snapshot was
+unavailable.
+
+For the expanded analysis, BRCA missense variants were extracted from
+ClinVar (snapshot downloaded 24 May 2026; latest record LastEvaluated 15
+May 2026) with the following inclusion criteria: (1) gene annotation as
+BRCA1 or BRCA2, (2) three-letter amino acid change notation matching the
+pattern p.XxxNNNYyy where Xxx ≠ Yyy, (3) clinical significance
+classified as Pathogenic, Likely Pathogenic, Benign, or Likely Benign,
+and (4) review status of ``reviewed by expert panel'' or ``criteria
+provided, multiple submitters, no conflicts.'' Variants annotated as
+nonsense (Ter/*), frameshift (fs), or containing other non-standard
+notations were excluded. After quality filtering, 644 high-confidence
+ClinVar records were obtained (250 pathogenic/likely pathogenic, 394
+benign/likely benign). Deduplication to unique protein variants (Gene +
+AA\_Change), keeping the record with the highest Review\_score (then
+smallest numeric ClinVar ID and earliest row for ties), removed 14
+duplicate records and yielded 630 unique variants (241 pathogenic/likely
+pathogenic, 389 benign/likely benign; BRCA1 n = 333, BRCA2 n = 297).
+Seven duplicate groups differed only in Review\_score (4 vs 3); there
+were no label conflicts and no conflicts in the six modelling features
+or domain annotations (Additional file 8: Table S9). The frozen 644-row
+curated high-confidence ClinVar table used for label construction is
+archived in release v1.2.0 with SHA-256 checksums; the complete
+scripted derivation from the raw ClinVar snapshot to this curated table
+is not fully documented in the current release and is planned to be
+provided in repository release v1.2.1.
+
+BLOSUM62 substitution scores were computed by mapping the reference and
+mutant amino acids (converted to standard one-letter codes) to the
+BLOSUM62 matrix, with more negative scores indicating evolutionarily
+unfavorable substitutions. Grantham distances, quantifying the composite
+biochemical difference between amino acid pairs based on composition,
+polarity, and molecular volume, were computed using the canonical
+Grantham (1974) matrix. A combined score was calculated as -BLOSUM62 +
+Grantham/200, scaling both components to comparable ranges. Domain
+annotations (domain identity, importance score, functional domain
+indicator) and protein-protein interface status were assigned as
+described above for the initial analysis. ClinVar review confidence was
+encoded as a numeric score (4: expert panel; 3: multiple submitters; 1:
+single submitter; 0: no assertion criteria).
+
+\subsubsection{XGBoost classification and
+cross-validation}\label{xgboost-classification-and-cross-validation}
+
+Model training and evaluation were performed using XGBoost{[}48,49{]}
+(Extreme Gradient Boosting) implemented in R (version 4.5.0) with the
+xgboost package (version 1.7.6.1). The primary model used six features:
+BLOSUM62 score, Grantham distance, combined BLOSUM62-Grantham score,
+domain importance score (ordinal: 0--3), in-functional-domain indicator
+(binary), and protein-protein interface indicator (binary). A
+seven-feature sensitivity model additionally included ClinVar review
+confidence score (ordinal: 0--4). Hyperparameters were fixed across all
+analyses: maximum tree depth of 4, learning rate (eta) of 0.05,
+subsample ratio of 0.8, column sampling ratio of 0.8 per tree, and 100
+boosting rounds with no early stopping (the test fold was never used for
+model selection). The objective function was binary logistic regression,
+and evaluation was performed using area under the ROC curve.
+
+Model performance was evaluated through the 30-seed repeated
+position-grouped stratified 5-fold cross-validation described above. For
+each fold, the model was trained on four folds and evaluated on the
+held-out fifth fold. Performance metrics computed per fold included AUC
+(trapezoidal rule via pROC), PR-AUC (PRROC), sensitivity and specificity
+at the default 0.5 threshold, balanced accuracy, Brier score and
+accuracy, defined as above. Feature importance was quantified using gain
+from a six-feature model trained on all 630 variants with the same fixed
+hyperparameters (100 rounds); the seven-feature sensitivity model's gain
+values are reported for comparison. All analyses were conducted in R
+version 4.5.0 with packages including dplyr, pROC, PRROC, ggplot2 and
+xgboost.
+
+All data used in this study are publicly available from their original
+sources: ClinVar (https://www.ncbi.nlm.nih.gov/clinvar/), TCGA
+(https://portal.gdc.cancer.gov/), COSMIC
+(https://cancer.sanger.ac.uk/cosmic), AlphaFold Protein Structure
+Database (https://alphafold.ebi.ac.uk/), and GDSC
+(https://www.cancerrxgene.org/). The standardized analysis code (scripts
+01--40, centralized configuration and shared helpers), data dictionary,
+software environment, run order, provenance documentation and bundled
+frozen curated inputs are available in the public GitHub repository
+(https://github.com/tjogzt/PARPiresist\_StructBiomarker) at tag v1.2.0
+(commit 97c32a4f6aaf093e5a2163bd3ea9a9ec4461c2cc) and archived at Zenodo
+under the version DOI https://doi.org/10.5281/zenodo.25479134 (concept
+DOI https://doi.org/10.5281/zenodo.25445493); source tables are also
+provided in Additional file 1. Generated outputs are reproducible from
+the documented commands and are not committed to the release archive,
+and raw ClinVar, comparator scores and the FoldX engine are obtained
+from their original sources as documented. No custom algorithms or novel
+computational methods were developed for this work; all analyses used
+standard statistical packages and well-documented approaches.
+
+\subsubsection{External validation, calibration and comparator
+analyses}\label{external-validation-calibration-and-comparator-analyses}
+
+\textbf{SGE external validation.} BRCA1 saturation genome editing
+functional classes were obtained from the published Findlay et
+al.~dataset{[}50{]}. Missense nucleotide-level records were collapsed to
+unique protein variants (Gene + AA\_Change); variants with discordant
+functional classes across records (n = 33) were excluded from the
+primary binary analysis, as were intermediate (INT) variants. The
+primary analysis excluded variants present in the 630-variant training
+set; sensitivity analyses included training-overlap variants and used
+the mean function score of discordant records to assign a class using
+the source class boundaries. The six frozen features were computed with
+the same definitions as in the main cohort, and a single XGBoost model
+trained on all 630 variants with the frozen hyperparameters (seed 49)
+was applied without retraining. Thresholds were fixed at 0.5 (and
+\textgreater0.80 or \textless0.20 for high confidence). To contextualize
+SGE performance, AlphaMissense{[}51{]} (official BRCA1 scores),
+REVEL{[}52{]}, BayesDel{[}53{]} and ClinPred{[}54{]} were evaluated on
+the same primary SGE set; REVEL, BayesDel and ClinPred were retrieved by
+MyVariant.info dbNSFP{[}55,56{]} using hg19 variant IDs from the SGE
+records and averaged across nucleotide records per protein variant.
+FoldX ΔΔG discrimination of SGE LOF versus FUNC used the 167 BuildModel
+results mapped to SGE variants (all training-overlap). Domain-stratified
+analysis grouped RING and BRCT1/BRCT2 versus all other domains.
+
+\textbf{Time-independent ClinVar validation.} The ClinVar
+variant\_summary release downloaded on 2026-12-15 was filtered to GRCh38
+BRCA1/2 missense records with Pathogenic, Likely pathogenic,
+Pathogenic/Likely pathogenic, Benign, Likely benign or Benign/Likely
+benign annotations, expert-panel or multiple-submitter-no-conflict
+review status, and LastEvaluated after 2026-05-15. Nonsense (Ter)
+variants were excluded. Variants in the 630-variant training set were
+excluded, and remaining records were deduplicated by Gene + AA\_Change
+(highest Review\_score, then smallest numeric ClinVar ID). Features and
+the frozen model prediction were generated as above.
+
+\textbf{Calibration and subgroups.} Out-of-fold probabilities were
+generated for all 630 variants using the same 30 repeated
+position-grouped seeds (49 and 1-29) and averaged per variant across
+seeds. Reliability was assessed with 10 equal-frequency bins;
+calibration intercept and slope were estimated by logistic regression of
+the label on the logit of the seed-mean probability; ECE was the
+weighted absolute gap between observed and mean predicted probabilities;
+the Brier score was also reported. Threshold metrics were computed at
+0.50, 0.80 and 0.20 as prespecified. AUC confidence intervals used 2,000
+bootstrap resamples (seed 20261220); domain AUCs were reported only when
+n \textgreater= 30 and both classes had \textgreater= 10 variants. FoldX
+computability was defined by the 167 successful BuildModel results in
+the 630 cohort. Missingness was tested by Fisher exact test, and
+domain/label crosstabs were reported descriptively.
+
+\textbf{Comparators.} REVEL{[}52{]}, BayesDel{[}53{]} (add\_af) and
+ClinPred{[}54{]} scores were retrieved from MyVariant.info{[}55{]}
+dbNSFP{[}56{]} (accessed 2026-12-20) using ClinVar RS\_IDs and requiring
+the matched allele; when multiple transcript scores were returned, the
+maximum was used. Coverage and matched-subset AUCs were reported; paired
+AUC differences against the six-feature model used 2,000 stratified
+bootstrap resamples (seed 20261220). EVE{[}57{]} scores were not
+available from the queried database and no proxy or approximate score
+was substituted.
+
+\subsubsection{Use of large language
+models}\label{use-of-large-language-models}
+
+Large language models (LLMs) were used as computational assistance tools
+during the preparation of this manuscript, including for drafting and
+editing text, writing and debugging analysis code, and generating or
+checking figures and tables. In accordance with the journal's editorial
+policies, LLMs do not satisfy authorship criteria and were not used to
+make scientific decisions, interpret results, or generate data without
+verification. All data collection, quality control, statistical
+analyses, and scientific conclusions were reviewed and verified by the
+authors, who take full responsibility for the work.
+
+\subsection{Results}\label{results}
+
+\subsubsection{Dataset characteristics and quality
+control}\label{dataset-characteristics-and-quality-control}
+
+Our initial discovery compilation identified 234 BRCA missense variants
+from TCGA pan-cancer and COSMIC databases with associated ClinVar
+annotations (Fig. 1). Critical quality control review revealed that 44
+variants initially classified as variants of uncertain significance were
+synonymous mutations where the reference and mutant amino acids were
+identical, such as p.N2119N and p.L668L (Additional file 1: Fig. S1).
+These represent benign polymorphisms or technical artifacts rather than
+true missense variants and were excluded from all subsequent analyses.
+After removing synonymous variants and duplicate entries, the final
+analytical dataset comprised 172 unique missense variants with
+definitive pathogenicity classifications (Additional file 6: Table S1).
+
+The study cohort included 100 variants classified as pathogenic or
+likely pathogenic (58.1\%) and 72 variants classified as benign or
+likely benign (41.9\%). Pathogenic variants were further subdivided into
+46 definitive pathogenic and 54 likely pathogenic classifications,
+enabling sensitivity analyses restricted to the highest-confidence
+subset. Variants were predominantly in BRCA2 (BRCA1 n=54, 31.4\%; BRCA2
+n=118, 68.6\%), with both genes contributing pathogenic and benign
+variants across diverse cancer types. The most common primary cancer
+sites were ovarian carcinoma (27.9\%), breast carcinoma (22.7\%), and
+pancreatic adenocarcinoma (11.6\%), reflecting the spectrum of
+BRCA-associated malignancies. All variants had complete clinical
+annotations. Structure-based stability (ΔΔG) could be computed for only
+11 of 172 variants (6.4\%) in this initial cohort for reasons described
+below; in the expanded cohort, FoldX ΔΔG was computable for 167 of 630
+unique variants (26.5\%), all within ordered domains. In contrast, the
+sequence-based features used in the downstream classification analysis
+were available for all variants, ensuring no missing data in the machine
+learning models. The distribution of variants across genes,
+pathogenicity classes and protein domains in this initial discovery
+cohort is shown in Fig. 1; Additional file 6: Table S1 lists the 172
+variants. The 172-variant set is retained as the initial discovery
+cohort throughout; the primary analysis uses the expanded
+630-unique-variant cohort described below, whose complete feature matrix
+is provided in Additional file 7: Table S2.
+
+\subsubsection{Structural stability prediction is computationally
+feasible for only a small fraction of BRCA
+variants}\label{structural-stability-prediction-is-computationally-feasible-for-only-a-small-fraction-of-brca-variants}
+
+The domain architecture underlying the structural and interface
+annotations is shown in Fig. 2. To test whether stability changes could
+discriminate pathogenic from benign BRCA missense variants, we computed
+structure-based stability changes (ΔΔG) with FoldX 5.1 BuildModel on
+experimentally determined structures. Of the 172 variants, only 11
+(6.4\%) mapped to residues present in experimentally solved domains: 6
+in the BRCA1 BRCT domain (PDB 1JNX), 4 in the BRCA1 RING domain (PDB
+1JM7), and 1 in the BRCA2 BRC4 repeat (PDB 1N0W) (Fig. 3). The remaining
+161 variants could not be computed for two principal reasons. First, 103
+variants (59.9\%) reside in intrinsically disordered regions that lack
+stable tertiary structure, where folding stability is physically
+undefined. Second, the 20 variants in the BRCA2 DNA-binding domain (DBD)
+could not be mapped because the available DBD crystal structures (PDB
+1MJE and 1MIU) contain the mouse BRCA2 DBD, whose residue numbering is
+not alignable to the human sequence.
+
+Among the 11 computable variants, the FoldX ΔΔG values ranged from 0.00
+to 14.79 kcal/mol (median 0.62 kcal/mol), with positive values
+indicating destabilization (Table 1). Notably, several pathogenic or
+likely pathogenic variants had near-neutral values (p.Val1688Leu, 0.003
+kcal/mol; p.Arg1670Thr, 0.05 kcal/mol; p.Glu9Gln, 0.27 kcal/mol),
+demonstrating that a folding-stability change alone does not fully
+determine pathogenicity for BRCA variants. Critically, 10 of the 11
+computable variants were annotated as pathogenic or likely pathogenic,
+and only 1 (p.Leu1800Val, ΔΔG = 0.47 kcal/mol) as benign. This striking
+imbalance reflects a fundamental ascertainment bias: missense variants
+in structured functional domains that reach ClinVar with definitive
+annotations are overwhelmingly pathogenic, because variants that disrupt
+folded domains are far more likely to produce a clinically recognizable
+phenotype. Consequently, no meaningful statistical comparison of ΔΔG
+between pathogenic and benign variants was possible within this initial
+172-variant cohort.
+
+\textbf{Table 1. FoldX 5.1 BuildModel ΔΔG for the 11 mappable variants
+in the 172-variant cohort.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0825}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1031}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1031}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1237}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2474}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2680}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0722}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Gene
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Domain
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+HGVS
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Position
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+FoldX ddG (kcal/mol)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ClinVar Classification
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+PDB
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+BRCA1 & RING & p.R7C & 7 & 0.62 & Likely Pathogenic & 1JM7 \\
+BRCA1 & RING & p.E9Q & 9 & 0.27 & Likely Pathogenic & 1JM7 \\
+BRCA1 & RING & p.L30F & 30 & 2.44 & Pathogenic & 1JM7 \\
+BRCA1 & RING & p.Q60H & 60 & 0.58 & Pathogenic & 1JM7 \\
+BRCA1 & BRCT & p.V1653E & 1653 & 5.26 & Likely Pathogenic & 1JNX \\
+BRCA1 & BRCT & p.R1670T & 1670 & 0.05 & Likely Pathogenic & 1JNX \\
+BRCA1 & BRCT & p.V1688L & 1688 & 0.003 & Likely Pathogenic & 1JNX \\
+BRCA1 & BRCT & p.P1749S & 1749 & 4.83 & Likely Pathogenic & 1JNX \\
+BRCA1 & BRCT & p.G1788V & 1788 & 14.79 & Pathogenic & 1JNX \\
+BRCA1 & BRCT & p.L1800V & 1800 & 0.47 & Benign & 1JNX \\
+BRCA2 & BRC & p.K1541E & 1541 & 1.02 & Pathogenic & 1N0W \\
+\end{longtable}
+
+Abbreviations: ddG, change in folding free energy (ΔΔG); PDB, Protein
+Data Bank.
+
+This result is itself informative. It demonstrates that the limited
+clinical utility of structure-based stability prediction for BRCA
+variant classification arises from two structural barriers: (i) the
+majority of BRCA missense variants occur in intrinsically disordered
+regions where stability is undefined, and (ii) the variants in
+structured domains that are clinically annotated are subject to strong
+ascertainment bias toward pathogenic alleles. Both barriers are
+intrinsic to the BRCA1/2 proteins. In contrast, sequence-based features
+such as BLOSUM62 and Grantham distance can be computed for every variant
+regardless of structure, providing the basis for the broader analysis
+described below. To obtain a fairer assessment, we extended the FoldX
+calculation to the expanded cohort (below): 169 unique variants mapped
+to the three experimental structures, of which 167 (26.5\% of 630) had a
+computable FoldX ΔΔG and 2 failed. On this matched ordered-region subset
+(144 pathogenic, 23 benign), FoldX ΔΔG achieved an AUC of 0.830 (95\%
+bootstrap CI 0.761--0.890; Cohen's d = 1.091), outperforming BLOSUM62
+(AUC 0.659, d = 0.577), Grantham distance (AUC 0.694, d = 0.720) and the
+combined score (AUC 0.678). Thus, where stability can be computed it is
+the strongest single feature, but it is undefined for the disordered
+majority and cannot serve as the primary genome-wide feature.
+
+\subsubsection{Expanded dataset and multi-feature XGBoost
+classification}\label{expanded-dataset-and-multi-feature-xgboost-classification}
+
+Motivated by the limited structural coverage, we expanded the analysis
+to high-confidence BRCA missense variants from ClinVar. After quality
+filtering to exclude nonsense, frameshift and synonymous variants, and
+restricting to expert-panel or multi-submitter consensus review status,
+we obtained 644 ClinVar records. Deduplication by gene and protein
+change (Gene + AA\_Change), retaining the record with the highest review
+score, yielded 630 unique missense protein variants (241
+pathogenic/likely pathogenic and 389 benign/likely benign; BRCA1 n = 333
+and BRCA2 n = 297), which formed the primary classification cohort. The
+record-level ClinVar ID mapping and duplicate audit are provided in
+Additional file 8: Table S9. All performance estimates below use the
+unique protein variant as the analysis unit, with pathogenic as the
+positive class.
+
+Recognizing that protein stability represents only one dimension of
+variant effect, we computed sequence and annotation features with
+established relevance to variant interpretation. The primary model used
+six features: BLOSUM62 substitution score, Grantham biochemical
+distance, their combined score, domain importance, functional-domain
+location and protein-protein interface status. ClinVar review confidence
+was excluded from the primary model because review status is part of the
+label-generating process and its distribution differs markedly between
+classified variants and VUS; a seven-feature model adding review
+confidence was retained as a sensitivity analysis.
+
+Using XGBoost gradient-boosted decision trees with repeated
+position-grouped 5-fold stratified cross-validation (30 seeds; fixed 100
+boosting rounds; no early stopping and no test-fold model selection),
+the primary six-feature model achieved a mean AUC of 0.870 ± 0.006
+across seeds (Table 2). At the 0.5 threshold, sensitivity for pathogenic
+variants was 0.678 and specificity for benign variants was 0.900; PR-AUC
+was 0.829, balanced accuracy was 0.789 and Brier score was 0.136. Adding
+review confidence increased AUC to 0.879 ± 0.007 (paired difference
++0.0091, SD 0.0036 across seeds), mainly by increasing sensitivity to
+0.717 while specificity remained 0.900. The model is therefore
+comparatively specific but misses about one-third of pathogenic variants
+at the default threshold, which limits standalone clinical use. Full
+per-fold metrics and seed-level summaries are in Additional file 10:
+Table S14 and Additional file 1: Table S15.
+
+Feature-group ablation under the same repeated cross-validation protocol
+showed where the signal resides. Removing the domain group reduced AUC
+from 0.870 to 0.751, removing protein-protein interface status reduced
+it to 0.816, and removing the sequence group reduced it to 0.824; a
+sequence-only model achieved an AUC of 0.696. Removing single redundant
+features (BLOSUM62, Grantham distance, combined score or
+functional-domain indicator) changed AUC by less than 0.005, consistent
+with redundancy among correlated features. In the full six-feature
+model, gain-based importance was highest for domain importance (36.1\%),
+followed by protein-protein interface status (19.1\%), combined score
+(17.4\%), Grantham distance (12.6\%), in-functional-domain indicator
+(7.7\%) and BLOSUM62 (7.0\%) (Fig. 4c,d; Additional file 1: Table S13).
+The importance profile (Fig. 4c) and ablation results (Fig. 4d)
+therefore identify domain-related annotations as the main source of
+internal discrimination, consistent with the between-domain
+interpretation.
+
+Structure-based stability (FoldX ΔΔG) was available for only the 167
+ordered-region variants of the expanded cohort (144 pathogenic, 23
+benign). On this matched subset, FoldX ΔΔG alone achieved an AUC of
+0.830 (95\% bootstrap CI 0.761--0.890; DeLong CI 0.766--0.893; Cohen's d
+= 1.091), exceeding same-subset BLOSUM62 (AUC 0.659, d = 0.577),
+Grantham distance (AUC 0.694, d = 0.720) and the combined score (AUC
+0.678). The paired bootstrap AUC difference was +0.171 (95\% CI
+0.046--0.303) versus BLOSUM62 and +0.136 (0.026--0.253) versus Grantham.
+In a repeated 30-seed cross-validation restricted to this subset, the
+six-feature model achieved an AUC of 0.605 ± 0.045, and adding FoldX ΔΔG
+increased it to 0.745 ± 0.025 (mean paired difference +0.140, SD 0.053;
+positive in 30/30 seeds). Because only 23 benign variants were
+available, this incremental analysis is exploratory. Per-variant results
+and sensitivity analyses are in Additional file 9: Table S11 and
+Additional file 1: Tables S16--S18.
+
+\subsubsection{Pan-gene evaluation across homologous recombination
+deficiency
+genes}\label{pan-gene-evaluation-across-homologous-recombination-deficiency-genes}
+
+As a secondary generalisability boundary, we asked whether the feature
+pipeline would behave similarly when extended to eight additional
+homologous recombination deficiency (HRD)-associated genes. The pan-gene
+cohort comprised the 630 BRCA1/2 variants plus 167 unique variants from
+those genes (ATM n = 99; PALB2 n = 19; BARD1 n = 13; BRIP1 n = 11;
+RAD51C n = 10; CHEK2 n = 7; RAD51D n = 4; RAD51 n = 4; 797 total; 334
+pathogenic, 463 benign; Additional file 1: Tables S6 and S7). Under the
+same repeated position-grouped cross-validation protocol, the
+all-10-gene six-feature model achieved an AUC of 0.819 ± 0.005 and the
+seven-feature model 0.834 ± 0.005, below the BRCA1/2-only six-feature
+model (0.870). Each model was retrained and evaluated within its own
+cohort, so these are internal cross-validation estimates, not
+leave-one-gene-out or cross-gene transfer evidence; small non-BRCA
+subsets preclude gene-specific claims. Detailed pan-gene results are
+provided in Additional file 1: Tables S6 and S7.
+
+\textbf{Table 2. Repeated position-grouped 5-fold cross-validation (30
+seeds) of the six-feature model and sensitivity models.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.4396}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0549}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0549}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0769}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0769}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1099}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1099}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0769}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+N
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+AUC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+AUC SD
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+PR-AUC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Sensitivity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Specificity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Brier
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+BRCA1/2 six-feature (primary) & 630 & 0.870 & 0.006 & 0.829 & 0.678 &
+0.900 & 0.136 \\
+BRCA1/2 seven-feature (sensitivity) & 630 & 0.879 & 0.007 & 0.841 &
+0.717 & 0.900 & 0.130 \\
+ATM only six-feature & 99 & 0.771 & 0.031 & 0.872 & 0.793 & 0.535 &
+0.188 \\
+ATM only seven-feature & 99 & 0.764 & 0.028 & 0.869 & 0.790 & 0.521 &
+0.192 \\
+Pooled non-BRCA (8 genes) six-feature & 167 & 0.724 & 0.021 & 0.769 &
+0.684 & 0.616 & 0.220 \\
+Pooled non-BRCA (8 genes) seven-feature & 167 & 0.719 & 0.022 & 0.766 &
+0.684 & 0.617 & 0.223 \\
+All 10 genes six-feature & 797 & 0.819 & 0.005 & 0.791 & 0.609 & 0.864 &
+0.168 \\
+All 10 genes seven-feature & 797 & 0.834 & 0.005 & 0.804 & 0.648 & 0.856
+& 0.161 \\
+\end{longtable}
+
+AUC is the mean and AUC SD the standard deviation across 30 seed-level
+means (pathogenic positive class); PR-AUC, sensitivity, specificity and
+Brier score are means across seeds. Balanced accuracy and AUC
+2.5th--97.5th percentiles are in Additional file 1: Table S6.
+Abbreviations: AUC, area under the receiver operating characteristic
+curve; PR-AUC, area under the precision-recall curve; SD, standard
+deviation; XGBoost, Extreme Gradient Boosting.
+
+\subsubsection{Variant of uncertain significance
+prediction}\label{variant-of-uncertain-significance-prediction}
+
+We next explored the potential translational use of the frozen model for
+5,238 unique ClinVar VUS. This analysis is exploratory and
+hypothesis-generating, not external or clinical validation, because VUS
+lack definitive outcome labels. The primary VUS predictor was the
+BRCA-only six-feature model trained on all 630 unique classified BRCA1/2
+variants; it was prespecified to avoid both review-status leakage and
+pan-gene annotation heterogeneity, and was not selected using VUS
+outcome labels. From 10,708 ClinVar BRCA1/2 VUS records, deduplication
+by gene and protein change yielded 5,238 unique missense protein
+variants (BRCA1 1,846; BRCA2 3,392). The primary model predicted 795
+variants (15.2\%) as likely pathogenic (probability \textgreater{} 0.5)
+and 4,443 (84.8\%) as likely benign; 3,176 variants (60.6\%) received
+high-confidence predictions (probability \textgreater{} 0.80 or
+\textless{} 0.20) (Additional file 1: Table S4 and Additional file 2:
+Table S12, where the primary probability and class are explicitly
+labelled).
+
+Per-variant primary probabilities, together with the three
+sensitivity-model probabilities, are provided in Additional file 2:
+Table S12. These predictions are testable hypotheses for functional
+validation and expert review, not calibrated clinical probabilities.
+
+Model choice materially changed the VUS output: predicted
+likely-pathogenic counts ranged from 795 (15.2\%) to 1,446 (27.6\%) and
+high-confidence counts from 3,176 (60.6\%) to 1,471 (28.1\%) across the
+four primary and sensitivity models; adding review confidence shifted
+many VUS toward the pathogenic class, consistent with the sensitivity
+increase seen in cross-validation and with the strong review-status
+distribution shift (expert-panel score 4: 0.4\% of unique VUS;
+single-submitter score 1: 62.1\%). Full 2 x 2 counts are in Additional
+file 1: Tables S4 and S10. Temporal validation using variants classified
+after the 2026-05-15 snapshot is reported below.
+
+\subsubsection{External validation, calibration and comparator
+performance}\label{external-validation-calibration-and-comparator-performance}
+
+\textbf{External validation.} The internal estimate could be
+transportable only if the model captured variant-level effects that
+persist outside ClinVar-style labels. We therefore tested the frozen
+six-feature model, trained on all 630 variants with the prespecified
+hyperparameters and 0.5 threshold, without refitting, in two independent
+settings. First, in BRCA1 saturation genome editing (SGE; Findlay et
+al.){[}50{]}, 1,837 unique BRCA1 protein variants had functional class
+calls; 163 overlapped the 630 training set and 33 had discordant classes
+across nucleotide records, leaving 1,508 for the primary non-overlap
+analysis (1,255 functional, 253 loss-of-function; 135 intermediate
+variants excluded). Discrimination was weak (AUC 0.626, 95\% bootstrap
+CI 0.589-0.665; PR-AUC 0.292); at the fixed 0.5 threshold sensitivity
+was 0.708 and specificity only 0.430 (Brier 0.343), reflecting a high
+false-positive rate among SGE-functional variants. Including the 163
+training-overlap variants gave an AUC of 0.659 (n = 1,669), and
+classifying the 33 discordant variants by their mean SGE score gave
+0.659 (n = 1,694), so overlap did not explain the weak performance
+(Additional file 1: Table S20; variant-level predictions in Additional
+file 3: Table S21). Second, in the current ClinVar release, 69 unique
+BRCA1/2 missense variants were newly classified P/LP (n = 48) or B/LB (n
+= 21) after 2026-05-15 under the same review and significance criteria
+and were absent from the 630-variant training set. The model achieved an
+AUC of 0.829 (95\% CI 0.719-0.926), PR-AUC 0.918, sensitivity 0.604 and
+specificity 0.810 at 0.5 (Brier 0.205; Additional file 12: Table S22).
+This small temporal set therefore supported modest discrimination but
+had wide confidence intervals.
+
+\textbf{SGE comparator context and FoldX.} To determine whether the weak
+SGE performance reflects model failure or SGE-versus-ClinVar label
+discordance, we evaluated established predictors on the same primary SGE
+set. AlphaMissense{[}51{]} (n = 1,507; coverage 99.9\%) achieved AUC
+0.892 (95\% CI 0.869-0.912), REVEL{[}52{]} (n = 1,507) 0.847
+(0.819-0.873), BayesDel{[}53{]} (n = 1,508) 0.866 (0.840-0.890) and
+ClinPred{[}54{]} (n = 1,508) 0.833 (0.807-0.857), whereas the
+six-feature model achieved 0.625-0.628 on these matched subsets (paired
+differences -0.208 to -0.263; Additional file 1: Table S30; per-variant
+scores in Additional file 5: Table S34); EVE{[}57{]} was not available.
+The weak SGE result therefore cannot be attributed simply to SGE labels
+being unrelated to pathogenicity. In contrast, FoldX ΔΔG discriminated
+SGE LOF from FUNC with an AUC of 0.851 (95\% CI 0.778-0.910; n = 154, 16
+FUNC/138 LOF; all 154 were training-overlap variants; Additional file 1:
+Table S31 and Additional file 4: Table S32), indicating that stability
+captures functional effects where it is computable. Domain-stratified
+SGE analysis (Additional file 1: Table S33) showed AUC 0.845 for RING (n
+= 178; false-positive rate 0.725), 0.648 for BRCT (n = 872; FPR 0.847),
+and 0.655 for Other (n = 458; FPR 0.000, sensitivity 0.000), indicating
+that the high false-positive rate is concentrated in structurally
+annotated domains.
+
+\textbf{Orthogonal VUS checks.} Among the 795 VUS predicted likely
+pathogenic by the primary model, 35 of 173 covered
+non-intermediate/non-discordant SGE calls (20.2\%) were
+loss-of-function, compared with 17 of 122 (13.9\%) among VUS predicted
+likely benign, a weak enrichment. Only 2 of the 69 newly classified
+ClinVar variants were present in the 5,238-variant VUS set, and both
+predictions agreed with the new classification. Full SGE-class and
+ClinVar-overlap breakdowns are in Additional file 1: Tables S28 and S29.
+
+\textbf{Calibration and threshold utility.} Using seed-mean out-of-fold
+probabilities for all 630 variants, overall discrimination was AUC
+0.871; the calibration intercept was 0.025 and slope 1.040, with an
+expected calibration error of 0.057 (10 equal-frequency bins; Brier
+0.133; Additional file 1: Table S23). At the fixed 0.5 threshold,
+sensitivity was 0.668, specificity 0.908, PPV 0.817 and NPV 0.815. At
+the prespecified high-confidence cut-offs, p\textgreater0.80 gave
+sensitivity 0.486 and specificity 0.974 for pathogenic calls (PPV 0.921,
+NPV 0.754), whereas p\textless0.20 identified benign variants with
+sensitivity 0.627 and specificity 0.896 (PPV 0.907, NPV 0.598;
+Additional file 1: Table S24). Because these probabilities were
+optimised and evaluated in the same out-of-fold data and no independent
+calibration set exists, the calibration estimates are likely optimistic.
+
+\textbf{Subgroup performance.} In the 630-variant cohort, AUC was 0.896
+(95\% CI 0.859-0.929) for BRCA1 (n = 333) and 0.824 (0.760-0.877) for
+BRCA2 (n = 297). By domain, performance was 0.783 (0.721-0.843) for the
+heterogeneous Other group (n = 424), 0.790 (0.660-0.903) for DBD (n =
+60) and 0.495 (0.306-0.692) for BRCT1 (n = 53; 43 pathogenic, only 10
+benign); other domains did not meet the prespecified n \textgreater= 30
+and \textgreater=10 per class threshold and are reported as counts only.
+The six-feature model performed less well on the 167 FoldX-computable
+variants (AUC 0.640, 95\% CI 0.515-0.754) than on the 463 non-computable
+variants (0.825, 0.765-0.879; difference -0.184, 95\% CI -0.313 to
+-0.058; Additional file 1: Table S25). Thus good performance was not
+uniform across genes, domains or structural subsets.
+
+\textbf{Comparator panel.} On the same matched variants, REVEL{[}52{]}
+(available for 621/630), BayesDel{[}53{]} (624/630) and ClinPred{[}54{]}
+(624/630) achieved AUCs of 0.919, 0.974 and 0.985, respectively,
+compared with 0.877, 0.874 and 0.874 for the six-feature model; paired
+AUC differences (model minus comparator) were -0.042 (95\% CI -0.073 to
+-0.012) for REVEL, -0.100 (-0.131 to -0.072) for BayesDel and -0.111
+(-0.142 to -0.083) for ClinPred (Additional file 1: Table S26).
+EVE{[}57{]} scores were not available from the public database used and
+no approximate score was substituted. The transparent model therefore
+does not match established predictors. Importantly, BayesDel and
+ClinPred were trained on ClinVar-derived data, so their high AUCs on
+ClinVar labels may partly reflect training-set overlap and cannot be
+treated as independent validation or equated with the AlphaMissense
+comparison.
+
+\textbf{FoldX missingness and review-score shift.} FoldX ΔΔG was
+computable for 144/241 pathogenic variants (59.8\%) but only 23/389
+benign variants (5.9\%; Fisher OR 23.6, p = 2.3e-51), and availability
+was strongly domain-dependent: 100\% for RING and BRCT1, 94.9\% for
+BRCT2, 0\% for DBD, and 8.5\% for the unannotated Other group (36/424;
+Additional file 1: Table S27). Using Other as a proxy for poorly
+structured regions, FoldX was computable for 36/424 (8.5\%) versus
+131/206 (63.6\%) annotated-domain variants. Review confidence also
+differed sharply: 60.8\% of training variants had expert-panel review
+(score 4) and 39.2\% score 3, whereas among unique VUS only 0.4\% had
+score 4, 36.4\% score 3 and 62.1\% score 1. ClinVar submitter-level
+evidence codes were not available, so the contribution of computational
+evidence to training labels cannot be quantified directly.
+
+\subsection{Discussion}\label{discussion}
+
+This study evaluated whether structure-based stability and a transparent
+six-feature model can classify BRCA missense variants, and --- more
+importantly --- where that approach fails. The results support a
+narrower and more cautionary conclusion than clinical utility: the model
+performs reasonably on ClinVar-style labels but transfers poorly to
+functional labels, and established predictors remain substantially
+stronger. The central contribution is not a new high-performance
+classifier but an evidence-based failure map: a transparent baseline
+exposes how structural coverage limits and between-domain differences in
+pathogenic prevalence can inflate internal apparent performance while
+within-domain and external functional discrimination remain weak. The
+two-phase design (structure-based evaluation followed by an expanded
+six-feature model) allowed the relative contributions and failure modes
+of the features to be examined directly.
+
+Structure-based stability prediction (ΔΔG) was fundamentally constrained
+by structural coverage and ascertainment bias: in the initial
+172-variant cohort only 11 (6.4\%) mapped to experimentally solved
+domains, and 10 of these 11 were pathogenic. When FoldX ΔΔG was extended
+to the expanded cohort, it was computable for only 167 of 630 unique
+variants (26.5\%), all in ordered domains; on that matched subset it
+achieved an AUC of 0.830 (95\% bootstrap CI 0.761--0.890; Cohen's d =
+1.091), outperforming BLOSUM62 (AUC 0.659) and Grantham distance (AUC
+0.694). The constraint is therefore coverage rather than discriminative
+accuracy. This limitation is intrinsic to the BRCA1/2 proteins and is
+unlikely to be overcome by improved force fields, because the majority
+of missense variants occur in intrinsically disordered regions where
+folding stability is undefined. These findings are consistent with prior
+work that applied protein folding-energy calculations to BRCA variant
+classification and reported only partial discriminative
+accuracy{[}58{]}, and with the growing recognition that protein
+stability represents only one of many mechanisms by which missense
+mutations cause disease, and that thermodynamic measurements of global
+fold stability may not capture effects on protein-protein interactions,
+post-translational modifications, or cellular localization that are
+critical for BRCA function. FoldX availability was itself strongly
+label- and domain-dependent: ΔΔG was computable for 144/241 pathogenic
+variants but only 23/389 benign variants, and for 100\% of RING/BRCT1
+variants but 0\% of DBD and only 8.5\% of the unannotated Other group.
+
+The expanded analysis of 630 unique ClinVar variants with the primary
+six-feature XGBoost model achieved an AUC of 0.870 in repeated
+position-grouped cross-validation. At the default threshold the model
+was specific (0.900) but only moderately sensitive (0.678), so it
+correctly identifies most benign variants while missing about one-third
+of pathogenic variants. Adding review confidence raised sensitivity to
+0.717 and AUC to 0.879 without changing specificity, but that gain
+depends on annotation-process information whose distribution differs in
+VUS and is therefore reported only as a sensitivity analysis. On
+seed-mean out-of-fold probabilities, calibration intercept was 0.025 and
+slope 1.040 (ECE 0.057, Brier 0.133); however, these calibration
+estimates are likely optimistic because the same out-of-fold predictions
+were used for model evaluation and no independent calibration set
+exists.
+
+Independent validation was sobering. In 1,508 non-overlapping BRCA1
+saturation genome editing variants, the frozen model achieved an AUC of
+0.626, with sensitivity 0.708 but specificity only 0.430 at the fixed
+0.5 threshold; including training-overlap or discordant variants did not
+materially improve discrimination (AUC 0.659). In 69 variants newly
+classified in ClinVar after 2026-05-15 and absent from the training set,
+AUC was 0.829 (95\% CI 0.719-0.926), with sensitivity 0.604 and
+specificity 0.810. Both external estimates are below the internal
+cross-validation result and, together with the wide confidence interval
+of the temporal set, do not support standalone clinical use.
+
+\textbf{Mechanistic interpretation.} Across analyses, a consistent
+failure mode emerged: the model's overall performance largely reflects
+between-domain differences in pathogenic prevalence rather than
+within-domain discrimination. On the primary SGE set, established
+predictors retained substantial discrimination (AlphaMissense AUC 0.892,
+REVEL 0.847, BayesDel 0.866, ClinPred 0.833), whereas the six-feature
+model reached only 0.626; the weak SGE result is therefore not explained
+by SGE labels being unrelated to pathogenicity. Within domains the model
+was near-random or threshold-degenerate: BRCT1 AUC was 0.495 with
+specificity 0, the FoldX-computable ordered-region subset had AUC 0.640
+versus 0.825 in non-computable variants, SGE BRCT AUC was 0.648 with
+false-positive rate 0.847, and SGE RING AUC was 0.845 but with
+false-positive rate 0.725 because most variants were called pathogenic;
+in the heterogeneous Other SGE group the model called all variants
+benign (sensitivity 0). By contrast, FoldX ΔΔG itself discriminated SGE
+LOF from FUNC with an AUC of 0.851 in the 154 computable variants. The
+model therefore fails where domain context is uninformative or where the
+threshold is applied within a domain; its overall AUC should not be read
+as within-domain biological discrimination; the independent functional
+data therefore refute the transportability implied by the internal
+estimate rather than merely attenuating it.
+
+The ablation analysis provides the clearest interpretation of the model.
+Removing the domain group reduced AUC to 0.751 and removing interface
+status reduced it to 0.816, whereas sequence features alone achieved an
+AUC of 0.696. Where a mutation occurs therefore matters more in this
+feature set than the substitution scores describing what it changes.
+This is biologically plausible for BRCA1/2, whose pathogenic missense
+variants concentrate in the RING, BRCT, BRC-repeat and DNA-binding
+regions, but it also means the model partly learns the geography of
+already-classified variants. Performance outside well-annotated domains
+should be interpreted cautiously, and domain annotation quality is a key
+determinant of transportability.
+
+Sequence substitution scores were useful but insufficient on their own:
+a sequence-only model achieved an AUC of 0.696, and removing the
+sequence group from the full model reduced AUC from 0.870 to 0.824.
+Structure-based stability (FoldX ΔΔG) could be computed for only 167
+ordered-region variants; on that matched subset it was the strongest
+single feature (AUC 0.830, Cohen's d = 1.091, versus same-subset
+BLOSUM62 AUC 0.659/d 0.577 and Grantham AUC 0.694/d 0.720). Because
+stability is undefined for the intrinsically disordered majority, it
+cannot serve as a genome-wide feature; sequence-based features are
+computable for every variant regardless of structure. The BLOSUM62
+matrix, developed in 1992 for sequence alignment, captures the
+fundamental constraint that positions under strong purifying selection
+tolerate fewer amino acid substitutions, and is computable for every
+variant. This principle, while well-established in evolutionary biology,
+has been underutilized in clinical variant interpretation pipelines that
+prioritize in silico predictors such as PolyPhen-2 and SIFT. Our results
+suggest that direct substitution matrix scores, which are fully
+transparent and computationally trivial, may serve as effective baseline
+features for variant classification.
+
+The convergence of domain context, protein-protein interface status and
+evolutionary conservation as the main signal sources supports an
+integrated model of variant interpretation in which mutations are
+evaluated by both the functional importance of the affected region and
+the evolutionary acceptability of the specific amino acid change. This
+aligns with ACMG/AMP practice, which already incorporates domain
+information (PM1) and computational evidence, but the present framework
+has not been calibrated as formal ACMG evidence and its weights remain
+research-grade proposals. The interface feature reflects annotated
+binding regions, including the BRCA2-DSS1 region (amino acids
+2481-2832){[}59{]}, rather than residue-level structural interfaces for
+every variant, and should be interpreted accordingly.
+
+These mechanistic explanations also delimit the scope of the findings.
+Several limitations should be considered. The 630-variant dataset is
+modest and enriched for well-reviewed variants; performance varied by
+gene and domain (BRCA1 AUC 0.896 vs BRCA2 0.824; BRCT1 0.495;
+FoldX-computable subset 0.640 vs non-computable 0.825) and was weaker
+externally (SGE AUC 0.626; 69 newly classified ClinVar variants AUC
+0.829, 95\% CI 0.719-0.926). On matched variants the model was
+outperformed by REVEL{[}52{]} (AUC 0.919), BayesDel{[}53{]} (0.974),
+ClinPred{[}54{]} (0.985) and AlphaMissense{[}51{]} (0.956); BayesDel and
+ClinPred were trained on ClinVar-derived data, so those two comparisons
+may include training-set overlap and cannot be regarded as independent
+validation. Calibration estimates are likely optimistic. External
+functional validation was confined to BRCA1 saturation genome editing;
+BRCA2 missense variants and other independent functional-label cohorts
+were not validated, and the 69-variant temporal set remains
+statistically imprecise. FoldX coverage remains 167/630 (26.5\%) and is
+strongly label- and domain-dependent. ClinVar labels may already
+incorporate computational evidence; submitter-level evidence codes were
+unavailable, although review-score distributions differed markedly
+between training variants (60.8\% expert-panel) and unique VUS (0.4\%).
+The feature set omits population allele frequency, splicing predictions,
+protein-language-model embeddings and functional assay data, and binary
+classification simplifies a spectrum of variant effects. VUS prediction
+extrapolates beyond the training distribution: predicted
+likely-pathogenic counts varied from 795 to 1,446 across the 2 x 2 model
+sensitivity analysis, and orthogonal validation showed weak enrichment
+--- SGE LOF accounted for 35/173 (20.2\%) of predicted likely-pathogenic
+versus 17/122 (13.9\%) of predicted likely-benign variants, and only 2
+of 69 newly classified ClinVar variants were in the VUS set (both
+concordant). Recent analyses of ClinVar reclassification rates provide
+context for this limited overlap {[}60{]}. VUS predictions are
+hypotheses for prioritisation, not calibrated clinical probabilities,
+and the model is not calibrated for ACMG evidence weighting; these
+predictions must not be used to assign ACMG/AMP evidence codes until
+validated against the ClinGen Sequence Variant Interpretation framework
+(Additional file 1: Supplementary Note 2). The pharmacogenomic analysis
+remains descriptive and cannot establish variant-drug-response
+associations (Additional file 1: Supplementary Note 1).
+
+GDSC2 contains no BRCA missense variants with olaparib response data, so
+it cannot validate the classifier; the exploratory analysis is confined
+to Additional file 1: Note 1, Additional file 1: Fig. S2 and Additional
+file 1: Table S5, and cell-line compensatory mechanisms such as
+reversion mutations{[}61-64{]} further limit pharmacogenomic inference.
+
+Threshold-based heuristic comparisons using BLOSUM62 and Grantham scores
+are reported in Additional file 1: Note 2 and are not substitutes for
+established predictors such as PROVEAN{[}65{]} or AlphaMissense{[}51{]}.
+
+\textbf{Comparison with AlphaMissense.} AlphaMissense (Cheng et al.,
+2023, Science){[}51{]} is a variant-effect predictor built on the
+AlphaFold protein structure architecture and fine-tuned with weak labels
+from human and primate population allele frequencies; ClinVar
+annotations were used primarily for calibration and evaluation, not as
+pathogenicity training labels. Official AlphaMissense predictions
+matched 621 of the 630 unique BRCA variants; the 9 unmatched variants
+were mostly start-codon substitutions. On the matched 621 variants,
+AlphaMissense achieved an AUC of 0.956, PR-AUC of 0.950, sensitivity of
+0.862 and specificity of 0.974 at the recommended threshold (score ≥
+0.564), with a Brier score of 0.063 (Additional file 1: Table S3);
+per-variant matched scores are in Additional file 11: Table S19. The
+primary six-feature model achieved an AUC of 0.874 ± 0.006, sensitivity
+of 0.690 and specificity of 0.900 on the same variants; adding review
+confidence gave an AUC of 0.887 ± 0.005, sensitivity of 0.713 and
+specificity of 0.902. AlphaMissense was therefore both more sensitive
+and more specific than the transparent model. This benchmark is
+descriptive, because the methods were developed with different label
+sources and calibration procedures, but it defines the current
+performance cost of restricting the model to six interpretable features.
+
+Future work should focus on the failure modes identified here: (i)
+external validation and functional calibration in independent cohorts,
+including saturation genome editing{[}50,66{]} and prospective or
+biobank-based reclassification{[}20,21{]}; (ii) prospective evaluation
+of VUS prioritisation against reclassification or functional assays; and
+(iii) integration of population-frequency, splicing and
+protein-language-model evidence. More broadly, these results argue that
+evaluations of variant classifiers should report domain-stratified and
+within-domain performance, external validation against independent
+functional labels, calibration, and direct comparison with established
+predictors alongside any internal cross-validation metric; internal AUC
+alone is an insufficient measure of transportability or clinical
+readiness.
+
+\subsection{Conclusions}\label{conclusions}
+
+In conclusion, this study defines three boundaries for structure-based
+and interpretable machine-learning classification of BRCA missense
+variants. First, structure-based stability is the strongest single
+feature where computable (AUC 0.830) but is undefined for most variants
+because structural coverage is limited to ordered domains. Second, a
+transparent six-feature model integrating substitution scores, domain
+context and interface annotation achieved an AUC of 0.870 in repeated
+position-grouped cross-validation (specificity 0.900, sensitivity
+0.678), but its apparent performance largely reflected between-domain
+differences in pathogenic prevalence rather than within-domain
+discrimination. Third, this internal performance did not translate into
+reliable external classification: discrimination was weak in BRCA1
+saturation genome editing (AUC 0.626, specificity 0.430) and modest in
+69 newly classified ClinVar variants (AUC 0.829), while REVEL{[}52{]},
+BayesDel{[}53{]}, ClinPred{[}54{]} and AlphaMissense{[}51{]} all
+outperformed the model on matched variants; FoldX ΔΔG itself
+discriminated SGE functional classes where computable (AUC 0.851).
+Accordingly, the contribution of this work is a transparent baseline and
+failure map, not a clinical classifier. Predictions for 5,238 unique
+BRCA1/2 VUS, including 795 predicted likely pathogenic by the primary
+model, remain a hypothesis-generating resource for functional testing
+and expert review, not calibrated clinical probabilities. These
+boundaries, together with the limitations noted in the Discussion,
+delimit the clinical scope of the findings. Future work should
+prioritise independent functional validation, prospective evaluation of
+VUS prioritisation, and integration of population-frequency and splicing
+evidence; variant-classifier studies should routinely report external
+validation, domain-stratified performance, calibration and
+established-predictor benchmarks.
+
+\subsection{Declarations}\label{declarations}
+
+\subsubsection{Ethics approval and consent to
+participate}\label{ethics-approval-and-consent-to-participate}
+
+Not applicable. This study used only publicly available, de-identified
+data from public repositories (ClinVar, TCGA, COSMIC, GDSC, AlphaFold
+DB, AlphaMissense and published saturation genome editing data). No
+human participants, human tissue, or animals were involved, and no
+identifiable personal data were accessed; therefore ethics approval and
+consent to participate were not required.
+
+\subsubsection{Consent for publication}\label{consent-for-publication}
+
+Not applicable. This manuscript contains no individual person's data in
+any form.
+
+\subsubsection{Availability of data and
+materials}\label{availability-of-data-and-materials}
+
+All datasets used in this study are publicly available: ClinVar variant
+annotations (https://www.ncbi.nlm.nih.gov/clinvar/, snapshot downloaded
+24 May 2026; latest record LastEvaluated 15 May 2026; temporal
+validation used the variant\_summary release downloaded 15 December
+2026); BRCA1 saturation genome editing functional data from Findlay et
+al.{[}50{]}; TCGA pan-cancer mutation calls (MC3 pipeline, GDC); COSMIC
+(https://cancer.sanger.ac.uk/cosmic); GDSC2 pharmacogenomic data
+(https://www.cancerrxgene.org/, release 8.4); AlphaFold Protein
+Structure Database (https://alphafold.ebi.ac.uk/, UniProt P38398 and
+P51587); and official AlphaMissense predictions
+(https://storage.googleapis.com/dm\_alphamissense/, hg38 release).
+Processed data files and source tables underlying all figures and tables
+are provided in Additional file 1 (Tables S1--S34; large Tables S1, S2,
+S9, S11, S12, S14, S19, S21, S22, S32 and S34 are supplied as
+machine-readable Additional files 2--12). The public GitHub repository
+(https://github.com/tjogzt/PARPiresist\_StructBiomarker) at tag v1.2.0
+(commit 97c32a4f6aaf093e5a2163bd3ea9a9ec4461c2cc) and its Zenodo archive
+(version DOI https://doi.org/10.5281/zenodo.25479134; concept DOI
+https://doi.org/10.5281/zenodo.25445493) contain the analysis code,
+configuration, data dictionary, software environment, run order,
+provenance documentation and bundled frozen curated inputs. Generated
+outputs are regenerated by the documented pipeline and are not part of
+the archived source snapshot; the raw ClinVar snapshot, comparator score
+caches and FoldX 5.1 engine are obtained from their original sources as
+documented. The frozen curated ClinVar table used for label construction
+is archived in release v1.2.0; its raw-snapshot-to-curated derivation
+documentation will be provided in repository release v1.2.1 (see
+Methods).
+
+\subsubsection{Code availability}\label{code-availability}
+
+The standardized analysis code for variant curation, FoldX stability
+prediction, machine learning, pharmacogenomic analysis, external
+validation, calibration, subgroup and comparator analyses, and figure
+and table generation is available in the public GitHub repository
+(https://github.com/tjogzt/PARPiresist\_StructBiomarker) at tag v1.2.0
+(commit 97c32a4f6aaf093e5a2163bd3ea9a9ec4461c2cc) and archived at Zenodo
+under the version DOI https://doi.org/10.5281/zenodo.25479134 (concept
+DOI https://doi.org/10.5281/zenodo.25445493). The v1.2.0 release
+includes the standardized scripts 01--40, centralized configuration,
+data dictionary, workflow and provenance documentation, input manifest,
+exact software versions, seed definitions (30 seeds: 49 and 1--29) and
+bundled frozen curated inputs with SHA-256 checksums. FoldX 5.1 itself
+is not redistributed; calling scripts and frozen per-variant BuildModel
+output tables are included. Earlier pre-dedup analysis files are
+retained only as history and are not part of the current analysis.
+
+\subsubsection{Competing interests}\label{competing-interests}
+
+The authors declare no competing interests related to this work.
+
+\subsubsection{Funding}\label{funding}
+
+This work was supported by the National Natural Science Foundation of
+China (Grant Nos. 82403759 to C.X., 82403616 to Y.W., and 82403469 to
+Q.S.).
+
+\subsubsection{Authors' contributions}\label{authors-contributions}
+
+Qingqing Mo (first author): Conceptualization, Investigation, Writing --
+original draft. Pingbo Chen: Resources, Validation, Writing -- review \&
+editing. Cheng Xu: Formal analysis, Funding acquisition, Writing --
+review \& editing. Ya Wang: Resources, Funding acquisition, Writing --
+review \& editing. Ting Hu: Resources, Data curation, Writing -- review
+\& editing. Qian Sun: Software, Formal analysis, Funding acquisition.
+Tao Zhu (corresponding author): Conceptualization, Methodology,
+Supervision. All authors reviewed and approved the final version.
+
+\subsubsection{Acknowledgements}\label{acknowledgements}
+
+The authors thank the ClinGen BRCA1/2 Variant Curation Expert Panel and
+all ClinVar submitters for making variant interpretations publicly
+available. We acknowledge the AlphaFold team and the EMBL-EBI for
+providing open access to predicted protein structures. GDSC data were
+generated by the Wellcome Sanger Institute and are available under open
+access terms. Computational resources were provided by Tongji Hospital,
+Tongji Medical College, Huazhong University of Science and Technology.
+
+\subsection{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Kuchenbaecker KB, Hopper JL, Barnes DR, Phillips KA, Mooij TM,
+  Roos-Blom MJ, et al.~Risks of Breast, Ovarian, and Contralateral
+  Breast Cancer for BRCA1 and BRCA2 Mutation Carriers. JAMA.
+  2017;317(23):2402-2416.
+\item
+  King MC, Marks JH, Mandell JB, New York Breast Cancer Study Group.
+  Breast and ovarian cancer risks due to inherited mutations in BRCA1
+  and BRCA2. Science. 2003;302(5645):643-646.
+\item
+  Chen S, Parmigiani G. Meta-analysis of BRCA1 and BRCA2 penetrance. J
+  Clin Oncol. 2007;25(11):1329-1333.
+\item
+  Mavaddat N, Peock S, Frost D, Ellis S, Platte R, Fineberg E, et
+  al.~Cancer risks for BRCA1 and BRCA2 mutation carriers: results from
+  prospective analysis of EMBRACE. J Natl Cancer Inst.
+  2013;105(11):812-822.
+\item
+  Antoniou A, Pharoah PDP, Narod S, Risch HA, Eyfjord JE, Hopper JL, et
+  al.~Average risks of breast and ovarian cancer associated with BRCA1
+  or BRCA2 mutations detected in case Series unselected for family
+  history: a combined analysis of 22 studies. Am J Hum Genet.
+  2003;72(5):1117-1130.
+\item
+  Easton DF, Pharoah PDP, Antoniou AC, Tischkowitz M, Tavtigian SV,
+  Nathanson KL, et al.~Gene-panel sequencing and the prediction of
+  breast-cancer risk. N Engl J Med. 2015;372(23):2243-2257.
+\item
+  Narod SA, Foulkes WD. BRCA1 and BRCA2: 1994 and beyond. Nat Rev
+  Cancer. 2004;4(9):665-676.
+\item
+  Welcsh PL, King MC. BRCA1 and BRCA2 and the genetics of breast and
+  ovarian cancer. Hum Mol Genet. 2001;10(7):705-713.
+\item
+  Venkitaraman AR. Functions of BRCA1 and BRCA2 in the biological
+  response to DNA damage. J Cell Sci. 2001;114(Pt 20):3591-3598.
+\item
+  Moynahan ME. The cancer connection: BRCA1 and BRCA2 tumor suppression
+  in mice and humans. Oncogene. 2002;21(58):8994-9007.
+\item
+  Fong PC, Boss DS, Yap TA, Tutt A, Wu P, Mergui-Roelvink M, et
+  al.~Inhibition of poly(ADP-ribose) polymerase in tumors from BRCA
+  mutation carriers. N Engl J Med. 2009;361(2):123-134.
+\item
+  Ledermann J, Harter P, Gourley C, Friedlander M, Vergote I, Rustin G,
+  et al.~Olaparib maintenance therapy in platinum-sensitive relapsed
+  ovarian cancer. N Engl J Med. 2012;366(15):1382-1392.
+\item
+  Moore K, Colombo N, Scambia G, Kim BG, Oaknin A, Friedlander M, et
+  al.~Maintenance Olaparib in Patients with Newly Diagnosed Advanced
+  Ovarian Cancer. N Engl J Med. 2018;379(26):2495-2505.
+\item
+  Richards S, Aziz N, Bale S, Bick D, Das S, Gastier-Foster J, et
+  al.~Standards and guidelines for the interpretation of sequence
+  variants: a joint consensus recommendation of the American College of
+  Medical Genetics and Genomics and the Association for Molecular
+  Pathology. Genet Med. 2015;17(5):405-424.
+\item
+  Li MM, Datto M, Duncavage EJ, Kulkarni S, Lindeman NI, Roy S, et
+  al.~Standards and Guidelines for the Interpretation and Reporting of
+  Sequence Variants in Cancer: A Joint Consensus Recommendation of the
+  Association for Molecular Pathology, American Society of Clinical
+  Oncology, and College of American Pathologists. J Mol Diagn.
+  2017;19(1):4-23.
+\item
+  Tavtigian SV, Greenblatt MS, Harrison SM, Nussbaum RL, Prabhu SA,
+  Boucher KM, et al.~Modeling the ACMG/AMP variant classification
+  guidelines as a Bayesian classification framework. Genet Med.
+  2018;20(9):1054-1060.
+\item
+  Parsons MT, de la Hoya M, Richardson ME, Tudini E, Anderson M,
+  Berkofsky-Fessler W, et al.~Evidence-based recommendations for
+  gene-specific ACMG/AMP variant classification from the ClinGen ENIGMA
+  BRCA1 and BRCA2 Variant Curation Expert Panel. Am J Hum Genet.
+  2024;111(9):2044-2058.
+\item
+  Plon SE, Eccles DM, Easton D, Foulkes WD, Genuardi M, Greenblatt MS,
+  et al.~Sequence variant classification and reporting: recommendations
+  for improving the interpretation of cancer susceptibility genetic test
+  results. Hum Mutat. 2008;29(11):1282-1291.
+\item
+  Parsons MT, Tudini E, Li H, Hahnen E, Wappenschmidt B, Feliubadaló L,
+  et al.~Large scale multifactorial likelihood quantitative analysis of
+  BRCA1 and BRCA2 variants: An ENIGMA resource to support clinical
+  variant classification. Hum Mutat. 2019;40(9):1557-1578.
+\item
+  Mersch J, Brown N, Pirzadeh-Miller S, Mundt E, Cox HC, Brown K, et
+  al.~Prevalence of Variant Reclassification Following Hereditary Cancer
+  Genetic Testing. JAMA. 2018;320(12):1266-1274.
+\item
+  Slavin TP, Van Tongeren LR, Behrendt CE, Solomon I, Rybak C, Nehoray
+  B, et al.~Prospective Study of Cancer Genetic Variants: Variation in
+  Rate of Reclassification by Ancestry. J Natl Cancer Inst.
+  2018;110(10):1059-1066.
+\item
+  Aljarf R, Shen M, Pires DEV, Ascher DB. Understanding and predicting
+  the functional consequences of missense mutations in BRCA1 and BRCA2.
+  Sci Rep.~2022;12:10458.
+\item
+  Schymkowitz J, Borg J, Stricher F, Nys R, Rousseau F, Serrano L. The
+  FoldX web server: an online force field. Nucleic Acids Res.
+  2005;33(Web Server issue):W382-W388.
+\item
+  Rodrigues CH, Pires DE, Ascher DB. DynaMut: predicting the impact of
+  mutations on protein conformation, flexibility and stability. Nucleic
+  Acids Res. 2018;46(W1):W350-W355.
+\item
+  Guerois R, Nielsen JE, Serrano L. Predicting changes in the stability
+  of proteins and protein complexes: a study of more than 1000
+  mutations. J Mol Biol. 2002;320(2):369-387.
+\item
+  Capriotti E, Fariselli P, Casadio R. I-Mutant2.0: predicting stability
+  changes upon mutation from the protein sequence or structure. Nucleic
+  Acids Res. 2005;33(Web Server issue):W306-W310.
+\item
+  Miosge LA, Field MA, Sontani Y, Cho V, Johnson S, Palkova A, et
+  al.~Comparison of predicted and actual consequences of missense
+  mutations. Proc Natl Acad Sci U S A. 2015;112(37):E5189-E5198.
+\item
+  Ferrer-Costa C, Orozco M, de la Cruz X. Sequence-based prediction of
+  pathological mutations. Proteins. 2004;57(4):811-819.
+\item
+  Thusberg J, Olatubosun A, Vihinen M. Performance of mutation
+  pathogenicity prediction methods on missense variants. Hum Mutat.
+  2011;32(4):358-368.
+\item
+  Wu LC, Wang ZW, Tsan JT, Spillman MA, Phung A, Xu XL, et
+  al.~Identification of a RING protein that can interact in vivo with
+  the BRCA1 gene product. Nat Genet. 1996;14(4):430-440.
+\item
+  Brzovic PS, Rajagopal P, Hoyt DW, King MC, Klevit RE. Structure of a
+  BRCA1-BARD1 heterodimeric RING-RING complex. Nat Struct Biol.
+  2001;8(10):833-837.
+\item
+  Williams RS, Green R, Glover JN. Crystal structure of the BRCT repeat
+  region from the breast cancer-associated protein BRCA1. Nat Struct
+  Biol. 2001;8(10):838-842.
+\item
+  Lee MS, Green R, Marsillac SM, Coquelle N, Williams RS, Yeung T, et
+  al.~Comprehensive analysis of missense variations in the BRCT domain
+  of BRCA1 by structural and functional assays. Cancer Res.
+  2010;70(12):4880-4890.
+\item
+  Manke IA, Lowery DM, Nguyen A, Yaffe MB. BRCT repeats as
+  phosphopeptide-binding modules involved in protein targeting. Science.
+  2003;302(5645):636-639.
+\item
+  Chen PL, Chen CF, Chen Y, Xiao J, Sharp ZD, Lee WH. The BRC repeats in
+  BRCA2 are critical for RAD51 binding and resistance to methyl
+  methanesulfonate treatment. Proc Natl Acad Sci U S A.
+  1998;95(9):5287-5292.
+\item
+  Pellegrini L, Yu DS, Lo T, Anand S, Lee M, Blundell TL, et
+  al.~Insights into DNA recombination from the structure of a
+  RAD51-BRCA2 complex. Nature. 2002;420(6913):287-293.
+\item
+  Jumper J, Evans R, Pritzel A, Green T, Figurnov M, Ronneberger O, et
+  al.~Highly accurate protein structure prediction with AlphaFold.
+  Nature. 2021;596(7873):583-589.
+\item
+  Varadi M, Anyango S, Deshpande M, Nair S, Natassia C, Yordanova G, et
+  al.~AlphaFold Protein Structure Database: massively expanding the
+  structural coverage of protein-sequence space with high-accuracy
+  models. Nucleic Acids Res. 2022;50(D1):D439-D444.
+\item
+  Iorio F, Knijnenburg TA, Vis DJ, Bignell GR, Menden MP, Schubert M, et
+  al.~A Landscape of Pharmacogenomic Interactions in Cancer. Cell.
+  2016;166(3):740-754.
+\item
+  Ellrott K, Bailey MH, Saksena G, Covington KR, Kandoth C, Stewart C,
+  et al.~Scalable Open Science Approach for Mutation Calling of Tumor
+  Exomes Using Multiple Genomic Pipelines. Cell Syst.
+  2018;6(3):271-281.e7.
+\item
+  Tate JG, Bamford S, Jubb HC, Sondka Z, Beare DM, Bindal N, et
+  al.~COSMIC: the Catalogue Of Somatic Mutations In Cancer. Nucleic
+  Acids Res. 2019;47(D1):D941-D947.
+\item
+  Landrum MJ, Lee JM, Benson M, Brown G, Chao C, Chitipiralla S, et
+  al.~ClinVar: public archive of interpretations of clinically relevant
+  variants. Nucleic Acids Res. 2016;44(D1):D862-D868.
+\item
+  Landrum MJ, Lee JM, Benson M, Brown GR, Chao C, Chitipiralla S, et
+  al.~ClinVar: improving access to variant interpretations and
+  supporting evidence. Nucleic Acids Res. 2018;46(D1):D1062-D1067.
+\item
+  Yang H, Jeffrey PD, Miller J, Kinnucan E, Sun Y, Thoma NH, et
+  al.~BRCA2 function in DNA binding and recombination from a
+  BRCA2-DSS1-ssDNA structure. Science. 2002;297(5588):1837-1848.
+\item
+  Pejaver V, Byrne AB, Feng BJ, Pagel KA, Mooney SD, Karchin R, et
+  al.~Calibration of computational tools for missense variant
+  pathogenicity classification and ClinGen recommendations for PP3/BP4
+  criteria. Am J Hum Genet. 2022;109(12):2163-2177.
+\item
+  Bergquist T, Stenton SL, Nadeau EAW, Byrne AB, Greenblatt MS, Harrison
+  SM, et al.~Calibration of additional computational tools expands
+  ClinGen recommendation options for variant classification with PP3/BP4
+  criteria. Genet Med. 2025;27(6):101402.
+\item
+  Stenton SL, Pejaver V, Bergquist T, Biesecker LG, Byrne AB, Nadeau
+  EAW, et al.~Assessment of the evidence yield for the calibrated
+  PP3/BP4 computational recommendations. Genet Med. 2024;26(11):101213.
+\item
+  Chen T, Guestrin C. XGBoost: a scalable tree boosting system. In:
+  Proceedings of the 22nd ACM SIGKDD International Conference on
+  Knowledge Discovery and Data Mining. New York: ACM; 2016. p.~785-794.
+\item
+  Chen T, He T, Benesty M, Khotilovich V, Tang Y, Cho H, et al.~xgboost:
+  Extreme Gradient Boosting. R package version 1.7.6.1. 2023.
+  https://CRAN.R-project.org/package=xgboost. Accessed 20 Dec 2026.
+\item
+  Findlay GM, Daza RM, Martin B, Zhang MD, Leith AP, Gasperini M, et
+  al.~Accurate classification of BRCA1 variants with saturation genome
+  editing. Nature. 2018;562(7726):217-222.
+\item
+  Cheng J, Novati G, Pan J, Bycroft C, Žemgulytė A, Applebaum T, et
+  al.~Accurate proteome-wide missense variant effect prediction with
+  AlphaMissense. Science. 2023;381:eadg7492.
+\item
+  Ioannidis NM, Rothstein JH, Pejaver V, Middha S, McDonnell SK, Baheti
+  S, et al.~REVEL: An Ensemble Method for Predicting the Pathogenicity
+  of Rare Missense Variants. Am J Hum Genet. 2016;99(4):877-885.
+\item
+  Feng BJ. PERCH: A Unified Framework for Disease Gene Prioritization.
+  Hum Mutat. 2017;38(3):243-251.
+\item
+  Alirezaie N, Kernohan KD, Hartley T, Majewski J, Hocking TD. ClinPred:
+  Prediction Tool to Identify Disease-Relevant Nonsynonymous
+  Single-Nucleotide Variants. Am J Hum Genet. 2018;103(4):474-483.
+\item
+  Xin J, Mark A, Afrasiabi C, Tsueng G, Juchler M, Gopal N, et
+  al.~High-performance web services for querying gene and variant
+  annotation. Genome Biol. 2016;17:91.
+\item
+  Liu X, Li C, Mou C, Dong Y, Tu Y. dbNSFP v4: a comprehensive database
+  of transcript-specific functional predictions and annotations for
+  human nonsynonymous and splice-site SNVs. Genome Med. 2020;12:103.
+\item
+  Frazer J, Notin P, Dias M, Gomez A, Min JK, Brock K, et al.~Disease
+  variant prediction with deep generative models of evolutionary data.
+  Nature. 2021;599(7883):91-95.
+\item
+  Rowling PJE, Cook R, Itzhaki LS. Toward classification of BRCA1
+  missense variants using a biophysical approach. J Biol Chem.
+  2010;285(26):20080-20087.
+\item
+  Marston NJ, Richards WJ, Hughes D, Bertwistle D, Marshall CJ, Ashworth
+  A. Interaction between the product of the breast cancer susceptibility
+  gene BRCA2 and DSS1, a protein functionally conserved from yeast to
+  mammals. Mol Cell Biol. 1999;19(7):4633-4642.
+\item
+  Walsh N, Heron EA. Profiling the reclassification rates and directions
+  for germline single nucleotide variants in the ClinVar database. Genet
+  Med. 2026:102797.
+\item
+  Edwards SL, Brough R, Lord CJ, Natrajan R, Vatcheva R, Levine DA, et
+  al.~Resistance to therapy caused by intragenic deletion in BRCA2.
+  Nature. 2008;451(7182):1111-1115.
+\item
+  Sakai W, Swisher EM, Karlan BY, Agarwal MK, Higgins J, Friedman C, et
+  al.~Secondary mutations as a mechanism of cisplatin resistance in
+  BRCA2-mutated cancers. Nature. 2008;451(7182):1116-1120.
+\item
+  Norquist B, Wurz KA, Pennil CC, Garcia R, Gross J, Sakai W, et
+  al.~Secondary somatic mutations restoring BRCA1/2 predict chemotherapy
+  resistance in hereditary ovarian carcinomas. J Clin Oncol.
+  2011;29(22):3008-3015.
+\item
+  Lord CJ, Ashworth A. Mechanisms of resistance to therapies targeting
+  BRCA-mutant cancers. Nat Med. 2013;19(11):1381-1388.
+\item
+  Choi Y, Sims GE, Murphy S, Miller JR, Chan AP. Predicting the
+  functional effect of amino acid substitutions and indels. PLoS One.
+  2012;7:e46688.
+\item
+  Starita LM, Young DL, Islam M, Kitzman JO, Gullingsrud J, Hause RJ, et
+  al.~Massively Parallel Functional Analysis of BRCA1 RING Domain
+  Variants. Genetics. 2015;200(2):413-422.
+\end{enumerate}
+
+\subsection{Figure Legends}\label{figure-legends}
+
+\textbf{Figure 1. Initial discovery cohort (172 BRCA missense
+variants).} (A) Variant counts by pathogenicity class among the 172 BRCA
+missense variants with definitive ClinVar annotations (46 pathogenic, 54
+likely pathogenic, 72 benign/likely benign; TCGA pan-cancer and COSMIC).
+(B) Distribution of variants across BRCA1 (n=54) and BRCA2 (n=118). (C)
+Variant counts by protein domain annotation (BRCT 6, RING 4, BRC 39, DBD
+20, other 103). This 172-variant cohort was used to discover the
+structural coverage limitation; it is distinct from the 630-variant
+primary classification cohort reported in Fig. 4 and Table 2. Source
+data: TCGA MC3, COSMIC, ClinVar (see Methods).
+
+\textbf{Figure 2. BRCA1 and BRCA2 domain architecture.} (A) BRCA1 domain
+structure showing the RING finger (BARD1-binding region), BRCT1, BRCT2
+and coiled-coil intervals. (B) BRCA2 domain structure showing the eight
+BRC repeats and the DNA-binding domain (OB1-OB3). Functional domains
+were annotated from UniProt (Additional file 1: Table S8). These
+boundaries define the domain-context and interface features used in the
+six-feature model.
+
+\textbf{Figure 3. FoldX stability changes (ΔΔG) for the 11 structurally
+mappable BRCA missense variants.} Each point represents the FoldX 5.1
+ΔΔG (kcal/mol) for a variant in an experimentally solved domain: BRCA1
+BRCT (PDB 1JNX, n=6), BRCA1 RING (PDB 1JM7, n=4), and BRCA2 BRC4 (PDB
+1N0W, n=1). Ten of the eleven variants are annotated pathogenic or
+likely pathogenic (filled symbols); the single benign variant
+(p.Leu1800Val) is shown with an open symbol. The severe pathogenic
+enrichment among structurally mappable variants illustrates the
+structural coverage and ascertainment bias that limit structure-based
+stability prediction in this initial cohort; when the FoldX calculation
+was extended to the expanded 630-variant cohort, 167 ordered-region
+variants were computable and achieved AUC 0.830 (95\% bootstrap CI
+0.761--0.890; Cohen's d = 1.091).
+
+\textbf{Figure 4. Six-feature XGBoost classification of 630 deduplicated
+BRCA1/2 missense variants.} (a) Out-of-fold ROC curve for the primary
+six-feature model at seed 49 (pooled AUC 0.864); repeated 30-seed
+position-grouped 5-fold CV gave mean AUC 0.870 ± 0.006, sensitivity
+0.678 and specificity 0.900 at the 0.5 threshold with pathogenic as the
+positive class. (b) Distribution of seed-level mean AUC across the 30
+repeated cross-validation seeds for the six-feature primary model and
+the seven-feature model that adds ClinVar review confidence (sensitivity
+analysis; mean 0.879 ± 0.007); centre line, median; box, interquartile
+range. (c) Gain-based feature importance in the six-feature model
+trained on all 630 variants. (d) Feature-group ablation AUC (mean and
+2.5th--97.5th percentiles across 30 seed-level means). Review confidence
+was excluded from the primary model.
+
+\subsection{Additional file 1: Figure
+legends}\label{additional-file-1-figure-legends}
+
+\textbf{Additional file 1: Fig. S1. Quality control of variant
+curation.} Flow of the initial 234-variant compilation through exclusion
+of 44 synonymous variants (e.g., p.N2119N, p.L668L; 190 remaining),
+removal of 18 duplicate or non-unique entries, and gene/annotation
+verification, yielding the final 172-variant analytical cohort (100
+pathogenic/likely pathogenic, 72 benign/likely benign).
+
+\textbf{Additional file 1: Fig. S2. GDSC2 olaparib sensitivity: scarcity
+of BRCA-mutant cell lines with drug response data.} (a) Box plot of
+olaparib IC50 values (μM) for the 4 BRCA truncating-mutant
+(frameshift/nonsense) cell lines with usable IC50 values vs 143
+wild-type cell lines from the GDSC2 pharmacogenomic database; usable was
+defined across all analyses as finite IC50 ≤100 μM. The 4 mutant lines
+had median 24.1 μM; the 143 wild-type lines had median 16.1 μM (IQR
+8.1-21.3 μM). Of 534 wild-type lines, 234 had finite IC50 values, 91
+exceeded 100 μM (62 of them \textgreater1000 μM), and 143 were usable.
+(b) Bar chart of cell lines with usable IC50 values for each group,
+emphasizing the extreme scarcity of BRCA-mutant lines (n=4). Four of the
+8 truncating-mutant lines had usable IC50 values; the other four are not
+plotted.
+
+\textbf{Additional file 1: Fig. S3. Calibration of the six-feature
+model.} Reliability curve for the 630 deduplicated BRCA1/2 variants
+using seed-mean out-of-fold probabilities from 30 repeated
+position-grouped 5-fold seeds. Points show observed fraction pathogenic
+(with Wilson 95\% CI) against mean predicted probability in 10
+equal-frequency bins; the dashed line is perfect calibration.
+Calibration intercept 0.025, slope 1.040, expected calibration error
+0.057, Brier score 0.133. These calibration estimates are likely
+optimistic because no independent calibration set exists. Source data
+are in Additional file 1: Table S23.
+
+\textbf{Additional file 1: Fig. S4. External validation of the
+six-feature model.} Receiver operating characteristic curves for the
+frozen six-feature model in (left) 1,508 non-overlapping BRCA1
+saturation genome editing variants (1,255 functional, 253
+loss-of-function; AUC 0.626) and (right) 69 BRCA1/2 variants newly
+classified in ClinVar after 2026-05-15 and absent from the 630-variant
+training set (48 pathogenic/likely pathogenic, 21 benign/likely benign;
+AUC 0.829). Source data are in Additional file 1: Table S20 and
+Additional file 12: Table S22.
+
+\subsection{Additional files}\label{additional-files}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Additional file 1} (file: \texttt{Additional\_file\_1.pdf})
+  --- \textbf{Title:} Supplementary Notes, Figures and Tables S1--S34.
+  \textbf{Description:} Single PDF containing the S-number mapping,
+  Supplementary Notes 1--3, Figures S1--S4, and Tables S1--S34 in
+  ascending S-number order (14 pages; 11 large tables S1, S2, S9, S11,
+  S12, S14, S19, S21, S22, S32 and S34 are CSV-only with
+  captions/pointers at their numbered positions; Additional files
+  2--12).
+\item
+  \textbf{Additional file 2} (file:
+  \texttt{Additional\_file\_2\_Table\_S12\_VUS\_predictions.csv}) ---
+  \textbf{Title:} Table S12: per-variant VUS predictions (n = 5,238).
+  \textbf{Description:} Machine-readable CSV of primary six-feature and
+  three sensitivity-model probabilities/classes for 5,238 unique BRCA1/2
+  variants of uncertain significance.
+\item
+  \textbf{Additional file 3} (file:
+  \texttt{Additional\_file\_3\_Table\_S21\_SGE\_variant\_predictions.csv})
+  --- \textbf{Title:} Table S21: SGE variant predictions (n = 1,837).
+  \textbf{Description:} Machine-readable CSV of BRCA1 saturation genome
+  editing functional classes, frozen features and six-feature
+  predictions for 1,837 unique protein variants.
+\item
+  \textbf{Additional file 4} (file:
+  \texttt{Additional\_file\_4\_Table\_S32\_FoldX\_SGE\_variant\_predictions.csv})
+  --- \textbf{Title:} Table S32: FoldX-on-SGE variant predictions (n =
+  154). \textbf{Description:} Machine-readable CSV of the 154 SGE
+  variants with FoldX ΔΔG/SD, functional classes and six-feature
+  predictions; all are training-overlap variants.
+\item
+  \textbf{Additional file 5} (file:
+  \texttt{Additional\_file\_5\_Table\_S34\_SGE\_variant\_comparator\_scores.csv})
+  --- \textbf{Title:} Table S34: SGE comparator scores (n = 1,508).
+  \textbf{Description:} Machine-readable CSV of AlphaMissense
+  (official), REVEL, BayesDel and ClinPred scores and primary
+  six-feature probabilities for the 1,508-variant primary SGE set.
+\item
+  \textbf{Additional file 6} (file:
+  \texttt{Additional\_file\_6\_Table\_S1\_variant\_list.csv}) ---
+  \textbf{Title:} Table S1: initial analytical cohort (n = 172).
+  \textbf{Description:} Machine-readable CSV of the 172-variant initial
+  discovery cohort: gene, mutation, position, domain, ClinVar class and
+  FoldX ΔΔG/SD.
+\item
+  \textbf{Additional file 7} (file:
+  \texttt{Additional\_file\_7\_Table\_S2\_features\_630.csv}) ---
+  \textbf{Title:} Table S2: 630-variant feature matrix.
+  \textbf{Description:} Machine-readable CSV of the full frozen feature
+  matrix for the 630 unique high-confidence BRCA1/2 variants, including
+  labels and ClinVar metadata.
+\item
+  \textbf{Additional file 8} (file:
+  \texttt{Additional\_file\_8\_Table\_S9\_ClinVar\_ID\_mapping.csv}) ---
+  \textbf{Title:} Table S9: ClinVar ID mapping and deduplication audit.
+  \textbf{Description:} Machine-readable CSV of the ClinVar
+  record-to-unique-protein-variant mapping and deduplication audit for
+  BRCA630 and PanGene797.
+\item
+  \textbf{Additional file 9} (file:
+  \texttt{Additional\_file\_9\_Table\_S11\_FoldX\_BuildModel\_ordered.csv})
+  --- \textbf{Title:} Table S11: FoldX BuildModel ordered-region
+  results. \textbf{Description:} Machine-readable CSV of the 169
+  ordered-region FoldX BuildModel candidates (167 successful, 2 failed),
+  with annotations and failure notes.
+\item
+  \textbf{Additional file 10} (file:
+  \texttt{Additional\_file\_10\_Table\_S14\_repeated\_CV\_per\_fold.csv})
+  --- \textbf{Title:} Table S14: repeated-CV per-fold metrics.
+  \textbf{Description:} Machine-readable CSV of per-fold metrics for 30
+  seeds × 6 models (BRCA630, pan-gene797, AlphaMissense-matched621;
+  six/seven features).
+\item
+  \textbf{Additional file 11} (file:
+  \texttt{Additional\_file\_11\_Table\_S19\_AlphaMissense\_matched621.csv})
+  --- \textbf{Title:} Table S19: AlphaMissense matched-621 per-variant
+  scores. \textbf{Description:} Machine-readable CSV of AlphaMissense
+  scores/classes and annotations for the 621 unique matched variants.
+\item
+  \textbf{Additional file 12} (file:
+  \texttt{Additional\_file\_12\_Table\_S22\_new\_ClinVar\_predictions.csv})
+  --- \textbf{Title:} Table S22: new ClinVar variants after 2026-05-15
+  (n = 69). \textbf{Description:} Machine-readable CSV of 69 newly
+  classified BRCA1/2 variants absent from the 630 training set, with
+  annotations and six-feature predictions.
+\end{itemize}
+
+\end{document}

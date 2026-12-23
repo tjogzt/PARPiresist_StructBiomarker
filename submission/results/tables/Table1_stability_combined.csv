@@ -1,0 +1,12 @@
+Gene,Domain,HGVS,Position,FoldX ddG (kcal/mol),ClinVar Classification,PDB
+BRCA1,RING,p.R7C,7,0.62,Likely Pathogenic,1JM7
+BRCA1,RING,p.E9Q,9,0.27,Likely Pathogenic,1JM7
+BRCA1,RING,p.L30F,30,2.44,Pathogenic,1JM7
+BRCA1,RING,p.Q60H,60,0.58,Pathogenic,1JM7
+BRCA1,BRCT,p.V1653E,1653,5.26,Likely Pathogenic,1JNX
+BRCA1,BRCT,p.R1670T,1670,0.05,Likely Pathogenic,1JNX
+BRCA1,BRCT,p.V1688L,1688,0.003,Likely Pathogenic,1JNX
+BRCA1,BRCT,p.P1749S,1749,4.83,Likely Pathogenic,1JNX
+BRCA1,BRCT,p.G1788V,1788,14.79,Pathogenic,1JNX
+BRCA1,BRCT,p.L1800V,1800,0.47,Benign,1JNX
+BRCA2,BRC,p.K1541E,1541,1.02,Pathogenic,1N0W

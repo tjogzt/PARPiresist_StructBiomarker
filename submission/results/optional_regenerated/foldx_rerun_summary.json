@@ -1,0 +1,68 @@
+{
+  "foldx_engine": {
+    "binary": "archive/legacy_project/tools/foldx/foldx_20261231",
+    "sha256": "3d2a9e588dd138f7a45978d5e52bc24f468aa4a76b9a77732fdd18f8ccd0b479",
+    "file_type": "Mach-O 64-bit x86_64, FoldX 5.1 (c); executed on arm64 via macOS Rosetta",
+    "bundled_in_submission": false,
+    "1JNX_Repair.pdb": {
+      "sha256": "5ee2b866f9a558ca787521595206cf385fe978107374761804df8b8f06a2a4ca",
+      "generated_by": "FoldX 5.1 RepairPDB from archived/raw PDB",
+      "raw_pdb_sha256": "8d932403fc31e533592d59c51e65b251c74069a3a4c9aaf4b6d16ae95cf9d1c5"
+    },
+    "1JM7_Repair.pdb": {
+      "sha256": "a87685339db1904e004c26e3f6f98851a3b27bf03239e7a080a226f2a4124a97",
+      "generated_by": "FoldX 5.1 RepairPDB from archived/raw PDB",
+      "raw_pdb_sha256": "3fd809e8b2dd9f0d0b9af68ebd00efed44745e6c5e966c0012420ce85f5cf8d7"
+    },
+    "1N0W_Repair.pdb": {
+      "sha256": "0271f8071d4a397ee277dd544fd87e730b001074c6d2b9633bed78abd7a2b56e",
+      "generated_by": "FoldX 5.1 RepairPDB from archived/raw PDB",
+      "raw_pdb_sha256": "f8840de3908376e72872e14478dbd86e7c36be321b6cfc0781428ff8d82cc2e6"
+    }
+  },
+  "comparison": {
+    "ordered_644": {
+      "rows_rerun": 169,
+      "rows_frozen": 169,
+      "status_rerun": {
+        "ok": 167,
+        "no_average_rc255": 2
+      },
+      "status_frozen": {
+        "ok": 167,
+        "no_average_rc255": 2
+      },
+      "matched_keys": 169,
+      "status_identical": true,
+      "ok_n": 167,
+      "max_abs_ddg_difference_kcal_per_mol": 0.006180000000000074,
+      "mean_abs_ddg_difference_kcal_per_mol": 3.700598802395254e-05,
+      "max_abs_sd_difference": 0.012008050000000001
+    },
+    "initial_172": {
+      "rows_rerun": 11,
+      "rows_frozen": 11,
+      "status_rerun": {
+        "ok": 11
+      },
+      "status_frozen": {
+        "ok": 11
+      },
+      "matched_keys": 11,
+      "status_identical": true,
+      "ok_n": 11,
+      "max_abs_ddg_difference_kcal_per_mol": 0.0,
+      "mean_abs_ddg_difference_kcal_per_mol": 0.0,
+      "max_abs_sd_difference": 0.0
+    }
+  },
+  "run": {
+    "script": "submission/scripts/09_run_foldx_buildmodel.py",
+    "command": "python3 scripts/09_run_foldx_buildmodel.py --config ../backup/test_run/config_test.yaml",
+    "exit_code": 0,
+    "wall_seconds": 907.93,
+    "date": "2026-12-22",
+    "rows_tasks": "169 ordered tasks (167 ok, 2 no_average_rc255 at BRCA1 p.D1818G and p.N1819S), 11 initial-cohort tasks all ok",
+    "randomness": "FoldX BuildModel 5 independent runs per variant; stochastic outputs close to frozen values (max ddg abs diff 0.00618 kcal/mol) but not bit-identical"
+  }
+}
